@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Profiles - ECE Department</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background-color: #002147;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 16px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      color: #002147;
+    }
+
+    .card-content p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #444;
+    }
+
+    @media screen and (max-width: 600px) {
+      .card img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">Faculty Profiles - ECE Department</div>
+
+  <div class="container">
+
+    <!-- Faculty Member 1 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x250" alt="Dr. A Sridhar">
+      <div class="card-content">
+        <h3>Dr. A Sridhar</h3>
+        <p><strong>Designation:</strong> Assistant Professor</p>
+        <p><strong>Qualification:</strong> Ph.D, M.Tech (VLSI Design)</p>
+        <p><strong>Experience:</strong> 12 Years</p>
+      </div>
+    </div>
+
+    <!-- Faculty Member 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x250" alt="Dr. B Kavitha">
+      <div class="card-content">
+        <h3>Dr. B Kavitha</h3>
+        <p><strong>Designation:</strong> Associate Professor</p>
+        <p><strong>Qualification:</strong> Ph.D, M.Tech (Embedded Systems)</p>
+        <p><strong>Experience:</strong> 15 Years</p>
+      </div>
+    </div>
+
+    <!-- Add more faculty profiles here -->
+
+  </div>
+
+</body>
+</html>

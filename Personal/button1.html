@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Border Button</title>
+<style>
+  body {
+    background-color: #f2f6fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    background: transparent;
+    color: #2196f3;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  /* Top and Bottom border lines */
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #2196f3;
+    width: 0;
+    transition: all 0.3s ease;
+  }
+
+  .btn::before {
+    top: 0;
+    left: 0;
+  }
+
+  .btn::after {
+    bottom: 0;
+    right: 0;
+  }
+
+  /* Left and Right border lines */
+  .btn span::before,
+  .btn span::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    background: #2196f3;
+    height: 0;
+    transition: all 0.3s ease;
+  }
+
+  .btn span::before {
+    top: 0;
+    right: 0;
+  }
+
+  .btn span::after {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Hover effect */
+  .btn:hover::before,
+  .btn:hover::after {
+    width: 100%;
+  }
+
+  .btn:hover span::before,
+  .btn:hover span::after {
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+
+<button class="btn">
+  <span>Read More</span>
+</button>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Border Fill Button</title>
+<style>
+  body {
+    background-color: #f2f6fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    background: transparent;
+    color: #2196f3;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  /* Top and Bottom border lines */
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #2196f3;
+    width: 0;
+    transition: width 0.3s ease;
+  }
+
+  .btn::before {
+    top: 0;
+    left: 0;
+  }
+
+  .btn::after {
+    bottom: 0;
+    right: 0;
+  }
+
+  /* Left and Right border lines */
+  .btn span::before,
+  .btn span::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    background: #2196f3;
+    height: 0;
+    transition: height 0.3s ease;
+  }
+
+  .btn span::before {
+    top: 0;
+    right: 0;
+  }
+
+  .btn span::after {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Hover effect - draw borders */
+  .btn:hover::before {
+    width: 100%;
+    transition-delay: 0s;
+  }
+  .btn:hover::after {
+    width: 100%;
+    transition-delay: 0.3s;
+  }
+  .btn:hover span::before {
+    height: 100%;
+    transition-delay: 0.15s;
+  }
+  .btn:hover span::after {
+    height: 100%;
+    transition-delay: 0.45s;
+  }
+</style>
+</head>
+<body>
+
+<button class="btn">
+  <span>Read More</span>
+</button>
+
+</body>
+</html>

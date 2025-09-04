@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSE Department - Faculty Profiles</title>
+  <style>
+    /* Base Styling */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    h1 {
+      text-align: center;
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      margin: 0;
+      font-size: 28px;
+    }
+
+    /* Faculty Card Container */
+    .faculty-table {
+      width: 35%;
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* Each Faculty Card Row */
+    .faculty-row {
+      display: flex;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Zoom-out on hover */
+    .faculty-row:hover {
+      transform: scale(0.98); /* Zoom out effect */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Faculty Photo */
+    .faculty-photo {
+      flex: 0 0 130px;
+      background-color: #e8edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .faculty-photo img {
+      width: 110px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+    }
+
+    /* Faculty Details */
+    .faculty-details {
+      flex: 1;
+      padding: 20px 25px;
+    }
+
+    .faculty-details h2 {
+      margin: 0 0 8px 0;
+      color: #003366;
+      font-size: 20px;
+    }
+
+    .faculty-details p {
+      margin: 4px 0;
+      font-size: 15px;
+      color: rgb(255, 115, 0);  /* 🔶 Orange color for text */
+      font-weight: 500;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      .faculty-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .faculty-photo {
+        padding: 10px;
+      }
+
+      .faculty-details {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Department of Computer Science & Engineering - Faculty Profiles</h1>
+
+  <div class="faculty-table">
+
+    <!-- Faculty Card 1 -->
+    <div class="faculty-row">
+      <div class="faculty-photo">
+        <img src="https://via.placeholder.com/110x140" alt="Dr. A. Sridhar">
+      </div>
+      <div class="faculty-details">
+        <h2>Dr. A. Sridhar</h2>
+        <!-- Removed: Designation: label -->
+        <p>Assistant Professor</p>
+        <!-- Removed: Qualification: label -->
+        <p>Ph.D, M.Tech (Computer Science)</p>
+        <!-- Removed: Area of Interest line -->
+        <p>12 Years Experience</p>
+      </div>
+    </div>
+
+    <!-- Faculty Card 2 -->
+    <div class="faculty-row">
+      <div class="faculty-photo">
+        <img src="https://via.placeholder.com/110x140" alt="Dr. B. Kavitha">
+      </div>
+      <div class="faculty-details">
+        <h2>Dr. B. Kavitha</h2>
+        <p>Associate Professor</p>
+        <p>Ph.D, M.Tech (Artificial Intelligence)</p>
+        <p>15 Years Experience</p>
+      </div>
+    </div>
+
+    <!-- Faculty Card 3 -->
+    <div class="faculty-row">
+      <div class="faculty-photo">
+        <img src="https://via.placeholder.com/110x140" alt="Mr. C. Rajesh">
+      </div>
+      <div class="faculty-details">
+        <h2>Mr. C. Rajesh</h2>
+        <p>Assistant Professor</p>
+        <p>M.Tech (Software Engineering)</p>
+        <p>8 Years Experience</p>
+      </div>
+    </div>
+
+    <!-- Add more faculty cards here -->
+
+  </div>
+
+</body>
+</html>

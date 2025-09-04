@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exact Color Buttons</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    display: flex;
+    gap: 40px; /* Space between buttons */
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 15px 22px;
+    font-size: 18px;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    transition: transform 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+    /* Top and bottom border lines (initially hidden) */
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #ff4500;
+    width: 0;
+    transition: all 0.4s ease;
+  }
+
+
+  /* Button colors */
+  .green { background-color: #6bc62b; }
+  .yellow { background-color: #f4c431; }
+  .blue { background-color: #1fb3ce; }
+
+  /* Responsive for mobile */
+  @media (max-width: 600px) {
+    .container {
+      flex-direction: column;
+      gap: 15px;
+    }
+    .btn {
+      width: 80%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_a305d59ebfb04b7ba658363cd3c782c9.pdf" target="_blank" class="btn green">Words from Vice Chancellor</a>
+  <a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_6a071f20dfd74630a51d72e1e6504b08.pdf" target="_blank" class="btn yellow">Brief Profile</a>
+  <a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_fe103d6b941a4b458fcde994580fe55c.pdf" target="_blank" class="btn blue">Full Resume</a>
+</div>
+
+</body>
+</html>

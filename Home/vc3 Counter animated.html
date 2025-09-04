@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vice-Chancellor | [University Name]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-papLF0E1nN+hTnWqg0l9BGzD2aRVm0ybUnQEDaP68aVdEj7D0AOnz5zT0R/qBQX6gK0lDc0R8PRtUJzQx6G0jA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      overflow-x: hidden;
+    }
+    .hero {
+      background: linear-gradient(to right, rgba(0, 0, 50, 0.8), rgba(0, 75, 160, 0.7)),
+                  url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: white;
+      text-align: center;
+      animation: heroFade 3s ease-in-out;
+    }
+    @keyframes heroFade {
+      from {opacity: 0; transform: scale(1.05);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .vc-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 850px;
+      margin: 0 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1.5s ease-in-out;
+      color: #000;
+      position: relative;
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .vc-card::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed #004aad;
+      border-radius: 20px;
+      z-index: -1;
+    }
+    .vc-card img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #004aad;
+      object-fit: cover;
+      margin-bottom: 20px;
+      animation: zoomIn 2s ease;
+    }
+    @keyframes zoomIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+    .vc-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #004aad;
+    }
+    .vc-card h3 {
+      font-weight: 400;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .vc-card p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    .counters {
+      display: flex;
+      justify-content: space-evenly;
+      background: linear-gradient(to right, #ffffff, #f0f4ff);
+      padding: 80px 30px;
+      text-align: center;
+      flex-wrap: wrap;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05);
+    }
+    .counter {
+      flex: 1 1 220px;
+      padding: 30px;
+      transition: transform 0.3s ease;
+      animation: fadeIn 2s ease;
+    }
+    .counter:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+    .counter h2 {
+      font-size: 2.8rem;
+      color: #004aad;
+      margin-bottom: 10px;
+      transition: color 0.3s ease;
+    }
+    .counter:hover h2 {
+      color: #002266;
+    }
+    .counter i {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .counter p {
+      font-size: 1.2rem;
+      color: #444;
+    }
+    .about-section {
+      background: #ffffff;
+      padding: 100px 30px;
+      text-align: center;
+      border-top: 5px solid #004aad;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .about-section h2 {
+      font-size: 2.8rem;
+      color: #004aad;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .about-section h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: #007bff;
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .about-section p {
+      font-size: 1.3rem;
+      max-width: 1000px;
+      margin: auto;
+      line-height: 2;
+      color: #333;
+      animation: slideUp 2s ease-in-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    footer {
+      background: #004aad;
+      color: white;
+      padding: 25px;
+      text-align: center;
+      font-size: 1rem;
+      animation: fadeIn 3s ease;
+    }
+    @media (max-width: 768px) {
+      .counters {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="vc-card">
+      <img src="https://via.placeholder.com/180" alt="VC Photo" />
+      <h1>Prof. Dr. [VC Name]</h1>
+      <h3>Hon’ble Vice-Chancellor – [University Name]</h3>
+      <p><em>“Transforming Education with Vision, Integrity & Innovation.”</em></p>
+    </div>
+  </section>
+
+  <!-- Counters -->
+  <section class="counters">
+    <div class="counter">
+      <i class="fas fa-user-graduate"></i>
+      <h2 id="count1">0</h2>
+      <p>Years of Academic Leadership</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-book"></i>
+      <h2 id="count2">0</h2>
+      <p>Research Publications</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-globe"></i>
+      <h2 id="count3">0</h2>
+      <p>International Keynotes</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-award"></i>
+      <h2 id="count4">0</h2>
+      <p>Prestigious Awards</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>Message from the Vice-Chancellor</h2>
+    <p>
+      With unwavering commitment to transformative education and innovation, I am proud to lead [University Name] into a new era of academic distinction and global recognition. Our vision is rooted in fostering intellectual growth, ethical responsibility, and creative solutions to today’s challenges.
+      <br><br>
+      At [University Name], we don't just educate — we inspire, we build, and we lead. Let us stride forward, together, shaping futures and transforming societies.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 [University Name] | Office of the Vice-Chancellor. Powered by Excellence & Vision.
+  </footer>
+
+  <!-- Counter Animation Script -->
+  <script>
+    const counters = [
+      { id: 'count1', end: 35 },
+      { id: 'count2', end: 150 },
+      { id: 'count3', end: 60 },
+      { id: 'count4', end: 25 }
+    ];
+
+    counters.forEach(counter => {
+      let start = 0;
+      const target = counter.end;
+      const duration = 2000; // 2 seconds
+      const step = Math.ceil(target / (duration / 20));
+      const element = document.getElementById(counter.id);
+
+      const interval = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          element.textContent = target + (target === 35 ? '+' : '');
+          clearInterval(interval);
+        } else {
+          element.textContent = start;
+        }
+      }, 20);
+    });
+  </script>
+
+</body>
+</html>

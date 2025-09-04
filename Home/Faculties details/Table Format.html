@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designation Table</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #009879;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    tr {
+        border-bottom: 1px solid #ddd;
+        transition: background 0.3s ease;
+    }
+
+    tr:last-child {
+        border-bottom: none;
+    }
+
+    tr:hover {
+        background-color: rgba(0, 152, 121, 0.08);
+    }
+
+    /* Remove dark outline on click */
+    table, th, td {
+        outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+            width: 100%;
+        }
+        tr {
+            margin-bottom: 15px;
+        }
+        th {
+            display: none;
+        }
+        td {
+            padding-left: 50%;
+            position: relative;
+            text-align: left;
+            border: none;
+            border-bottom: 1px solid #ddd;
+        }
+        td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 15px;
+            width: 45%;
+            font-weight: bold;
+            color: #555;
+        }
+    }
+</style>
+</head>
+<body>
+
+<table>
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Designation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="S.No">1</td>
+            <td data-label="Name">Dr. Pooja Kirthi</td>
+            <td data-label="Designation">Assistant Professor</td>
+        </tr>
+        <tr>
+            <td data-label="S.No">2</td>
+            <td data-label="Name">Mr. Dinesh G.</td>
+            <td data-label="Designation">Assistant Professor</td>
+        </tr>
+        <tr>
+            <td data-label="S.No">3</td>
+            <td data-label="Name">Dr. Vishnu Priya S</td>
+            <td data-label="Designation">Assistant Professor</td>
+        </tr>
+        <tr>
+            <td data-label="S.No">4</td>
+            <td data-label="Name">Dr. M. V. Raghunandan</td>
+            <td data-label="Designation">Associate Professor</td>
+        </tr>
+        <tr>
+            <td data-label="S.No">5</td>
+            <td data-label="Name">Dr. Kavitha M.</td>
+            <td data-label="Designation">Assistant Professor</td>
+        </tr>
+        <tr>
+            <td data-label="S.No">6</td>
+            <td data-label="Name">Mr. Sandeep Kumar</td>
+            <td data-label="Designation">Assistant Professor</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

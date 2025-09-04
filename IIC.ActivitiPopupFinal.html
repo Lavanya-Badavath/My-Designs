@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto Sliding Cards with Popup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Container for all cards */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; /* center-align cards */
+      gap: 20px; /* space between cards */
+    }
+
+    /* Each card style */
+    .card {
+      width: 300px;
+      background-color: #fff;
+      border: 1px solid orange; /* orange border */
+      box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3); /* light shadow */
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+flex-direction: column;
+justify-content: space-between; /* distributes space */
+height: 100%; /* ensure consistent height */
+min-height: 520px; /* or adjust height based on your content */
+    }
+
+    /* On hover or touch, card zooms out slightly and shadow increases */
+    .card:hover,
+    .card:active {
+      transform: scale(1.05); /* zoom out effect */
+      box-shadow: 0 6px 16px rgba(255, 140, 0, 0.5);
+    }
+
+    /* Image slider wrapper */
+    .slider {
+      width: 100%;
+      height: 225px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Slider track that slides left */
+    .slider-track {
+      display: flex;
+      width: 200%;
+      animation: slide 6s infinite; /* auto sliding animation */
+    }
+
+    /* Images inside slider */
+    .slider-track img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Animation for auto-sliding effect */
+    @keyframes slide {
+      0% { transform: translateX(0%); }
+      45% { transform: translateX(0%); }
+      55% { transform: translateX(-100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Card content section */
+    .card-content {
+      padding: 15px;
+       display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  padding: 15px;
+    }
+
+    .card-title {
+      color: #d6a300;
+      font-weight: bold;
+       margin: 6px 0; /* ⬅️ Reduced vertical margin */
+  font-size: 16px; /* optional: smaller title text */
+    }
+
+    /* Text inside the card */
+    .card-text {
+      font-size: 13px;       /* optional: slightly smaller text */
+  color: #444;
+  margin-bottom: 12px;   /* ⬅️ Reduced space before button */
+  text-align: justify;
+  line-height: 1.4;      /* optional: tighter line spacing */
+  flex-grow: 1; /* fill remaining vertical space */
+    }
+
+    /* Read More button */
+    .card-button {
+      align-self: start;
+      padding: 8px 16px;     /* ⬅️ Reduced button padding */
+      background-color: #f78d15;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-weight: bold;
+      cursor: pointer;
+  font-size: 13px;       /* optional: smaller button text */
+
+  align-self: flex-start;
+  margin-top: auto;
+    }
+
+    .card-button:hover {
+      background-color: #b38800;
+    }
+
+    /* ---------------------- MODAL STYLES ---------------------- */
+
+    /* Modal full-screen overlay */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  overflow-y: auto; /* ✅ Allow scroll if content overflows */
+  padding: 20px;     /* ✅ Prevent content touching screen edges */
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: auto;
+  padding: 16px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+  .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.modal img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh; /* ✅ Prevents modal overflow on mobile */
+  border-radius: 6px;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 10px;
+    max-width: 90vw;
+  }
+
+  .close {
+    font-size: 22px;
+    right: 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-height: 520px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- ------------------ CARD SECTION ------------------ -->
+<div class="card-container">
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">1. IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">2. HACKATHON - 2024: CODE QUEST</div>
+      <div class="card-text">
+       The "Hackathon - 2024: Code Quest," held from 16th to 19th November 2024 by the Department of
+Data Science, Malla Reddy University, successfully fostered innovation and coding skills. Guided by Dr.
+G.S. Naveen Kumar and supported by the Institution’s Innovation Council, the event saw enthusiastic
+participation from 136 students
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">3. HEALTH CAMP: SCREENING FOR DIABETES AND HYPERTENSION AMONG NON-
+TEACHING STAFF OF SOAHS, MALLA REDDY UNIVERSITY</div>
+      <div class="card-text">
+        On 28th November 2024, the School of Allied & Healthcare Sciences (SOAHS), Malla Reddy University,
+organized a successful health camp focused on screening for diabetes and hypertension among non-
+teaching staff, as part of the Exposure and Field Visit for Problem Identification program.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">4. BASICS OF INTELLECTUAL PROPERTY RIGHTS</div>
+      <div class="card-text">
+        The Department of Artificial Intelligence and Machine Learning conducted a session on “Basics of
+Intellectual Property Rights” to raise awareness among faculty and students about the fundamentals of
+IPR.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">5. PROBLEM SOLVING AND IDEATION WORKSHOP</div>
+      <div class="card-text">
+        On November 16th, 2024, a one-day workshop titled “Problem Solving and Ideation Workshop” was
+organized to help aspiring entrepreneurs develop creative thinking and practical problem-solving skills.
+The session focused on structured approaches to transforming ideas into actionable solutions.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">6. IDEA TO IMPACT - MOTIVATIONAL SESSION BY SUCCESSFUL
+ENTREPRENEUR/START-UP FOUNDER</div>
+      <div class="card-text">
+        On November 11th, 2024, the Department of CSE, School of Engineering at Malla Reddy University, in
+collaboration with the IIC, organized a one-day workshop titled "Idea to Impact – Motivational Session
+by Successful Entrepreneur/Start-up Founder." Mr. Ramsri Goutham Golla, founder of Questgen.ai and
+Supermeme.ai, shared his entrepreneurial journey, highlighting the importance of problem
+identification and idea generation based on real market gaps.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">7. MOTIVATIONAL SESSION BY SUCCESSFUL INNOVATORS</div>
+      <div class="card-text">
+        On November 9th, 2024, Mr. Sudheer Varma Tiruamalaraju served as a guest speaker at a university
+workshop, sharing key insights on essential AI/ML skills, portfolio building, and the importance of hands-
+on experience and certifications. He emphasized adaptability, lifelong learning, and encouraged
+students to stay innovative and resilient in the evolving tech landscape.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">8. WORKSHOP ON “ENTREPRENEURSHIP AND INNOVATION” AS A CAREER
+OPPORTUNITY</div>
+      <div class="card-text">
+        On November 27th, 2024, a one-day workshop on “Entrepreneurship and Innovation as a Career
+Opportunity” was held at Malla Reddy University. Led by Dr. Nimmagadda Lakshmi Gayathri, the session
+aimed to inspire participants to pursue entrepreneurship. A key highlight was a panel discussion
+featuring experienced entrepreneurs who shared insights on overcoming challenges such as funding,
+competition, and scalability, sparking engaging dialogue with the audience.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">9. INSTITUTION’S INNOVATION DAY –
+PAPER PRESENTATION ON EMERGING TECHNOLOGIES</div>
+      <div class="card-text">
+        The Department of IT at Malla Reddy University organized a Paper Presentation session at SOE Block-1
+on the occasion of World Student’s Day, commemorating the birth anniversary of Dr. A.P.J. Abdul Kalam.
+Celebrating his legacy as a scientist, leader, and advocate for innovation, the event aimed to inspire
+students to contribute to a technologically advanced India through education and research.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">10. NATIONAL EDUCATION DAY</div>
+      <div class="card-text">
+        On November 11th, 2024, Malla Reddy University celebrated National Education Day to honor the birth
+anniversary of Maulana Abul Kalam Azad, India’s first Education Minister. The Institution’s Innovation
+Cell organized an expert talk by Dr. D. Pramod, who highlighted Azad's significant contributions to Indian
+education, including founding bodies like AICTE and UGC.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <!-- Sliding images -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">11. NATIONAL ENTERPRENEURSHIP DAY</div>
+      <div class="card-text">
+        On November 9th, 2024, Malla Reddy University celebrated National Entrepreneurs’ Day to promote
+self-employment and innovation. As part of the IIC initiative, the session, attended by 120 students,
+aimed to inspire entrepreneurial thinking and highlight the role of entrepreneurs in national growth.
+      </div>
+      <!-- "Read More" button that opens modal -->
+      <button class="card-button" onclick="openModal()">Read More</button>
+    </div>
+  </div>
+
+  
+  
+</div>
+
+<!-- ------------------ POPUP MODAL SECTION ------------------ -->
+<div id="popupModal" class="modal">
+  <div class="modal-content">
+    <!-- Close button -->
+    <span class="close" onclick="closeModal()">&times;</span>
+    <!-- Content shown in popup -->
+    <img src="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" alt="Poster Content" />
+  </div>
+</div>
+
+<!-- ------------------ JAVASCRIPT FOR MODAL ------------------ -->
+<script>
+  // Function to open the modal
+  function openModal() {
+    document.getElementById("popupModal").style.display = "block";
+  }
+
+  // Function to close the modal
+  function closeModal() {
+    document.getElementById("popupModal").style.display = "none";
+  }
+
+  // Close modal when clicking outside the content box
+  window.onclick = function(event) {
+    const modal = document.getElementById("popupModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>

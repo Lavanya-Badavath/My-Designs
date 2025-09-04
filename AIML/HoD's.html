@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Cards</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .profile-cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 200px;
+            height: 320px;  
+        }
+
+        .profile-image img {
+            border-radius: 70%;
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.1);
+        }
+        h3{
+            color: #E8702A;
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        h4 {
+            color: #21077c;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        h5 {
+            font-size: 10px;
+            color: #797676;
+            margin-bottom: 6px;
+        }
+
+        h6{
+            font-size: 10px;
+            color: #2807bd;
+            margin-bottom: 4px; 
+        }
+
+        .profile-btn {
+            background-color: #F05A28;
+            color: white;
+            font-size: 9px;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .profile-btn:hover {
+            background-color: #e0481a;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 800px) {
+            body {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .profile-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .profile-image img {
+                width: 120px;
+                height: 120px;
+            }
+            h3 {
+                font-size: 14px;
+            }
+
+            h4 {
+                font-size: 12px;
+            }
+
+            h5 {
+                font-size: 10px;
+            }
+
+            h6 {
+                font-size: 10px;
+            }
+            
+
+            .profile-btn {
+                font-size: 11px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-cards">
+        <div class="card">
+            <div class="profile-image">
+                <img src="https://static.wixstatic.com/media/0c0246_fd4965f0626d4123bc8d2fbd531a977b~mv2.jpeg" alt="Dr. Thayyaba Khatoon Mohammed">
+            </div>
+            <h3>DEAN - AIML</h3>
+            <h4>Dr. G. Gifta Jerith</h4>
+            <h5>B.Tech.(IT), M.Tech.(C&IT), Ph.D.(I&CE).</h5>
+            <a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_a22e6fe2dc9b407d9dbf6bfde1625c5d.pdf" target="_blank">
+                <button class="profile-btn">VIEW PROFILE</button>
+            </a>
+            
+        </div>
+        
+    </div>
+</body>
+</html>
+
+

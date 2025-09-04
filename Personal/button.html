@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Button with Blinking Outline</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    height: 100vh;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+
+  /* Button styling */
+  a.btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(to bottom, #ff6600, #ff4500);
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Top and bottom border lines */
+  a.btn::before,
+  a.btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(to right, blue, orange); /* Gradient border */
+    width: 0;
+    transition: all 0.4s ease;
+  }
+
+  /* Top border */
+  a.btn::before {
+    top: 0;
+    right: 0;
+  }
+
+  /* Bottom border */
+  a.btn::after {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Hover effect: background white, text orange */
+  a.btn:hover {
+    background: white;
+    color: #ff4500;
+    animation: blinkShadow 0.8s infinite alternate; /* Blinking shadow animation */
+  }
+
+  /* Animate top border */
+  a.btn:hover::before {
+    width: 100%;
+    right: 0;
+    left: auto;
+  }
+
+  /* Animate bottom border */
+  a.btn:hover::after {
+    width: 100%;
+    left: 0;
+  }
+
+  /* Shadow blinking animation */
+  @keyframes blinkShadow {
+    0% { box-shadow: 0 0 5px blue, 0 0 10px orange; }
+    50% { box-shadow: 0 0 15px orange, 0 0 25px blue; }
+    100% { box-shadow: 0 0 5px blue, 0 0 10px orange; }
+  }
+
+  /* Mobile view adjustments */
+  @media (max-width: 600px) {
+    body {
+      flex-direction: column;
+      gap: 10px;
+    }
+    a.btn {
+      width: 80%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_a305d59ebfb04b7ba658363cd3c782c9.pdf" target="_blank" rel="noopener noreferrer" class="btn">Words from Vice Chancellor</a>
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_6a071f20dfd74630a51d72e1e6504b08.pdf" target="_blank" rel="noopener noreferrer" class="btn">Brief Profile</a>
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_fe103d6b941a4b458fcde994580fe55c.pdf" target="_blank" rel="noopener noreferrer" class="btn">Full Resume</a>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Button with Blinking Outline</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    height: 100vh;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* Button styling */
+  a.btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(to bottom, #ff6600, #ff4500);
+    border: 2px solid transparent;
+    cursor: pointer;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* Hover effect: background turns white, text turns orange */
+  a.btn:hover {
+    background: white;
+    color: #ff4500;
+    animation: blinkOutline 0.8s infinite alternate;
+  }
+
+  /* Blinking outline animation */
+  @keyframes blinkOutline {
+    0% {
+      border-color: rgba(0, 123, 255, 0.5); /* Light Blue */
+      box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+    }
+    50% {
+      border-color: rgba(255, 69, 0, 0.5); /* Light Orange */
+      box-shadow: 0 0 6px rgba(255, 69, 0, 0.4);
+    }
+    100% {
+      border-color: rgba(0, 123, 255, 0.5);
+      box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+    }
+  }
+
+  /* Responsive for mobile */
+  @media (max-width: 600px) {
+    a.btn {
+      width: 80%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="https://example.com" target="_blank" class="btn">Words from Vice Chancellor</a>
+<a href="https://example.com" target="_blank" class="btn">Brief Profile</a>
+<a href="https://example.com" target="_blank" class="btn">Full Resume</a>
+
+</body>
+</html>

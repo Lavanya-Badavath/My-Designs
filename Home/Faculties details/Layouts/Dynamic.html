@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Premium Light Theme — Animations Demo</title>
+<meta name="color-scheme" content="light" />
+<style>
+  :root{
+    --bg: #fbfcfe;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #0ea5a4;      /* tealy accent */
+    --accent-dark: #089089;
+    --accent-2: #ffb400;    /* sticker yellow */
+    --soft-shadow: 0 8px 30px rgba(16,24,40,0.06);
+    --radius: 12px;
+    --gap: 28px;
+    --maxw: 1200px;
+    --duration: 900ms;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{
+    background: linear-gradient(180deg, var(--bg), #f6f9fb);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding:30px 18px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .wrap{width:100%; max-width:var(--maxw);}
+
+  /* --- Header / Hero --- */
+  header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:34px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;}
+  .logo .mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent-2),#ff9a00);display:inline-block;box-shadow:0 4px 14px rgba(255,160,30,0.14)}
+  nav{display:flex;gap:18px;align-items:center}
+  nav a{color:var(--muted); text-decoration:none; font-weight:600; font-size:14px}
+  nav a.cta{background:transparent;border-radius:8px;padding:8px 12px;border:2px solid var(--accent); color:var(--accent);font-weight:700}
+  nav a.cta:hover{background:var(--accent); color:white; border-color:var(--accent-dark)}
+
+  /* Hero */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 480px;
+    gap: var(--gap);
+    align-items:center;
+    margin-bottom:48px;
+  }
+  .hero-content h1{font-size:38px;margin:0 0 12px;line-height:1.05}
+  .hero-content p{color:var(--muted);margin:0 0 18px;max-width:56ch}
+  .hero-actions{display:flex;gap:14px;align-items:center}
+  /* button base */
+  .btn {
+    position:relative;
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    letter-spacing:.2px;
+    cursor:pointer;
+    overflow:hidden;
+    transition:color 300ms ease, background 300ms ease;
+  }
+  /* accent filled button */
+  .btn.primary{
+    background:linear-gradient(180deg,var(--accent),var(--accent-dark));
+    color:white;
+    border: none;
+    box-shadow: 0 8px 22px rgba(8,144,137,0.18);
+  }
+
+  /* border-animated button (hover fill) */
+  .btn.border-anim{
+    background:transparent;
+    color:var(--accent-dark);
+    border:2px solid var(--accent-dark);
+  }
+  .btn.border-anim::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--accent-dark);
+    transform:translateX(-100%);
+    z-index:0;
+    transition:transform 360ms cubic-bezier(.2,.9,.2,1);
+  }
+  .btn.border-anim > span{position:relative;z-index:2}
+  .btn.border-anim:hover::before{transform:none}
+  .btn.border-anim:hover{color:white}
+
+  /* sticker (yellow) on image */
+  .hero-figure{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--soft-shadow);min-height:320px}
+  .hero-figure img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform 900ms ease}
+  .hero-figure:hover img{transform:scale(1.04)}
+  .sticker{
+    position:absolute; left:20px; bottom:20px;
+    background:linear-gradient(180deg,var(--accent-2),#ffa900);
+    padding:14px 16px; border-radius:10px; color:#051019; font-weight:700;
+    box-shadow:0 8px 24px rgba(255,160,30,0.14);
+    display:inline-flex; flex-direction:column;
+  }
+  .sticker small{opacity:.85; font-weight:600; font-size:13px; margin-top:4px; color:#062022}
+
+  /* --- Section base & cards --- */
+  section{margin: 28px 0;}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .section-head h2{margin:0;font-size:20px}
+  .section-head p{margin:0;color:var(--muted);font-size:14px}
+
+  .about{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+  .card{background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:var(--soft-shadow)}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature{padding:18px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(16,24,40,0.04);text-align:left}
+  .feature h3{margin:0 0 8px;font-size:16px}
+  .feature p{margin:0;color:var(--muted);font-size:14px}
+
+  /* portfolio grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid .item{height:160px;border-radius:10px;overflow:hidden;position:relative;background:#eee}
+  .grid .item img{width:100%;height:100%;object-fit:cover;transition:transform 700ms ease}
+
+  .testimonial{display:flex;gap:16px;flex-wrap:wrap}
+  .test-card{flex:1;min-width:230px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--soft-shadow)}
+
+  /* CTA */
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px;border-radius:14px;background:linear-gradient(180deg,#fff,#fafcff);box-shadow:var(--soft-shadow)}
+  .cta h3{margin:0}
+  .cta p{margin:0;color:var(--muted)}
+
+  /* responsive */
+  @media (max-width: 980px){
+    .hero{grid-template-columns:1fr 360px}
+    .about{grid-template-columns:1fr 320px}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width: 720px){
+    header{flex-direction:column;align-items:flex-start}
+    nav{width:100%;justify-content:flex-end}
+    .hero{grid-template-columns:1fr;gap:18px}
+    .hero-figure{min-height:260px}
+    .about{grid-template-columns:1fr;gap:18px}
+    .features{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 6px}
+    .cta{flex-direction:column;align-items:stretch}
+  }
+
+  /* --- Animations (keyframes). We'll attach classes like .anim and data-anim type --- */
+  .anim{opacity:0;transform:translateY(18px);transition:opacity var(--duration) ease, transform var(--duration) ease}
+  .anim.play{opacity:1; transform:none}
+
+  /* directional helpers */
+  .anim.fadeIn{transform:none}
+  .anim.fadeInUp{transform:translateY(18px)}
+  .anim.fadeInDown{transform:translateY(-18px)}
+  .anim.fadeInLeft{transform:translateX(-22px)}
+  .anim.fadeInRight{transform:translateX(22px)}
+  .anim.zoomIn{transform:scale(.96); transition:opacity var(--duration) ease, transform var(--duration) cubic-bezier(.2,.9,.2,1)}
+  .anim.zoomIn.play{transform:none}
+
+  /* small utility */
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .center{display:flex;justify-content:center;align-items:center}
+  .mb8{margin-bottom:8px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- header -->
+    <header>
+      <div class="logo"><span class="mark"></span><div>MyNameStudio</div></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-content">
+        <div class="anim fadeInDown" data-anim="fadeInDown" data-delay="0">
+          <h1>Stories that transform your career — <span class="muted">powered by coaching</span></h1>
+          <p>We craft narrative-led personal brands, books and coaching programs for leaders who want clarity, impact and a loyal audience.</p>
+          <div class="hero-actions">
+            <a class="btn primary anim zoomIn" data-anim="zoomIn" data-delay="120"><span>Get Started</span></a>
+            <a class="btn border-anim anim" data-anim="fadeInRight" data-delay="220"><span>Learn More</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-figure anim fadeInRight" data-anim="fadeInRight" data-delay="100">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f4f3ee1c8b3ecbb0a3b051ba3f4a95a" alt="Author coaching">
+        <div class="sticker">
+          Jane Doe
+          <small>Author & Coach</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">About</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="60">Short intro about your approach</p>
+      </div>
+
+      <div class="about">
+        <div class="card anim fadeInLeft" data-anim="fadeInLeft" data-delay="80">
+          <h3 class="mb8">We write. We coach. We launch.</h3>
+          <p class="muted">A small team of writers and coaches who help leaders package their experience into books, signature talks and coaching programs.</p>
+          <ul class="muted small" style="margin-top:12px">
+            <li>Book coaching & ghostwriting</li>
+            <li>Signature talk design</li>
+            <li>Audience growth & funnels</li>
+          </ul>
+        </div>
+
+        <div class="card anim fadeInRight" data-anim="fadeInRight" data-delay="140">
+          <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7e5d0dbe4aa2a9b1f5f9b8cb0b3c7a7f"
+               alt="team" style="width:100%;border-radius:10px;display:block" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">Services</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="40">Different ways we help authors & coaches</p>
+      </div>
+
+      <div class="features">
+        <div class="feature anim fadeInUp" data-anim="fadeInUp" data-delay="60">
+          <h3>Book Coaching</h3>
+          <p class="muted">From idea to manuscript with structure and publishing strategy.</p>
+        </div>
+        <div class="feature anim fadeInUp" data-anim="fadeInUp" data-delay="120">
+          <h3>Signature Program</h3>
+          <p class="muted">Design your paid coaching program and launch playbook.</p>
+        </div>
+        <div class="feature anim fadeInUp" data-anim="fadeInUp" data-delay="180">
+          <h3>Speaking & Launch</h3>
+          <p class="muted">Craft your keynote and convert audiences into clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">Portfolio</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="40">Selected projects</p>
+      </div>
+
+      <div class="grid">
+        <div class="item card anim zoomIn" data-anim="zoomIn" data-delay="60">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=79f3b0a03f9c3c0cd1aee7a2f0a83aab" alt="">
+        </div>
+        <div class="item card anim fadeInLeft" data-anim="fadeInLeft" data-delay="120">
+          <img src="https://images.unsplash.com/photo-1524666041070-3aa16d9b1d36?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d8bde3fe2cb5c0c08a718e4d61b5a9d" alt="">
+        </div>
+        <div class="item card anim fadeInRight" data-anim="fadeInRight" data-delay="180">
+          <img src="https://images.unsplash.com/photo-1544717305-996b815c338c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c3c7e1d8b3b7e9baf7d1c0d6b5e9b1f" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">Testimonials</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="40">What clients say</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="test-card anim fadeInLeft" data-anim="fadeInLeft" data-delay="60">
+          <p>"Working with them changed my career. Book sold out in 3 weeks." — <strong>R. Sharma</strong></p>
+        </div>
+        <div class="test-card anim fadeInUp" data-anim="fadeInUp" data-delay="120">
+          <p>"The program structure was brilliant; conversions climbed fast." — <strong>M. Ali</strong></p>
+        </div>
+        <div class="test-card anim fadeInRight" data-anim="fadeInRight" data-delay="180">
+          <p>"Practical, patient, and always on time." — <strong>Priya K</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact">
+      <div class="cta anim fadeInUp" data-anim="fadeInUp" data-delay="60">
+        <div>
+          <h3>Ready to create your story?</h3>
+          <p class="muted">Let's discuss your book, course or coaching program.</p>
+        </div>
+        <div class="center">
+          <a class="btn primary anim fadeInRight" data-anim="fadeInRight" data-delay="120">Book a Call</a>
+          <a class="btn border-anim anim" data-anim="fadeInRight" data-delay="220" style="margin-left:12px"><span>Message Us</span></a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+/* Scroll-triggered animation system (no library) */
+/* Elements with class .anim and attribute data-anim will animate when in view
+   We also use data-delay (ms) to stagger.
+*/
+
+(function(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced) {
+    // Reveal everything instantly for accessibility
+    document.querySelectorAll('.anim').forEach(el => el.classList.add('play'));
+    return;
+  }
+
+  const items = document.querySelectorAll('.anim');
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || '0', 10);
+        setTimeout(()=> el.classList.add('play'), delay);
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold: 0.12});
+
+  items.forEach(el => io.observe(el));
+
+  // small hover polish: scale images inside .grid .item on hover (delegation)
+  document.addEventListener('mouseover', e => {
+    const item = e.target.closest('.grid .item');
+    if(item) item.querySelector('img')?.style.setProperty('transform','scale(1.06)');
+  });
+  document.addEventListener('mouseout', e => {
+    const item = e.target.closest('.grid .item');
+    if(item) item.querySelector('img')?.style.setProperty('transform','scale(1)');
+  });
+})();
+</script>
+</body>
+</html>

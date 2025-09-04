@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSS</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Hide the scrollbar */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Body and container styling */
+        body {
+            font-family: 'Poppins', sans-serif; /* Apply Poppins font */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        }
+        /* Breadcrumb styling */
+        .breadcrumb {
+            font-size: 14px;
+            color: #03018b;
+            margin-bottom: 20px;
+        }
+
+        /* Sidebar styling */
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 200px;
+            margin-right: 20px;
+        }
+
+        /* Sidebar Button with rounded corners */
+        .sidebar button {
+            width: 100%;
+            height: 50px;
+            padding: 0;
+            margin-bottom: 10px;
+            font-family: 'Popins semi bold', sans-serif;
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            line-height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px; /* Apply rounded corners */
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar button:hover {
+            background-color: #f3caca;
+        }
+
+        .sidebar button.active {
+            background-color: #e65400;
+            color: white;
+        }
+
+        /* Main content styling */
+        .content {
+            flex: 1;
+        }
+
+        .content h2 {
+            color: #004a8f;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        h5 {
+            color: #004483;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+          /* Apply custom bullet style */
+    ul {
+        list-style: none; /* Remove default bullet points */
+        padding-left: 0;  /* Remove padding */
+        margin-left: 0;   /* Remove margin */
+    }
+
+    /* Custom bullet using CSS (e.g., using Unicode characters) */
+    li {
+        position: relative; /* Create space for the custom bullet */
+        padding-left: 25px; /* Add space for custom bullet */
+        margin-bottom: 10px; /* Add space between list items */
+        font-size: 16px;
+        color: #333;
+    }
+
+    li::before {
+        content: '★'; /* Unicode bullet symbol */
+        font-size: 18px; /* Size of the bullet */
+        color: #f85d04; /* Bullet color */
+        position: absolute; /* Position bullet */
+        left: 0; /* Place it on the left side of the list item */
+        top: 50%; /* Align bullet vertically */
+        transform: translateY(-50%); /* Adjust vertical alignment */
+    }
+
+    /* Adding hover effect to list items */
+    li:hover {
+        color: #004a8f;
+        cursor: pointer;
+    }
+
+    li:hover::before {
+        color: #004a8f; /* Change bullet color on hover */
+    }
+
+    /* Floating effect for list items when the content appears */
+    li {
+        animation: floatIn 0.6s ease-out forwards; /* Apply animation */
+        opacity: 0;
+        transform: translateX(50px); /* Start from the right */
+    }
+
+    /* Animation for list items */
+    @keyframes floatIn {
+        0% {
+            opacity: 0;
+            transform: translateX(50px); /* Start from the right */
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0); /* End at normal position */
+        }
+    }
+
+    /* Add delay to each list item to animate one by one */
+    li:nth-child(1) { animation-delay: 0.2s; }
+    li:nth-child(2) { animation-delay: 0.4s; }
+    li:nth-child(3) { animation-delay: 0.6s; }
+    li:nth-child(4) { animation-delay: 0.8s; }
+    li:nth-child(5) { animation-delay: 1s; }
+    li:nth-child(6) { animation-delay: 1.2s; }
+    li:nth-child(7) { animation-delay: 1.4s; }
+    li:nth-child(8) { animation-delay: 1.6s; }
+    li:nth-child(9) { animation-delay: 1.8s; }
+    li:nth-child(10) { animation-delay: 2s; }
+
+
+       /* Container to align logo and text side by side */
+.motto-container {
+    display: flex;
+    align-items: flex-start; /* Align items at the top */
+    justify-content: space-between; /* Space between text and logo */
+    gap: 10px; /* Space between logo and text */
+    margin-bottom: 10px; /* Adjusts space below */
+}
+
+/* Styling for the logo */
+.motto-logo {
+    width: 200px; /* Adjust logo size */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 8px; /* Optional: Add rounded corners */
+    display: block; /* Ensure the logo behaves as a block element */
+}
+
+/* Container for the text next to the logo */
+.motto-text {
+    flex: 1; /* Take remaining space */
+    max-width: 70%; /* Limit the width of the text container */
+}
+
+/* Right side container for the logo */
+.motto-logo-container {
+    flex-shrink: 0; /* Prevent shrinking */
+    width: 200px; /* Fixed width for the logo */
+}
+
+/* Objectives section beneath text and logo */
+.motto-objectives {
+    margin-top: 20px; /* Space above the objectives section */
+}
+
+/* Responsive styling for smaller screens */
+@media (max-width: 768px) {
+    .motto-container {
+        flex-direction: column; /* Stack logo and text on top of each other */
+        align-items: center; /* Center align logo and text */
+    }
+
+    .motto-logo {
+        width: 80%; /* Adjust logo size on smaller screens */
+        margin-bottom: 20px; /* Add space between logo and text on small screens */
+    }
+
+    .motto-text {
+        max-width: 100%; /* Allow text to take full width on small screens */
+    }
+
+    .motto-logo-container {
+        width: 80%; /* Reduce the logo container size on small screens */
+    }
+}
+
+
+
+.container {
+            width: 100%;
+            margin-right: 20px;
+            background-color: #fdfdfd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6600;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        table thead tr {
+            background-color: #ffcc99;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #dddddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table th {
+            background-color: #ffcc99;
+            color: #333;
+        }
+
+        table tbody tr:nth-child(odd) {
+            background-color: #fff5e6;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #fff;
+        }
+
+        table tbody tr:hover {
+            background-color: #ffe6cc;
+        }
+
+        .highlight {
+            background-color: #ffe6cc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .faq-container {
+                padding: 15px;
+            }
+
+            .question {
+                font-size: 16px;
+            }
+
+            .toggle {
+                font-size: 20px;
+            }
+
+            table th, table td {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            table th, table td {
+                font-size: 10px;
+                padding: 5px;
+            }
+        }
+
+
+        /* Paragraph styling */
+        .content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 1; /* Ensure opacity is visible */
+            transition: opacity 1s ease-out;
+            text-align: justify; /* Justify text alignment */
+        }
+
+        /* Layout styling */
+        .layout {
+            display: flex;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+        
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        /* Grid Layout */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-color: solid rgb(255, 115, 0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            width: 960px;
+            padding: 10px;
+            background-color: #002855;
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 768px) {
+            .media-images {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .media-images img {
+                width: 80%;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                margin-right: 0;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .media img {
+                width: 80%;
+                margin: 10px auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Breadcrumb Navigation -->
+        <div class="breadcrumb">
+            Home / <span id="breadcrumb-tab" style="color: #d76300;">NSS About</span>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="layout">
+            <!-- Sidebar -->
+           <div class="sidebar">
+    <button class="tab-btn active" onclick="showTabContent('NSS About')">NSS About</button>
+    <button class="tab-btn" onclick="showTabContent('Motto')">Motto</button>
+    <button class="tab-btn" onclick="showTabContent('NSS Awards')">NSS Awards</button>
+
+    <button class="tab-btn" onclick="showTabContent('NSS Awards'); window.open('https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_82ae9fee0e2c489e90b4da6aa47556e4.pdf', '_blank');">
+    NSS Unit
+</button>
+
+    <button class="tab-btn" onclick="showTabContent('NSS Committee')">MRUH NSS Committee</button>
+    <button class="tab-btn" onclick="showTabContent('gallery')">Gallery</button>
+</div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- NSS About Content -->
+                <div id="NSS About" class="content-section active">
+                    <h2>About National Service Scheme (NSS)</h2>
+                    <p>The National Service Scheme (NSS) is a Central Sector Scheme of Government of India, Ministry of Youth Affairs & Sports. It provides opportunity to the student youth of 11th & 12th Class of schools at +2 Board level and student youth of Technical Institution, Graduate & Post Graduate at colleges and University level of India to take part in various Government led community service activities & programmes. The primary objective of developing the personality and character of the student youth through voluntary community service. ‘Education through Service’ is the purpose of the NSS. NSS was launched in 1969 in 37 Universities involving about 40,000 volunteers which has now spread over 657 Universities and 51 +2 Councils/Directorates, covering 20,669 Colleges/ Technical Institutions and 11,988 Senior Secondary School. Since inception , over 7.4 crore students have benefitted from NSS.</p>
+                    <h5>The NSS Badge Proud to Serve the Nation:</h5>
+                    <ul>
+                        <div class="nss-image" margin-right="150px" >
+                            <img src="https://static.wixstatic.com/media/0c0246_55828eea10f74b1eaad9290837f3b7e9~mv2.jpeg"  alt="Logo" class="motto-logo">
+                        </div>
+                        <li>All the youth volunteers who opt to serve the nation through the NSS led community service wear the NSS badge with pride and a sense of responsibility towards helping needy.</li>
+                        <li>The Konark wheel in the NSS badge having 8 bars signifies the 24 hours of a the day, reminding the wearer to be ready for the service of the nation round the clock i.e. for 24 hours.</li>
+                        <li>Red colour in the badge signifies energy and spirit displayed by the NSS volunteers.</li>
+                        <li>The Blue colour signifies the cosmos of which the NSS is a tiny part, ready to contribute its share for the welfare of the mankind.</li>
+                    </ul>
+                    
+                </div>
+            <!-- Motto-->
+                <div id="Motto" class="content-section">
+                    <div class="motto-container">
+                        <div class="motto-text">
+                            <h2>Motto:</h2>
+                            <p>The motto of National Service Scheme is <strong>NOT ME BUT YOU</strong>
+                               <strong>Benefits of Being a NSS Volunteer:</strong> <br>
+                                A NSS volunteer who takes part in the community service programme would either be a college level or a senior secondary level student. Being an active member these student volunteers would have the exposure and experience to be the following:
+                                </p>
+                        </div>
+                        <div class="motto-logo-container">
+                            <img src="https://static.wixstatic.com/media/0c0246_55828eea10f74b1eaad9290837f3b7e9~mv2.jpeg" alt="Logo" class="motto-logo">
+                        </div>
+                    </div>
+                
+                    <div class="motto-objectives">
+                        <h5>Benefits of Being an NSS Volunteer:</h5>
+                        <ul>
+                            <li>an accomplished social leader</li>
+                            <li>an efficient administrator</li>
+                            <li>a person who understands human nature</li>
+                        </ul>
+                    </div>
+                </div>
+                
+
+                <!-- NSS Awards -->
+                <div id="NSS Awards" class="content-section">
+                    <h2>National Service Scheme Award:</h2>
+                    <p>The Ministry of Youth Affairs and Sports, Government of India had instituted the National Service Scheme Awards to recognize the voluntary service rendered by NSS volunteers, Programme Officers, N.S.S. units and the university/senior secondary council.</p>
+                    <p>These awards were instituted in the year 1993-1994. Since then, these awards are given away every year at various Levels. The details of these awards are as follows:-</p>
+
+                    <div class="container">
+                    
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Category</th>
+                                    <th>No.of Awards</th>
+                                    <th>Value of each award</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="highlight">
+                                    <td>1</td>
+                                    <td>University/+2 Council First Award</td>
+                                    <td>1</td>
+                                    <td>Rs. 5,00,000/-</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Upcoming university Second Award</td>
+                                    <td>1</td>
+                                    <td>Rs. 3,00,000/-</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Programme Officer</td>
+                                    <td>10</td>
+                                    <td>Rs. 1,50,000/-</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>NSS Unit</td>
+                                    <td>10</td>
+                                    <td>Rs. 2,00,000/-</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>NSS Volunteer</td>
+                                    <td>30</td>
+                                    <td>Rs. 1,00,000/-</td>
+                                </tr>
+                               
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5>Objectives of National Service Scheme Award</h5>
+                    <ul>
+                        <li>To recognize outstanding contribution by NSS student volunteers, NSS Programme Officers and the Programme Coordinators in community service</li>
+                        <li>To encourage young NSS student volunteers to develop their personality through community service.</li>
+                        <li>To encourage the Programme Officers and the Programme Coordinators of NSS for catering the needs of National Service Scheme through the NSS volunteers.</li>
+                        <li>To motivate NSS Volunteers for continuing their selfless service towards community work.</li>
+                    </ul>
+                </div>
+
+                <!-- NSS Committee -->
+                <div id="NSS Committee" class="content-section">
+                    <h2>MRUH NSS COMMITTEE</h2>
+                    <h5>NSS CELL</h5>
+                    <p>The composition and the functions of the committee are given below</p>
+                    <div class="container">
+                    
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="highlight">
+                                    <td>1</td>
+                                    <td>Dr. Sridhar Akarapu</td>
+                                    <td>SOE</td>
+                                    <td>Chairperson/Nodal Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Mr. Divij Reddy</td>
+                                    <td>SOAS</td>
+                                    <td>Convener</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Mr. Ch. Venkata Kondaiah</td>
+                                    <td>SOE -1st Year</td>
+                                    <td>Co-Convener</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Dr. B. Giridhar</td>
+                                    <td>SOE-IT</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Dr K Muralidhar Goud </td>
+                                    <td>SOE -1st Year</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Dr. K. Ashok</td>
+                                    <td>SOE-DS </td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Prof. S. Ashok</td>
+                                    <td>SOE-AIML</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Mr. Naga Venkata Sridhar</td>
+                                    <td>SOE-CSE </td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>Mr.V.S.Pavan Kumar</td>
+                                    <td>SOE-CS&IoT</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Mrs. Darshini</td>
+                                    <td>SOAS</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td>Mr. K. Vinod </td>
+                                    <td>SOS</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>Mr. Raghu Vamshi</td>
+                                    <td>SOAHS</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td>Mrs. D. Sravani</td>
+                                    <td>SOMC</td>
+                                    <td>Program Officer</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h5>Functions:</h5>
+                    <script>
+                        // Get all FAQ items
+                        const faqItems = document.querySelectorAll('.faq-item');
+                
+                        faqItems.forEach(item => {
+                            const questionContainer = item.querySelector('.question-container');
+                            const answer = item.querySelector('.answer');
+                            const toggle = item.querySelector('.toggle');
+                
+                            // Add click event listener to the question container
+                            questionContainer.addEventListener('click', () => {
+                                // Toggle the 'active' class on the parent element
+                                item.classList.toggle('active');
+                            });
+                
+                            // Add click event listener to the answer
+                            answer.addEventListener('click', () => {
+                                // Remove the 'active' class to hide the answer
+                                item.classList.remove('active');
+                            });
+                        });
+                    </script>
+
+                    <ul>
+                        <li>To encourage the participation of the students in social service activities and to serve the rural neighbourhood, the University is setting up a NSS group with a Senior Professor supervising the whole activity.</li>
+                        <li>To plan, organize and conduct blood donation and other campus and social awareness activities such as feeding the poor students in the rural area with the help of NSS Members and students.</li>
+                    </ul>
+                </div>
+
+                <!-- Gallery -->
+                <div id="gallery" class="content-section">
+                    <div class="container">
+                        <!-- Gallery Grid -->
+                        <div class="gallery">
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_2a5b64710c204db48e04e546522382b7~mv2.jpg" alt="1">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_93c7fe1c304940d7b28de52a259878a9~mv2.jpeg" alt="2">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_eae46d1579ad487490ec6978ee758702~mv2.jpg" alt="3">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_03827254879740c5a8299b0acb78fd54~mv2.jpeg" alt="4">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_6750c3d81041499aba45152cf1a736ed~mv2.jpg" alt="5">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_c620c1a42c3a476aa38bec63ca2053c5~mv2.jpeg" alt="6">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_dcdfa8cc3ce94722be8f58c979da4144~mv2.jpg" alt="7">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_aff8a43e5bf241ab8a522523b454cb12~mv2.jpg" alt="8">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_cd749ed48df541919fce38f7119f1176~mv2.jpeg" alt="9">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_51d92c0222c540e18b7b99d251f4b627~mv2.jpeg" alt="10">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_f9d968e400c94f68b254bd054c8be6fb~mv2.jpeg" alt="11">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_52f78dacba004b4a9804c162a56ab126~mv2.jpeg" alt="12">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_70a23d02a88b43a094729c496384c7aa~mv2.jpg" alt="13">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_8819b3c24f9e4616b390691b32ef7e1a~mv2.jpg" alt="14">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_1dfac1ebb0524d52a64c95c879f1610a~mv2.jpeg" alt="15">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_279e76196a7c4c0797d514e851cabd2e~mv2.jpeg" alt="16">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_cd99631d0c2b40128b2ab394b1e301d5~mv2.jpeg" alt="17">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.wixstatic.com/media/0c0246_66d19966ab0249debab7428883f7e937~mv2.jpeg" alt="18">
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to handle tab switching
+        function showTabContent(tabName) {
+            // Update breadcrumb text
+            document.getElementById('breadcrumb-tab').textContent = tabName.charAt(0).toUpperCase() + tabName.slice(1).replace(/_/g, ' ');
+
+            // Hide all content sections
+            const contentSections = document.querySelectorAll('.content-section');
+            contentSections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => button.classList.remove('active'));
+
+            // Show the content for the clicked tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to the clicked tab button
+            const activeButton = document.querySelector(`.tab-btn[onclick="showTabContent('${tabName}')"]`);
+            activeButton.classList.add('active');
+        }
+    </script>
+</body>
+</html>

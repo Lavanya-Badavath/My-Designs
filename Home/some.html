@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Team Carousel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7931e;
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-top: 40px;
+      color: white;
+    }
+
+    .team-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 30px;
+      padding: 60px 30px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .team-card {
+      flex: 0 0 300px;
+      background: white;
+      border-radius: 10px;
+      scroll-snap-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .team-text {
+      padding: 20px;
+    }
+
+    .team-text h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .team-text p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    @keyframes scrollAuto {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Optional: Hide scrollbar */
+    .team-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .team-card {
+        flex: 0 0 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="section-title">Our Team</h2>
+
+  <div class="team-carousel" id="carousel">
+    <div class="team-card">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Member 1">
+      </div>
+      <div class="team-text">
+        <h3>Lavanya</h3>
+        <p>Creative frontend developer with a passion for clean UI and seamless UX.</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/businessman-standing-his-office-with-crossed-arms_1303-12387.jpg" alt="Member 2">
+      </div>
+      <div class="team-text">
+        <h3>Rithvin</h3>
+        <p>Experienced backend engineer building scalable systems and services.</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/young-female-entrepreneur-standing-modern-office_1303-29761.jpg" alt="Member 3">
+      </div>
+      <div class="team-text">
+        <h3>Pooja</h3>
+        <p>UI/UX Designer turning ideas into visually engaging experiences.</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/young-happy-businessman-sitting-office-desk_1303-12299.jpg" alt="Member 4">
+      </div>
+      <div class="team-text">
+        <h3>Dinesh</h3>
+        <p>DevOps expert ensuring smooth deployments and infrastructure stability.</p>
+      </div>
+    </div>
+
+    
+
+    <!-- Add more team-card divs as needed -->
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    let scrollInterval = setInterval(() => {
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth) {
+        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: 310, behavior: 'smooth' });
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>

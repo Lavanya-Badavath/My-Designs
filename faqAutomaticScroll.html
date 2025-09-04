@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ Auto Open on Hover</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #fff6f2;
+      padding: 40px;
+      color: #5a3d2b;
+    }
+
+    .faq-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f3b3a0;
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      color: #843215;
+      transition: color 0.3s ease;
+    }
+
+    .faq-question.active {
+      color: #ec4b0d;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, padding 0.4s ease;
+      padding: 0 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .faq-answer.open {
+      padding-top: 15px;
+      max-height: 300px;
+    }
+
+    /*.arrow {
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+      color: #ec4b0d;
+    }
+
+    .faq-question.active .arrow {
+      transform: rotate(180deg);
+    }*/
+
+
+    .arrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.faq-question.active .arrow {
+  transform: rotate(-90deg); /* ▼ becomes ➡️ */
+}
+  </style>
+</head>
+<body>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question">How do I find a babysitter near me online? <span class="arrow">&#9660;</span> <!-- ▼ Down by default --></div>
+      <div class="faq-answer">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      </div>
+    </div>
+
+
+    <div class="faq-item">
+      <div class="faq-question">How should I handle interviewing sitters? <span class="arrow">&#9660;</span></div>
+      <div class="faq-answer">
+        <p>Ask about experience, availability, and observe their interaction with your child during a trial session.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How much should I pay my babysitter? <span class="arrow">&#9660;</span></div>
+      <div class="faq-answer">
+        <p>Pay typically ranges from ₹100 to ₹500/hour depending on experience and location.</p>
+      </div>
+    </div>
+  </div>
+
+<!--<script>
+    const questions = document.querySelectorAll('.faq-question');
+
+    questions.forEach(question => {
+      question.addEventListener('mouseenter', () => {
+        const answer = question.nextElementSibling;
+
+        // Close all others
+        questions.forEach(q => {
+          q.classList.remove('active');
+          q.nextElementSibling.classList.remove('open');
+        });
+
+        // Open the hovered one
+        question.classList.add('active');
+        answer.classList.add('open');
+
+        // Optional: Smooth scroll
+        setTimeout(() => {
+          question.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }, 100);
+      });
+    });
+  </script>-->
+
+
+<script>
+  const questions = document.querySelectorAll('.faq-question');
+
+  questions.forEach(question => {
+    const answer = question.nextElementSibling;
+
+    question.addEventListener('mouseenter', () => {
+      // Close all answers first
+      questions.forEach(q => {
+        q.classList.remove('active');
+        q.nextElementSibling.classList.remove('open');
+      });
+
+      // Open current
+      question.classList.add('active');
+      answer.classList.add('open');
+
+      // Scroll into view
+      setTimeout(() => {
+        question.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 100);
+    });
+
+    question.addEventListener('mouseleave', () => {
+      question.classList.remove('active');
+      answer.classList.remove('open');
+    });
+
+    // Optional: Also close if the mouse leaves the entire .faq-item (safer for UX)
+    question.parentElement.addEventListener('mouseleave', () => {
+      question.classList.remove('active');
+      answer.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>

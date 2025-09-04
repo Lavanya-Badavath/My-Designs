@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enhanced Modern Button Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 40px;
+      display: flex;
+      gap: 50px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .logo-side {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      opacity: 0;
+      animation: fadeInDown 1s forwards;
+    }
+
+    .button-panel {
+      flex: 2;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .button-panel h2 {
+      font-size: 30px;
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      border: none;
+      border-radius: 35px;
+      padding: 14px 28px;
+      margin: 12px 0;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button .arrow {
+      display: inline-block;
+      font-size: 18px;
+      transition: transform 0.4s ease;
+    }
+
+    .button:hover .arrow {
+      transform: translateX(6px);
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(to right, #ff5e62, #ff9966);
+    }
+
+    /* Animation */
+    @keyframes fadeInDown {
+      0% { transform: translateY(-40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .button-panel h2 {
+        font-size: 24px;
+      }
+
+      .button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Logo -->
+    <div class="logo-side">
+      <div class="logo" id="logo"></div>
+    </div>
+
+    <!-- Right Buttons -->
+    <div class="button-panel">
+      <h2>Quick Actions</h2>
+      <button class="button" style="animation-delay: 1s;"><span class="arrow">➤</span> Home Dashboard</button>
+      <button class="button" style="animation-delay: 1.2s;"><span class="arrow">➤</span> My Profile</button>
+      <button class="button" style="animation-delay: 1.4s;"><span class="arrow">➤</span> Messages</button>
+      <button class="button" style="animation-delay: 1.6s;"><span class="arrow">➤</span> Settings</button>
+      <button class="button" style="animation-delay: 1.8s;"><span class="arrow">➤</span> Help Center</button>
+      <button class="button" style="animation-delay: 2s;"><span class="arrow">➤</span> Logout</button>
+    </div>
+  </div>
+
+  <script>
+    // Animate logo and buttons on load
+    window.onload = function () {
+      document.getElementById('logo').style.opacity = '1';
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach((btn, index) => {
+        setTimeout(() => {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+        }, 1000 + index * 200);
+      });
+    };
+  </script>
+
+
+<!-- Example Button -->
+<button class="button">
+  <div class="icon-area"><i class="fas fa-tachometer-alt"></i></div>
+  <div class="label-area">
+    <div class="title">Dashboard</div>
+    <div class="subtitle">Go to main control area</div>
+  </div>
+</button>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elegant UI Panel with Icons</title>
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+      padding: 40px 60px;
+      max-width: 1100px;
+      width: 100%;
+      gap: 50px;
+    }
+
+    .logo-side {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      width: 160px;
+      height: 160px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeInDown 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .button-panel {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .button-panel h2 {
+      font-size: 30px;
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    .button {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      border: none;
+      border-radius: 30px;
+      padding: 16px 26px;
+      margin: 12px 0;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .icon-area {
+      font-size: 20px;
+      padding-top: 3px;
+    }
+
+    .label-area {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .label-area .title {
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .label-area .subtitle {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    @keyframes fadeInDown {
+      0% { transform: translateY(-30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 30px;
+      }
+
+      .button {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Logo Section -->
+    <div class="logo-side">
+      <div class="logo" id="logo"></div>
+    </div>
+
+    <!-- Button Panel -->
+    <div class="button-panel">
+      <h2>Choose an Action</h2>
+
+      <button class="button" style="animation-delay: 1s;">
+        <div class="icon-area"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="label-area">
+          <div class="title">Dashboard</div>
+          <div class="subtitle">Go to main control area</div>
+        </div>
+      </button>
+
+      <button class="button" style="animation-delay: 1.3s;">
+        <div class="icon-area"><i class="fas fa-user-cog"></i></div>
+        <div class="label-area">
+          <div class="title">Profile Settings</div>
+          <div class="subtitle">Manage your personal info</div>
+        </div>
+      </button>
+
+      <button class="button" style="animation-delay: 1.6s;">
+        <div class="icon-area"><i class="fas fa-chart-line"></i></div>
+        <div class="label-area">
+          <div class="title">Analytics</div>
+          <div class="subtitle">View stats & reports</div>
+        </div>
+      </button>
+
+      <button class="button" style="animation-delay: 1.9s;">
+        <div class="icon-area"><i class="fas fa-envelope-open-text"></i></div>
+        <div class="label-area">
+          <div class="title">Messages</div>
+          <div class="subtitle">Check your inbox</div>
+        </div>
+      </button>
+
+      <button class="button" style="animation-delay: 2.2s;">
+        <div class="icon-area"><i class="fas fa-question-circle"></i></div>
+        <div class="label-area">
+          <div class="title">Help Center</div>
+          <div class="subtitle">Need support? Get help here</div>
+        </div>
+      </button>
+
+      <button class="button" style="animation-delay: 2.5s;">
+        <div class="icon-area"><i class="fas fa-sign-out-alt"></i></div>
+        <div class="label-area">
+          <div class="title">Logout</div>
+          <div class="subtitle">Exit your account safely</div>
+        </div>
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    // Animate logo and buttons on load
+    window.onload = function () {
+      document.getElementById('logo').style.opacity = '1';
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach((btn, index) => {
+        setTimeout(() => {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+        }, 1000 + index * 300);
+      });
+    };
+  </script>
+
+</body>
+</html>
+

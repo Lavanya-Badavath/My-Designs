@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IIC Activities Slider</title>
+
+  <!-- Slick Carousel CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #eaeaea;
+    }
+
+    h2.title {
+      text-align: center;
+      background: #f5faff;
+      color: #0a2a5a;
+      padding: 20px 10px;
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #f7931e;
+    }
+
+    .slider {
+      max-width: 1100px;
+      margin: 40px auto;
+      position: relative;
+    }
+
+    .slide-item {
+      background: #eafff0;
+      padding: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .slide-item .left {
+      flex: 1 1 45%;
+      padding: 10px;
+    }
+
+    .slide-item .left img {
+      width: 100%;
+      border: 3px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .slide-item .right {
+      flex: 1 1 55%;
+      padding: 20px;
+    }
+
+    .slide-item .right h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .slide-item .right p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .read-btn {
+      margin-top: 20px;
+      background: #1c1c1c;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    .slick-prev:before, .slick-next:before {
+      color: black;
+      font-size: 30px;
+    }
+
+    .slick-dots li button:before {
+      color: black;
+    }
+
+    @media (max-width: 768px) {
+      .slide-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .slide-item .left, .slide-item .right {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="title">IIC QUARTER-I ACTIVITIES FOR THE YEAR 2024–2025</h2>
+
+  <div class="slider">
+    <div class="slide-item">
+      <div class="left">
+        <img src="https://i.ibb.co/XCqkZ7t/iic1.jpg" alt="Image 1"/>
+        <img src="https://i.ibb.co/fNXx13N/iic2.jpg" alt="Image 2"/>
+      </div>
+      <div class="right">
+        <h3>Basics of Intellectual Property Rights</h3>
+        <p>
+          The Department of Artificial Intelligence and Machine Learning conducted a session on “Basics of Intellectual Property Rights” to raise awareness among faculty and students about the fundamentals of IPR.
+        </p>
+        <a href="#" class="read-btn">Read More</a>
+      </div>
+    </div>
+
+    <!-- You can duplicate this .slide-item for more slides -->
+    <!-- Example second slide -->
+    <div class="slide-item">
+      <div class="left">
+        <img src="https://i.ibb.co/CstCr1j/iic3.jpg" alt="Image 3"/>
+        <img src="https://i.ibb.co/wQyn0kx/iic4.jpg" alt="Image 4"/>
+      </div>
+      <div class="right">
+        <h3>Innovation & Entrepreneurship</h3>
+        <p>
+          An interactive workshop was organized to educate students on the importance of innovation and the steps to building successful entrepreneurial ventures in emerging technologies.
+        </p>
+        <a href="#" class="read-btn">Read More</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- jQuery + Slick Carousel JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+  <script>
+    $(document).ready(function(){
+      $('.slider').slick({
+        dots: true,
+        arrows: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        adaptiveHeight: true
+      });
+    });
+  </script>
+
+</body>
+</html>

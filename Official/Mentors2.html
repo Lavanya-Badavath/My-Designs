@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentors Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #045184;
+      margin-bottom: 30px;
+    }
+
+    .search-container {
+      display: flex;
+      position: relative;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #search {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #clearButton {
+      position: absolute;
+      right: 90px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 6px 12px;
+      font-size: 14px;
+      background-color: #8dace6;
+      border: 1px solid #122852;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 14px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff6633;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      right: 150px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      max-height: 150px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .suggestion-item {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .suggestion-item:hover, .suggestion-item.active {
+      background: #007bff;
+      color: white;
+    }
+
+    .result-item {
+      background: #045184;
+      color: white;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    .result-item p {
+      margin: 8px 0;
+    }
+
+    .result-item strong {
+      display: inline-block;
+      width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Class Advisor Details of Freshman Engineering Department </h2>
+    <div class="search-container">
+      <input type="text" id="search" placeholder="Enter Branch & Section (e.g., CSE Alpha)">
+      <button id="clearButton">Clear</button>
+      <div class="suggestions" id="suggestions"></div>
+      <button id="searchButton">Search</button>
+    </div>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const mentors = [
+      { branchsection: "CSE Alpha", classroomno: "1301", mentor1: "Mr. B. N. Siva Rama Krishna", mobile: "7893781160", mentor2: "Ms. B. kavya Sri" },
+      { branchsection: "CSE Beta", classroomno: "1312", mentor1: "Mrs. S. Archana", mobile: "8886175368", mentor2: "Dr. P. Vinay bhushan" },
+      { branchsection: "CSE Gamma", classroomno: "1306", mentor1: "Mr. K. Mahesh Raj", mobile: "7893957091", mentor2: "Dr. Syed Zareena" },
+      { branchsection: "CSE Delta", classroomno: "1307", mentor1: "Mrs. Udaya Lakshmi", mobile: "7989784966", mentor2: "Dr. M. Chalapathi Rao" },
+      { branchsection: "CSE Sigma", classroomno: "1206", mentor1: "Mrs. Perala Padma", mobile: "9966263375", mentor2: "Dr.Jibraan" },
+      { branchsection: "CSE Omega", classroomno: "1207", mentor1: "Mrs. K. Aparna", mobile: "9849819466", mentor2: "Mrs.M.V.Sucharitha" },
+      { branchsection: "CSE Zeta", classroomno: "1209", mentor1: "Mr. Joseph Judson", mobile: "9000610648", mentor2: "Dr. K.Jyothi" },
+      { branchsection: "CSE Epsilon", classroomno: "1210", mentor1: "Mr. N. Guneshwar Rao", mobile: "9491677318", mentor2: "Dr. Ch. Dhanya" },
+
+      { branchsection: "AIML Alpha", classroomno: "1401", mentor1: "Mr. Benjimin Jashua", mobile: "9866731020", mentor2: "Dr. Suman Shekhar" },
+      { branchsection: "AIML Beta", classroomno: "1413", mentor1: "Mr. K. Vijay Krupa Vatsal", mobile: "9885690840", mentor2: "Dr. V Srinivasa Chary" },
+      { branchsection: "AIML Gamma", classroomno: "1406", mentor1: "Mr. B. Avinash Babu", mobile: "7032122805", mentor2: "Mr. E. Samuel Raju" },
+      { branchsection: "AIML Delta", classroomno: "1407", mentor1: "Mr. K. Santhosh Kumar", mobile: "9848786866", mentor2: "Mr. B. Santosh" },
+      { branchsection: "AIML Sigma", classroomno: "1409", mentor1: "Mrs. Mahajyothi Mohanty", mobile: "9959155073", mentor2: "Mrs. Ida" },
+      { branchsection: "AIML Omega", classroomno: "1410", mentor1: "Mrs. Anusha Rajan", mobile: "8374640125", mentor2: "Mr. Raof Ahmad Bhat" },
+      { branchsection: "AIML Zeta", classroomno: "1309", mentor1: "Mrs. V. Naga Hema kumari", mobile: "9059972545", mentor2: "Mr. Raju Ravula" },
+      { branchsection: "AIML Epsilon", classroomno: "1310", mentor1: "Dr. Suneetha Rikhari", mobile: "8696393695", mentor2: "Physics_Faculty_1" },
+
+      { branchsection: "DS Alpha", classroomno: "1101", mentor1: "Dr.T.Suman", mobile: "8886784866", mentor2: "Mr. Vikram Kalvala" },
+      { branchsection: "DS Beta", classroomno: "1112", mentor1: "Dr. T. V. Sarath Kumar", mobile: "7989722860", mentor2: "Mr. Prasanth Kumar" },
+      { branchsection: "DS Gamma", classroomno: "1106", mentor1: "Mr. M. Praveen Kumar", mobile: "7013916785", mentor2: "Dr. Smriti Tiwari" },
+      { branchsection: "DS Delta", classroomno: "1107", mentor1: "Mr. O. Saidulu Reddy", mobile: "7032858598", mentor2: "CSE_Faculty - 1" },
+      { branchsection: "DS Sigma", classroomno: "1201", mentor1: "Dr. A. Suresh Kumar", mobile: "9989423321", mentor2: "Ms. Sadia" },
+      { branchsection: "DS Omega", classroomno: "1212", mentor1: "Mr. M. Narendher", mobile: "9491471344", mentor2: "CSE_Faculty - 3" },
+      { branchsection: "DS Zeta", classroomno: "1202", mentor1: "Mr. Y. Chinna Venkata Kondaiah", mobile: "9440618879", mentor2: "CSE_Faculty - 2" },
+
+      { branchsection: "CS Alpha", classroomno: "MA-I", mentor1: "Dr. K. Rajamallu", mobile: "9492557008", mentor2: "Dr. M. Sravani" },
+      { branchsection: "CS Beta", classroomno: "MA-II", mentor1: "Dr. P. Srinivas", mobile: "9502110484", mentor2: "Ms. Nirmala Nishi" },
+
+      { branchsection: "IoT Alpha", classroomno: "1205", mentor1: "Dr. V. Sampath Kumar", mobile: "9490122237", mentor2: "Dr.Jyothi" },
+
+      { branchsection: "IT Alpha", classroomno: "1102", mentor1: "Dr. Kashish Ali", mobile: "9849946083", mentor2: "Mrs. G. Padma" },
+      { branchsection: "IT Beta", classroomno: "1103", mentor1: "Dr. Asima", mobile: "9160192648", mentor2: "Mrs. G. Mansi Pramod" },
+      { branchsection: "IT Gamma", classroomno: "1104", mentor1: "Ms. Sadia", mobile: "8630053632", mentor2: "Mr. V. Nitesh" },
+      { branchsection: "IT Delta", classroomno: "1105", mentor1: "Mrs. Tapasree", mobile: "9182740869", mentor2: "Mrs. T. Hebsiba Rani" },
+
+      { branchsection: "ECE Alpha", classroomno: "1405", mentor1: "Dr. A. Ashok", mobile: "7989931279", mentor2: "Mrs. D. Chinni" },
+      { branchsection: "ECE Beta", classroomno: "1406", mentor1: "Dr.Haritha", mobile: "8985244921", mentor2: "Mrs Suchitra Pattabhiraman" }
+    ];
+
+    const searchInput = document.getElementById("search");
+    const suggestionsBox = document.getElementById("suggestions");
+    const resultsContainer = document.getElementById("results");
+    const clearButton = document.getElementById("clearButton");
+    let currentFocus = -1;
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase();
+      suggestionsBox.innerHTML = "";
+      currentFocus = -1;
+
+      if (query) {
+        const suggestions = mentors.filter(b => b.branchsection.toLowerCase().includes(query));
+        suggestions.forEach(branch => {
+          const item = document.createElement("div");
+          item.className = "suggestion-item";
+          item.textContent = branch.branchsection;
+          item.addEventListener("click", () => {
+            searchInput.value = branch.branchsection;
+            suggestionsBox.innerHTML = "";
+            showResults(branch.branchsection);
+          });
+          suggestionsBox.appendChild(item);
+        });
+        clearButton.style.display = "block";
+      } else {
+        clearButton.style.display = "none";
+      }
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      let items = suggestionsBox.getElementsByClassName("suggestion-item");
+      if (e.key === "ArrowDown") {
+        currentFocus++;
+        highlightItem(items);
+      } else if (e.key === "ArrowUp") {
+        currentFocus--;
+        highlightItem(items);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (currentFocus > -1 && items[currentFocus]) {
+          items[currentFocus].click();
+        } else {
+          const input = searchInput.value.trim().toLowerCase();
+          const match = mentors.find(b => b.branchsection.toLowerCase() === input);
+          if (match) {
+            searchInput.value = match.branchsection;
+            showResults(match.branchsection);
+            suggestionsBox.innerHTML = "";
+          } else {
+            resultsContainer.innerHTML = "<p>No matching section found. Please enter a valid section name.</p>";
+          }
+        }
+      }
+    });
+
+    function highlightItem(items) {
+      if (!items) return;
+      removeActive(items);
+      if (currentFocus >= items.length) currentFocus = 0;
+      if (currentFocus < 0) currentFocus = items.length - 1;
+      items[currentFocus].classList.add("active");
+      searchInput.value = items[currentFocus].textContent;
+    }
+
+    function removeActive(items) {
+      for (let item of items) {
+        item.classList.remove("active");
+      }
+    }
+
+    document.getElementById("searchButton").addEventListener("click", () => {
+      showResults(searchInput.value.trim());
+    });
+
+    clearButton.addEventListener("click", () => {
+      searchInput.value = "";
+      resultsContainer.innerHTML = "";
+      suggestionsBox.innerHTML = "";
+      clearButton.style.display = "none";
+      currentFocus = -1;
+    });
+
+    function showResults(query) {
+      const result = mentors.find(b => b.branchsection.toLowerCase() === query.toLowerCase());
+      resultsContainer.innerHTML = "";
+
+      if (!result) {
+        resultsContainer.innerHTML = "<p>No matching section found. Please enter a valid section.</p>";
+        return;
+      }
+
+      const div = document.createElement("div");
+      div.className = "result-item";
+      div.innerHTML = `
+        <p><strong>Branch & Section:</strong> ${result.branchsection}</p>
+        <p><strong>Classroom No:</strong> ${result.classroomno}</p>
+        <p><strong>Class Advisor:</strong> ${result.mentor1}</p>
+        <p><strong>Contact Number:</strong> ${result.mobile}</p>
+        <p><strong>Mentor 2:</strong> ${result.mentor2}</p>
+      `;
+      resultsContainer.appendChild(div);
+    }
+  </script>
+</body>
+</html>

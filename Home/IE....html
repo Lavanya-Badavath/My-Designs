@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Education2</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Hide the scrollbar */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Body and container styling */
+        body {
+            font-family: 'Popins semi bold', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .read-more {
+            color: #f85d04;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1em;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .read-more:hover {
+            color: #350672;border: #FEE715;
+        }
+
+        .read-more::after {
+            content: ' ↗';
+            transition: transform 0.3s ease, margin-left 0.3s ease;
+            transform: translateX(0); /* Reset transform */
+            margin-left: 5px;
+        }
+
+        .read-more:hover::after {
+            margin-left: 5px;
+            transform: rotate(50deg) translateX(5px); /* Move the arrow to the right on hover */
+        }
+
+        .read-more.clicked::after {
+            margin-left: 5px;
+            transform: rotate(50deg) translateX(5px); /* Rotate and move arrow on click */
+        }
+
+        .container {
+            max-width: 1080px;
+            width: 100%;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Breadcrumb styling */
+        .breadcrumb {
+            font-size: 14px;
+            color: #d76300;
+            margin-bottom: 20px;
+            
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            width: 200px;
+            margin-right: 20px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-family: 'Popins semi bold', sans-serif;
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar button:hover {
+            background-color: #e8e8e8;
+        }
+
+        /* Active state for selected tab */
+        .sidebar button.active {
+            background-color: #004a8f;
+            color: white;
+        }
+
+        /* Main content styling */
+        .content {
+            flex: 1;
+        }
+
+        .content h2 {
+            color: #004a8f;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        h5 {
+            color: #004483;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+      /* Apply custom bullet style */
+    ul {
+        list-style: none; /* Remove default bullet points */
+        padding-left: 0;  /* Remove padding */
+        margin-left: 0;   /* Remove margin */
+    }
+
+    /* Custom bullet using CSS (e.g., using Unicode characters) */
+    li {
+        position: relative; /* Create space for the custom bullet */
+        padding-left: 25px; /* Add space for custom bullet */
+        margin-bottom: 10px; /* Add space between list items */
+        font-size: 16px;
+        color: #333;
+    }
+
+    li::before {
+        content: '•'; /* Unicode bullet symbol */
+        font-size: 18px; /* Size of the bullet */
+        color: #f85d04; /* Bullet color */
+        position: absolute; /* Position bullet */
+        left: 0; /* Place it on the left side of the list item */
+        top: 50%; /* Align bullet vertically */
+        transform: translateY(-50%); /* Adjust vertical alignment */
+    }
+
+    /* Adding hover effect to list items */
+    li:hover {
+        color: #004a8f;
+        cursor: pointer;
+    }
+
+    li:hover::before {
+        color: #004a8f; /* Change bullet color on hover */
+    }
+
+    /* Floating effect for list items when the content appears */
+    li {
+        animation: floatIn 0.6s ease-out forwards; /* Apply animation */
+        opacity: 0;
+        transform: translateX(50px); /* Start from the right */
+    }
+
+    /* Animation for list items */
+    @keyframes floatIn {
+        0% {
+            opacity: 0;
+            transform: translateX(50px); /* Start from the right */
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0); /* End at normal position */
+        }
+    }
+
+    /* Add delay to each list item to animate one by one */
+    li:nth-child(1) { animation-delay: 0.2s; }
+    li:nth-child(2) { animation-delay: 0.4s; }
+    li:nth-child(3) { animation-delay: 0.6s; }
+    li:nth-child(4) { animation-delay: 0.8s; }
+    li:nth-child(5) { animation-delay: 1s; }
+    li:nth-child(6) { animation-delay: 1.2s; }
+    li:nth-child(7) { animation-delay: 1.4s; }
+    li:nth-child(8) { animation-delay: 1.6s; }
+    li:nth-child(9) { animation-delay: 1.8s; }
+    li:nth-child(10) { animation-delay: 2s; }
+
+        /* Paragraph styling for fade effect */
+        .content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0;
+            transition: opacity 1s ease-out;
+            text-align: justify; /* Justify text alignment */
+        }
+
+        /* Layout styling */
+        .layout {
+            display: flex;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Video and images */
+        .media {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .media video {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .media{
+            width: 750px;
+            height: auto;
+        }
+        .media img {
+            width: 45%;
+            margin: 10px;
+            border-radius: 8px;
+        }
+
+         /* Video styling */
+         .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 8px;
+        }
+        
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+
+        /* Images Container Styling */
+        .media-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .media-images img {
+            width: 45%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 768px) {
+            .media-images {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .media-images img {
+                width: 80%;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                margin-right: 0;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .media img {
+                width: 80%;
+                margin: 10px auto;
+            }
+        }
+
+   /* ======= STYLE ======= */
+.tab-container {
+  display: flex;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.sidebar {
+  width: 200px;
+  background-color: #f3f3f3;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-btn {
+  padding: 15px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tab-btn.active {
+  background-color: #ddd;
+  font-weight: bold;
+}
+
+.content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.content-section {
+  display: none;
+}
+
+.content-section.active {
+  display: block;
+}
+
+/* === Slider === */
+.slider-wrapper {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  scroll-behavior: smooth;
+}
+
+.team-section {
+  min-width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  padding: 20px;
+  background: #e5f3fd;
+}
+
+.team-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.team-image img {
+  width: 140px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.team-text {
+  max-width: 300px;
+}
+
+/* Arrows */
+.slider-controls {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.slider-controls button {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin: 0 5px;
+}
+</style>
+
+    </head>
+<body>
+    <div class="container">
+        <!-- Breadcrumb Navigation -->
+        <div class="breadcrumb">
+            Home / <span id="breadcrumb-tab" style="color: #d76300;">International Education</span>
+        </div>
+
+<!-- ======= TABS LAYOUT START ======= -->
+ <div class="layout">
+<div class="tab-container">
+  <div class="sidebar">
+    <button class="tab-btn active" onclick="showTabContent('overview')">Overview</button>
+    <button class="tab-btn" onclick="showTabContent('advisor')">International Academic Advisors</button>
+    <button class="tab-btn" onclick="showTabContent('twinning')">Twinning Programs</button>
+    <button class="tab-btn" onclick="showTabContent('masters')">Masters Program Guidance</button>
+    <button class="tab-btn" onclick="showTabContent('collaborations')">Foreign Collaborations</button>
+    <button class="tab-btn" onclick="showTabContent('gallery')">Gallery</button>
+  </div>
+
+   <!-- Content Area -->
+            <div class="content">
+                <!-- Overview Content -->
+                <div id="overview" class="content-section active">
+                    <h2>International Education Overview</h2>
+                    <p>MRUH's International Education Cell connects, collaborates, and partners with international universities worldwide, providing quality services toward Twinning Programs and higher education. It promotes the core values of global education and offers students an opportunity to grow personally and professionally.</p>
+
+                    <!-- Video with autoplay and loop -->
+        <div class="video-container">
+            <video controls autoplay loop muted>
+                <source src="https://video.wixstatic.com/video/0c0246_b42bd7c314e041af8db217c6ad6d7ad6/480p/mp4/file.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+                </div>
+
+   <!-- International Academic Advisors -->
+        <div id="advisor" class="content-section">
+          <h2>International Academic Advisors</h2>
+          <div class="slider-wrapper" id="slider">
+            <div class="team-section">
+              <div class="team-content">
+                <div class="team-image">
+                  <img src="https://static.wixstatic.com/media/0c0246_c18d76b636634390a20a072d3f60f478~mv2.jpg" alt="01">
+                </div>
+                <div class="team-text">
+                  <h2>Pittsburg State University-USA</h2>
+                  <p>Aaron Hurt</p>
+                </div>
+              </div>
+            </div>
+            <div class="team-section">
+              <div class="team-content">
+                <div class="team-image">
+                  <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="02">
+                </div>
+                <div class="team-text">
+                  <h2>University at Buffalo-USA</h2>
+                  <p>Abhyuday Pai</p>
+                </div>
+              </div>
+            </div>
+            <div class="team-section">
+              <div class="team-content">
+                <div class="team-image">
+                  <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="03">
+                </div>
+                <div class="team-text">
+                  <h2>Anderson University-USA</h2>
+                  <p>Ryan Neal</p>
+                </div>
+              </div>
+            </div>
+
+            
+
+            
+
+          </div>
+          <div class="slider-controls">
+            <button onclick="scrollManual(-1)">&#10094;</button>
+            <button onclick="scrollManual(1)">&#10095;</button>
+          </div>
+        </div>
+
+
+    <!-- Twinning Programs Content -->
+                <div id="twinning" class="content-section">
+                    <h2>Twinning Programs</h2>
+                    <p>These programs provide a unique chance to immerse our students in different cultures, acquire global awareness, and develop practical skills that are essential for personal and professional growth.<br></p>
+                        
+                        <h5>Pittsburg State University - USA</h5>
+                        <p>MRUH has successfully signed MoU with Pittsburg State University , USA for offering 3+1 twinning program and we are glad to share that already 5 of our students are now pursuing their final year of graduation at   Pittsburg State University, USA as a part of 3+1 program.<br>
+                        <br> </p>
+                        <h5>USA Universities in Proposal For Twinning Programs</h5>
+                    
+                        <ul>
+                            <li>Northern Arizona University</li>
+                            <li>Oregon State University</li>
+                            <li>University of Massachusetts</li>
+                            <li>Texas State University</li>
+                            <li>University of Alabama</li>
+                            <li>Drew University</li>
+                        
+                        </ul>
+                 
+                    <!-- Read More -->
+                    <div class="media">
+                        <a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_145a18994de44ade84aa0068ad318ea6.pdf" class="read-more" id="readMore">Read More</a>  
+                    </div>
+                </div>
+
+                <!-- Masters Program Guidance Content -->
+                <div id="masters" class="content-section">
+                    <h2>Masters Program Guidance</h2>
+                    <p>MRUH’s International Education Cell provides exclusive and specific guidance for the higher education abroad aspirants by providing following services:</p>
+                        <ul>
+                            <li>Profile evaluation by expert Counsellor</li>
+                            <li>Guidance to Profile building by expert Career Mentor</li>
+                            <li>Suggestions on Proficiency Test</li>
+                            <li>Mentorship on SOP Writing</li>
+                            <li>Prioritizing Universities which provides Scholarship</li>
+                            <li>Providing Abroad Alumni Contacts</li>
+                        </ul>
+                    
+
+                    <!-- Video and Images -->
+                    <div class="media">
+                       
+                        <img src="https://static.wixstatic.com/media/0c0246_51d816f282e849728556aadd7a88c8e4~mv2.jpeg" alt="Image 1">
+                        <img src="https://static.wixstatic.com/media/0c0246_87d45a4f71e14267bc81b235ea67484e~mv2.jpg" alt="Image 2">
+                    </div>
+                </div>
+
+                 <!-- Foreign Collaborations Content -->
+                <div id="collaborations" class="content-section">
+                    <h2>Foreign Collaborations</h2>
+                    <p>MRUH actively collaborates with universities around the world, creating pathways for academic exchange, research initiatives, and internships. These collaborations enable students to benefit from a rich global network.</p>
+                    <ul>
+                        <li>University of Dayton - USA</li>
+                        <li>New Mexico State University - USA</li>
+                        <li>Northern Arizona University - USA</li>
+                        <li>University Of Missouri - USA</li>
+                        <li>Northeastern University - USA</li>
+                        <li>Campbellsville University - USA</li>
+                        <li>Pittsburg State University - USA</li>
+                        <li>Atlantis University - USA</li>
+                        <li>Anderson University - USA</li>
+                        <li>IDP</li>
+                        <li>ETS - India</li>
+                        
+                    </ul>
+                    
+                    
+                    <!-- Video and Images -->
+                    <div class="media">
+                        <img src="https://static.wixstatic.com/media/0c0246_51d816f282e849728556aadd7a88c8e4~mv2.jpeg" alt="Image 1">
+                        <img src="https://static.wixstatic.com/media/0c0246_87d45a4f71e14267bc81b235ea67484e~mv2.jpg" alt="Image 2">
+                    </div>
+                </div>
+
+
+                <!-- Gallery Content -->
+                <div id="gallery" class="content-section">
+                    <h2>Gallery</h2>
+                    <p>Explore the visual highlights of our international programs and partnerships. See the vibrant experiences that students have while studying abroad through our photo and video gallery.</p>
+                    <h4>Delegates of Pittsburgh State University has Visited MRUH on 01-03-2025.</h4>
+                    <!-- Images Section -->
+                    <div class="media-images">
+                        <img src="https://static.wixstatic.com/media/0c0246_2ed56e983a894964a6426c6f6ce22a1e~mv2.jpeg" alt="1">
+                        <img src="https://static.wixstatic.com/media/0c0246_852b2c9bd067492094cc0396d0cc76b2~mv2.jpeg" alt="2">
+                        <img src="https://static.wixstatic.com/media/0c0246_a647117a2c574a5e9109252a135c75d8~mv2.jpeg" alt="3">
+                        <img src="https://static.wixstatic.com/media/0c0246_11f5d17d19c0437eafb183a940155871~mv2.jpeg" alt="4">
+                        <img src="https://static.wixstatic.com/media/0c0246_9b99a628804d49578bca07aa8fa443ba~mv2.jpeg" alt="5">
+                        <img src="https://static.wixstatic.com/media/0c0246_8b3b3f58c96f4cb19c0a18cbc8cb9716~mv2.jpeg" alt="6">
+                        <img src="https://static.wixstatic.com/media/0c0246_cb9152fd72104bfb96dac790f527e4b4~mv2.jpeg" alt="7">
+                        <img src="https://static.wixstatic.com/media/0c0246_fa93e4a444204c91b441df65ca75ba0f~mv2.jpg" alt="Image 1">
+                        <img src="https://static.wixstatic.com/media/0c0246_396440ffbbf6426ca64879b064bf4235~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_0c248f86c4c5403db7f60d2d68992557~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_83901e1f4b654d2eb8770ad0f061d8ee~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_24893dbbee084244a8081663fac549e8~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_3d819f72dfd84b3faad6bfc40599d05c~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_8c87ec47c1c74640a23ffbf4bda87d34~mv2.jpg" alt="Image 3"> 
+                        <img src="https://static.wixstatic.com/media/0c0246_8c87ec47c1c74640a23ffbf4bda87d34~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_106de8cbf0a748018ab85e9f8f91ebee~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_8ff170e8f8f042b994d15628cfe8b6ae~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_0d49b30b2dc04292bbdd8bd8d9c4542d~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_053bf719757d413b842a86aede9d90a2~mv2.jpg" alt="Image 3">
+                        <img src="https://static.wixstatic.com/media/0c0246_d6ed58bcfecc4144ab1018fe01dda1ec~mv2.jpg" alt="Image 3">
+                    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+    </div>
+<!-- ======= TABS LAYOUT END ======= -->
+
+
+
+<!-- ======= SCRIPT ======= -->
+<script>
+function showTabContent(tabId) {
+  const tabs = document.querySelectorAll('.content-section');
+  const buttons = document.querySelectorAll('.tab-btn');
+
+  tabs.forEach(tab => tab.classList.remove('active'));
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  document.querySelector(`.tab-btn[onclick="showTabContent('${tabId}')"]`).classList.add('active');
+}
+
+let currentSlide = 0;
+
+function scrollManual(direction) {
+  const slider = document.getElementById("slider");
+  const slides = slider.querySelectorAll(".team-section");
+  currentSlide = (currentSlide + direction + slides.length) % slides.length;
+  slider.scrollTo({
+    left: slides[currentSlide].offsetLeft,
+    behavior: "smooth"
+  });
+}
+</script>

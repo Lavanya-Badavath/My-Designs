@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Life Sciences Department - Faculty Profiles</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+   h1 { font-size: 24px; margin-bottom: 5px; text-align: center; } 
+   .underline { display: flex; align-items: center; justify-content: center; margin-bottom: 20px; } 
+   .underline span { width: 50px; height: 5px; background-color: #FFBA08; margin-right: 10px; } 
+   .underline div { width: 100px; height: 3px; background-color: #045184; }
+
+    .faculty-table { 
+      width: 30%; /*Flexible width*/
+      max-width: 400px; /* ✅ Prevents it from stretching too much on large screens */
+      margin: 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .faculty-row {
+      display: flex;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .faculty-row:hover {
+      transform: scale(1.10);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .faculty-photo {
+      flex: 0 0 130px;
+      background-color: #e8edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+    .faculty-photo img {
+      width: 100%; /* ✅ Fill container width */
+      height: auto;/* ✅ Keep aspect ratio */
+      max-width: 110px;/* ✅ Limit size on desktop */
+      
+    }
+    .faculty-details {
+      flex: 1;
+      padding: 20px 25px;
+    }
+    .faculty-details h2 {
+      margin: 0 0 8px 0;
+      color: #003366;
+      font-size: 20px;
+    }
+    .faculty-details .qualification {
+      color: #777;
+      font-size: 14px;
+      margin: 4px 0;
+    }
+    .faculty-details .designation {
+      color: #222;
+      font-weight: 600;
+      font-size: 15px;
+      margin: 4px 0;
+    }
+    .faculty-details p strong {
+      color: rgb(255, 115, 0);
+      font-weight: 600;
+    }
+    .faculty-details p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #333;
+      font-weight: 500;
+    }
+   /* ✅ Mobile Responsive */
+    @media screen and (max-width: 768px) {
+  .faculty-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .faculty-photo {
+    flex: none;
+    padding: 10px;
+  }
+  .faculty-photo img {
+    max-width: 150px; /* ✅ Slightly bigger for mobile */
+  }
+  .faculty-details {
+    padding: 15px;
+  }
+  .faculty-details h2 {
+    font-size: 18px;
+  }
+  .faculty-details .qualification,
+  .faculty-details .designation,
+  .faculty-details p {
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 20px;
+    padding: 15px;
+  }
+}
+  </style>
+</head>
+<body>
+
+
+<h1>B.Sc. BMB - Faculty Profile</h1>
+  <div class="underline">
+    <span></span>
+    <div></div>
+  </div>
+
+<div class="faculty-table">
+
+  <!-- Faculty 1 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_629c7942cfe2409fb52c0915d4fda854~mv2.jpg" alt="Dr. B.V.N.V Bharathi">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr. B.V.N.V Bharathi</h2>
+      <p class="designation">Assistant Professor & Head, Department of Life Sciences</p>
+      <p class="qualification">MSc. Microbiology, B.Ed, Ph.D. in Microbiology, CTET, TSTET, APTET</p>
+      <p><strong>Experience:</strong> 13.5 years (Teaching & Research)</p>
+    </div>
+  </div>
+
+  <!-- Faculty 2 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_9dae91847921412095e657fa3b1595c0~mv2.jpg" alt="Dr. Muni Kumar Dokka">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr. Muni Kumar Dokka</h2>
+      <p class="designation">Associate Professor</p>
+      <p class="qualification">M.Sc. Biochemistry, Ph.D Biochemistry, PDF Biochemistry, CSIR-UGC NET, GATE, RGNF</p>
+      <p><strong>Experience:</strong> 11 Years (Teaching), 14 Years (Research)</p>
+    </div>
+  </div>
+
+  <!-- Faculty 3 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_7b100cc69cab497da10b2a186a9cf6e8~mv2.jpg" alt="Dr. Vinod Kumar Yata">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr. Vinod Kumar Yata</h2>
+      <p class="designation">Associate Professor</p>
+      <p class="qualification">M.Tech (Biotechnology), Ph.D</p>
+      <p><strong>Experience:</strong> Teaching - 6 Years, Research - 5 Years</p>
+    </div>
+  </div>
+
+  <!-- Faculty 4 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_5a4f8f665eb340b58f6fe0d0774b98d6~mv2.jpg" alt="L.M. Vinathi Priyadarshini">
+    </div>
+    <div class="faculty-details">
+      <h2>L.M. Vinathi Priyadarshini</h2>
+      <p class="designation">Assistant Professor</p>
+      <p class="qualification">M.Sc., B.Ed, APSET (Ph.D) in Biotechnology</p>
+      <p><strong>Experience:</strong> 20 Years</p>
+    </div>
+  </div>
+
+  <!-- Faculty 5 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_e4ddbc5b29294bde8897b216010fe66f~mv2.jpg" alt="R. Bharath Naik">
+    </div>
+    <div class="faculty-details">
+      <h2>R. Bharath Naik</h2>
+      <p class="designation">Assistant Professor</p>
+      <p class="qualification">MSc Medical Microbiology, MA Psychology</p>
+      <p><strong>Experience:</strong> 5.6 Years</p>
+    </div>
+  </div>
+
+  <!-- Faculty 6 -->
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://static.wixstatic.com/media/0c0246_a991125e0e614b7cb3ada53262f156bb~mv2.jpg" alt="Koelia Chatterjee">
+    </div>
+    <div class="faculty-details">
+      <h2>Koelia Chatterjee</h2>
+      <p class="designation">Assistant Professor</p>
+      <p class="qualification">MSc. Microbiology</p>
+      <p><strong>Experience:</strong> Industry - 4 Years, Teaching - 1 Year</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

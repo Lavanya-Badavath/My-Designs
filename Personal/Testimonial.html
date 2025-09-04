@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How To Make Testimonial Slider On Website Using HTML CSS JavaScript</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .hero{
+            background-color: #ff676d;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+        .hero h1{
+            text-align: center;
+            color: #fff;
+            padding-top: 80px;
+            font-size: 40px;
+        }
+        .slide-row{
+            display: flex;
+            width: 3200px;
+        }
+        .slide-col{
+            width: 800px;
+            height: 400px;
+            position: relative;
+        }
+        .user-img{
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+        }
+        .user-img img{
+            height: 100%;
+            border-radius: 10px;
+        }
+        .user-text{
+            background: #2d3a59;
+            width: 520px;
+            height: 250px;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 10px;
+            color: #d3d4d6;
+            padding: 45px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+        .user-text p{
+            font-size: 18px;
+            line-height: 24px;
+        }
+        .user-text h3{
+            margin: 35px 0 5px;
+            color: #fff;
+        }
+        
+        .container{
+            width: 800px;
+            height: 400px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Testimonial</h1>
+        <div class="container">
+            <div class="Testimonial">
+                <div class="slide-row">
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum eos expedita neque, ipsam consectetur veniam quam odit dolor dicta possimus laudantium ab ullam error, ratione excepturi. In inventore consequuntur non!</p>
+                            <h3>Mst. Moxielavanya</h3>
+                            <p>Frontend Developer</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="../Personal/Images/Moxielavanya (2).jpeg">
+                        </div>
+                    </div>
+
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum eos expedita neque, ipsam consectetur veniam quam odit dolor dicta possimus laudantium ab ullam error, ratione excepturi. In inventore consequuntur non!</p>
+                            <h3>Manaswini</h3>
+                            <p>Lawyer</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="../Personal/Images/Moxielavanya (2).jpeg">
+                        </div>
+                    </div>
+
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum eos expedita neque, ipsam consectetur veniam quam odit dolor dicta possimus laudantium ab ullam error, ratione excepturi. In inventore consequuntur non!</p>
+                            <h3>Rithvin</h3>
+                            <p>Business</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="../Personal/Images/Moxielavanya (2).jpeg">
+                        </div>
+                    </div>
+
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum eos expedita neque, ipsam consectetur veniam quam odit dolor dicta possimus laudantium ab ullam error, ratione excepturi. In inventore consequuntur non!</p>
+                            <h3>Kishan</h3>
+                            <p>HDFC Life Personal Manager</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="../Personal/Images/Moxielavanya (2).jpeg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

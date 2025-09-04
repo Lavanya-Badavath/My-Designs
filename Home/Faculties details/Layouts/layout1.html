@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only One Section Expand (Auto Height)</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        background: #e6e9f0;
+        padding: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    nav a {
+        text-decoration: none;
+        color: #333;
+        padding: 8px 16px;
+        margin: 0 6px;
+        border-radius: 6px;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+    nav a:hover, nav a.active {
+        background: #cdd4f0;
+        color: #000;
+    }
+    section {
+        height: 0;
+        overflow: hidden;
+        padding: 0 20px;
+        transition: height 0.5s ease, padding 0.5s ease;
+        background: #fff;
+    }
+    section.active {
+        padding: 20px;
+    }
+    /* Soft colors per section */
+    #home { background: #fff4f4; }
+    #about { background: #f4fff7; }
+    #services { background: #f4f9ff; }
+    #contact { background: #faf4ff; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="active" data-section="home">Home</a>
+    <a href="#" data-section="about">About</a>
+    <a href="#" data-section="services">Services</a>
+    <a href="#" data-section="contact">Contact</a>
+</nav>
+
+<section id="home" class="active">
+    <h2>Welcome to Home</h2>
+    <p>This is the home section content with some text that makes it longer.</p>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>We are a creative team making smooth, modern designs.</p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <p>We provide innovative solutions for your needs.</p>
+    <p>Extra details here to make the section taller so you can see auto height in action.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Let's connect and create something great together.</p>
+</section>
+
+<script>
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('section');
+
+    function setHeight(section) {
+        section.style.height = section.scrollHeight + "px";
+    }
+
+    function collapseAll() {
+        sections.forEach(sec => {
+            sec.style.height = 0;
+            sec.classList.remove('active');
+        });
+        navLinks.forEach(l => l.classList.remove('active'));
+    }
+
+    // Set initial height for default active section
+    setHeight(document.querySelector("section.active"));
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const targetSection = document.getElementById(link.dataset.section);
+
+            collapseAll();
+            link.classList.add('active');
+            targetSection.classList.add('active');
+            setHeight(targetSection);
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design Studio Cards</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    .carousel-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .card {
+      flex: 0 0 90%;
+      max-width: 800px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      scroll-snap-align: center;
+      position: relative;
+    }
+
+    .card-image {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-text {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: #ff9c00;
+      color: white;
+    }
+
+    .card-text h5 {
+      letter-spacing: 2px;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card-text h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .card-text p {
+      font-size: 14px;
+      color: #fceac4;
+    }
+
+    .card-text p a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* For smaller screens */
+    @media (max-width: 768px) {
+      .card {
+        flex-direction: column;
+      }
+
+      .card-image {
+        border-radius: 10px 10px 0 0;
+      }
+
+      .card-text {
+        border-radius: 0 0 10px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carousel-container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-image">
+        <img src="https://cdn.pixabay.com/photo/2023/10/03/18/34/woman-8289369_1280.jpg" alt="Agency" />
+      </div>
+      <div class="card-text">
+        <h5>DESIGN STUDIO</h5>
+        <h2>We build brands for the modern world</h2>
+        <p>Image from <a href="https://freepik.com" target="_blank">Freepik</a></p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-image">
+        <img src="https://cdn.pixabay.com/photo/2016/03/27/22/22/business-1280977_1280.jpg" alt="Team" />
+      </div>
+      <div class="card-text">
+        <h5>CREATIVE TEAM</h5>
+        <h2>Ideas that inspire and captivate your audience</h2>
+        <p>Image from <a href="https://freepik.com" target="_blank">Freepik</a></p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-image">
+        <img src="https://cdn.pixabay.com/photo/2022/09/27/06/55/woman-7482939_1280.jpg" alt="Design" />
+      </div>
+      <div class="card-text">
+        <h5>VISUAL DESIGN</h5>
+        <h2>Smart visuals to make your brand unforgettable</h2>
+        <p>Image from <a href="https://freepik.com" target="_blank">Freepik</a></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

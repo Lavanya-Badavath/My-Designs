@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>International Education</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .tab-btn:hover {
+      background-color: #004a99;
+    }
+
+    .content-section {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    /* Team section styles */
+    .slider-wrapper {
+      display: flex;
+      overflow: hidden;
+      width: 100%;
+      max-width: 700px;
+      margin: 20px auto;
+      scroll-behavior: smooth;
+    }
+
+    .team-section {
+      min-width: 100%;
+      box-sizing: border-box;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      padding: 20px;
+      background: #e5f3fd;
+    }
+
+    .team-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .team-image img {
+      width: 140px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .team-text {
+      max-width: 300px;
+    }
+
+    .slider-controls {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .slider-controls button {
+      margin: 0 10px;
+      padding: 8px 16px;
+      border: none;
+      background-color: #004a99;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .team-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .team-image img {
+        width: 100px;
+      }
+
+      .team-text {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>International Education @ MRUH</h1>
+
+  <div class="tab-buttons">
+    <button class="tab-btn" onclick="showTabContent('advisors')">International Academic Advisors</button>
+    <button class="tab-btn" onclick="showTabContent('masters')">Masters Program Guidance</button>
+    <button class="tab-btn" onclick="showTabContent('twinning')">Twinning/Transfer Programs</button>
+    <button class="tab-btn" onclick="showTabContent('collaborations')">International Collaborations</button>
+    <button class="tab-btn" onclick="showTabContent('gallery')">Gallery</button>
+  </div>
+
+  <div id="advisors" class="content-section active">
+    <h2>International Academic Advisors</h2>
+    <p>Our International Academic Advisors are esteemed faculty and professionals from globally reputed universities. They guide MRUH students in academic, research, and career planning through international exposure and mentorship.</p>
+
+    <div class="slider-wrapper" id="advisor-slider">
+      <div class="team-section">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="images/f1.jpg" alt="Dr. Rammohan Tallapragada" />
+          </div>
+          <div class="team-text">
+            <h3>Dr. Rammohan Tallapragada</h3>
+            <p>Assistant Professor, Civil Engineering, Lamar University, Texas, USA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-section">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="images/f2.jpg" alt="Dr. Meherwan P Boyce" />
+          </div>
+          <div class="team-text">
+            <h3>Dr. Meherwan P Boyce</h3>
+            <p>Professor Emeritus, Department of Mechanical Engineering, Texas A&M University, Texas, USA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <button onclick="slide(-1)">← Prev</button>
+      <button onclick="slide(1)">Next →</button>
+    </div>
+  </div>
+
+  <div id="masters" class="content-section">
+    <h2>Masters Program Guidance</h2>
+    <p>MRUH’s International Education Cell provides exclusive and specific guidance for higher education abroad aspirants through the following services:</p>
+    <ul>
+      <li>Profile evaluation by expert Counsellor</li>
+      <li>Guidance to Profile building by expert Career Mentor</li>
+      <li>Suggestions on Proficiency Test</li>
+      <li>Mentorship on SOP Writing</li>
+      <li>Prioritizing Universities which provide Scholarship</li>
+      <li>Providing Abroad Alumni Contacts</li>
+    </ul>
+  </div>
+
+  <div id="twinning" class="content-section">
+    <h2>Twinning/Transfer Programs</h2>
+    <p>MRUH offers credit transfer options that allow students to complete part of their academic program in India and the remaining at a foreign university:</p>
+    <ul>
+      <li>2+2 Programs – First 2 years at MRUH & next 2 years abroad</li>
+      <li>3+1 Programs – First 3 years at MRUH & final year abroad</li>
+      <li>3+1+1 Programs – Final year of UG & PG Degree abroad</li>
+      <li>Semester Exchange Programs – Study 1 semester abroad</li>
+    </ul>
+  </div>
+
+  <div id="collaborations" class="content-section">
+    <h2>International Collaborations</h2>
+    <p>MRUH is establishing collaborations with renowned universities for academic exchange, research, and global exposure:</p>
+    <ul>
+      <li>Student Exchange Programs</li>
+      <li>Faculty Exchange & Joint Research</li>
+      <li>Collaborative Degrees & MOUs</li>
+    </ul>
+  </div>
+
+  <div id="gallery" class="content-section">
+    <h2>Gallery</h2>
+    <p>Coming soon: Glimpses of International Visits, Guest Lectures, Collaborations & Events.</p>
+  </div>
+
+  <script>
+    function showTabContent(tabId) {
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach((section) => {
+        section.classList.remove('active');
+      });
+
+      const activeSection = document.getElementById(tabId);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+    }
+
+    let currentIndex = 0;
+    function slide(direction) {
+      const slider = document.getElementById('advisor-slider');
+      const sections = slider.querySelectorAll('.team-section');
+      currentIndex = (currentIndex + direction + sections.length) % sections.length;
+      slider.scrollLeft = sections[currentIndex].offsetLeft;
+    }
+  </script>
+</body>
+</html>

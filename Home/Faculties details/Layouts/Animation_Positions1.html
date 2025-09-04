@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Fade Animations Demo</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .box {
+    width: 200px;
+    height: 100px;
+    background: #4CAF50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2em;
+  }
+
+  /* Fade In */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .fadeIn {
+    animation: fadeIn 1s ease forwards;
+  }
+
+  /* Fade In Down */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fadeInDown {
+    animation: fadeInDown 1s ease forwards;
+  }
+
+  /* Fade In Up */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fadeInUp {
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  /* Fade In Left */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .fadeInLeft {
+    animation: fadeInLeft 1s ease forwards;
+  }
+
+  /* Fade In Right */
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .fadeInRight {
+    animation: fadeInRight 1s ease forwards;
+  }
+
+  /* Fade Out */
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  .fadeOut {
+    animation: fadeOut 1s ease forwards;
+  }
+
+  /* Fade Out Up */
+  @keyframes fadeOutUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-50px); }
+  }
+  .fadeOutUp {
+    animation: fadeOutUp 1s ease forwards;
+  }
+
+  /* Fade Out Down */
+  @keyframes fadeOutDown {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(50px); }
+  }
+  .fadeOutDown {
+    animation: fadeOutDown 1s ease forwards;
+  }
+
+  /* Fade Out Left */
+  @keyframes fadeOutLeft {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-50px); }
+  }
+  .fadeOutLeft {
+    animation: fadeOutLeft 1s ease forwards;
+  }
+
+  /* Fade Out Right */
+  @keyframes fadeOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(50px); }
+  }
+  .fadeOutRight {
+    animation: fadeOutRight 1s ease forwards;
+  }
+</style>
+</head>
+<body>
+
+<div class="box fadeIn">Fade In</div>
+<div class="box fadeInDown">Fade In Down</div>
+<div class="box fadeInUp">Fade In Up</div>
+<div class="box fadeInLeft">Fade In Left</div>
+<div class="box fadeInRight">Fade In Right</div>
+<div class="box fadeOut">Fade Out</div>
+<div class="box fadeOutUp">Fade Out Up</div>
+<div class="box fadeOutDown">Fade Out Down</div>
+<div class="box fadeOutLeft">Fade Out Left</div>
+<div class="box fadeOutRight">Fade Out Right</div>
+
+</body>
+</html>

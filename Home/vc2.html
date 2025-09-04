@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vice-Chancellor | [University Name]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f6fa;
+      color: #333;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .vc-card {
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 800px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .vc-card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid #004aad;
+      margin-bottom: 20px;
+    }
+
+    .vc-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #004aad;
+    }
+
+    .vc-card h3 {
+      font-weight: 400;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .vc-card p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .counters {
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 40px 20px;
+      margin-top: -60px;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    .counter {
+      text-align: center;
+    }
+
+    .counter h2 {
+      font-size: 2.2rem;
+      color: #004aad;
+    }
+
+    .counter p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .about-section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      color: #004aad;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .counters {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="vc-card">
+      <img src="https://via.placeholder.com/160" alt="VC Photo" />
+      <h1>Prof. Dr. [VC Name]</h1>
+      <h3>Hon’ble Vice-Chancellor – [University Name]</h3>
+      <p>“Transforming Education with Vision, Integrity & Innovation”</p>
+    </div>
+  </section>
+
+  <!-- Counters -->
+  <section class="counters">
+    <div class="counter">
+      <h2>35+</h2>
+      <p>Years of Experience</p>
+    </div>
+    <div class="counter">
+      <h2>150+</h2>
+      <p>Research Papers</p>
+    </div>
+    <div class="counter">
+      <h2>60+</h2>
+      <p>International Lectures</p>
+    </div>
+    <div class="counter">
+      <h2>25</h2>
+      <p>Major Awards</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>Message from the Vice-Chancellor</h2>
+    <p>
+      “It is my utmost privilege to lead [University Name] in its mission of fostering innovation, research, and inclusive education. As the Vice-Chancellor, I believe that a university is not just an institution, but a lighthouse guiding the younger generation toward intellectual excellence, moral strength, and social responsibility.
+      <br><br>
+      With a global perspective and local values, we strive to make our university a hub of knowledge, discovery, and service to society.”
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 [University Name] | Office of the Vice-Chancellor
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vice-Chancellor | [University Name]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #ffffff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,50,0.6), rgba(0,0,100,0.5)), url('https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: white;
+      text-align: center;
+    }
+    .vc-card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      animation: slideUp 1.5s ease-out;
+    }
+    .vc-card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid #004aad;
+      margin-bottom: 20px;
+    }
+    .vc-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #004aad;
+    }
+    .vc-card h3 {
+      color: #f57c00;
+      margin-bottom: 20px;
+    }
+    .vc-card p {
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .counters {
+      display: flex;
+      justify-content: space-around;
+      background: #f1f1f1;
+      padding: 40px 20px;
+      flex-wrap: wrap;
+    }
+    .counter {
+      text-align: center;
+      margin: 20px;
+      transition: transform 0.4s;
+    }
+    .counter:hover {
+      transform: scale(1.1);
+    }
+    .counter i {
+      font-size: 2.5rem;
+      color: #004aad;
+      margin-bottom: 10px;
+    }
+    .counter h2 {
+      font-size: 2rem;
+      color: #f57c00;
+    }
+    .counter p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .about-section {
+      background: #e3f2fd;
+      padding: 60px 20px;
+      margin: 40px auto;
+      max-width: 1000px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s ease;
+    }
+    .about-section h2 {
+      font-size: 2rem;
+      color: #004aad;
+      margin-bottom: 20px;
+    }
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    .video-section, .gallery-section, .download-section, .language-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    iframe {
+      width: 80%;
+      height: 400px;
+      border: none;
+      border-radius: 10px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-download {
+      padding: 10px 20px;
+      background: #004aad;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .btn-download:hover {
+      background: #f57c00;
+    }
+
+    .language-toggle {
+      margin-top: 20px;
+    }
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="vc-card">
+      <img src="https://via.placeholder.com/160" alt="VC Photo">
+      <h1>Prof. Dr. [VC Name]</h1>
+      <h3>Hon’ble Vice-Chancellor – [University Name]</h3>
+      <p>“Transforming Education with Vision, Integrity & Innovation”</p>
+    </div>
+  </section>
+
+  <!-- Counters -->
+  <section class="counters">
+    <div class="counter">
+      <i class="fas fa-user-graduate"></i>
+      <h2>35+</h2>
+      <p>Years of Experience</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-file-alt"></i>
+      <h2>150+</h2>
+      <p>Research Papers</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-globe"></i>
+      <h2>60+</h2>
+      <p>International Lectures</p>
+    </div>
+    <div class="counter">
+      <i class="fas fa-award"></i>
+      <h2>25</h2>
+      <p>Major Awards</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section">
+    <h2>Message from the Vice-Chancellor</h2>
+    <p>
+      It is my utmost privilege to lead [University Name] in its mission of fostering innovation, research, and inclusive education. As the Vice-Chancellor, I believe that a university is not just an institution, but a lighthouse guiding the younger generation toward intellectual excellence, moral strength, and social responsibility.<br><br>
+      With a global perspective and local values, we strive to make our university a hub of knowledge, discovery, and service to society.
+    </p>
+  </section>
+
+  <!-- Video -->
+  <section class="video-section">
+    <h2 style="color:#004aad;">Welcome Video</h2>
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section">
+    <h2 style="color:#004aad;">Leadership Moments</h2>
+    <div class="gallery">
+      <img src="https://via.placeholder.com/200x150" alt="event 1">
+      <img src="https://via.placeholder.com/200x150" alt="event 2">
+      <img src="https://via.placeholder.com/200x150" alt="event 3">
+    </div>
+  </section>
+
+  <!-- Download CV -->
+  <section class="download-section">
+    <h2 style="color:#004aad;">Download Bio / CV</h2>
+    <a href="#" class="btn-download" download>Download Now</a>
+  </section>
+
+  <!-- Language Toggle -->
+  <section class="language-section">
+    <h2 style="color:#004aad;">Language</h2>
+    <div class="language-toggle">
+      <button onclick="toggleLang('en')">English</button>
+      <button onclick="toggleLang('te')">తెలుగు</button>
+    </div>
+    <div class="lang-content active" id="lang-en">
+      <p>Welcome to the Office of the Vice-Chancellor.</p>
+    </div>
+    <div class="lang-content" id="lang-te">
+      <p>కులపతిగారి కార్యాలయానికి స్వాగతం.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 [University Name] | Office of the Vice-Chancellor
+  </footer>
+
+  <script>
+    function toggleLang(lang) {
+      document.getElementById('lang-en').classList.remove('active');
+      document.getElementById('lang-te').classList.remove('active');
+      document.getElementById('lang-' + lang).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

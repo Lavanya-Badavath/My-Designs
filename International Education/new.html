@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>International Education</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+    nav {
+      background: #0052cc;
+      padding: 10px 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    nav button {
+      padding: 10px;
+      width: 160px;
+      border: none;
+      color: white;
+      background: #f7931e;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .content-section {
+      display: none;
+      padding: 30px;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    .video-container {
+      margin-top: 20px;
+    }
+
+    .video-container video {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      display: block;
+      margin: auto;
+    }
+
+    /* Advisors Section */
+    .team-section {
+      position: relative;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0052cc 50%, #f7931e 50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.6s ease;
+      width: 100%;
+      height: 100%;
+    }
+
+    .team-card {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+    }
+
+    .team-content {
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 80px 40px;
+      border-radius: 12px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .team-image {
+      flex: 1 1 500px;
+      z-index: 2;
+      animation: slideInRight 0.8s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .team-image img {
+      width: 100%;
+      max-width: 500px;
+      border: 8px solid white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .team-text {
+      position: absolute;
+      bottom: -40px;
+      left: 500px;
+      background: rgb(241, 199, 199);
+      padding: 30px;
+      max-width: 250px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 3;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .team-text h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .team-text p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      bottom: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-buttons button {
+      padding: 10px 20px;
+      font-weight: bold;
+      background: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    @keyframes slideInRight {
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .team-text {
+        position: static;
+        margin-top: 20px;
+        max-width: 90%;
+      }
+
+      .team-image img {
+        max-width: 90%;
+      }
+
+      .team-section {
+        flex-direction: column;
+        padding: 20px;
+        height: auto;
+        background: #f7931e;
+      }
+
+      .team-card {
+        padding: 20px;
+      }
+
+      .team-content {
+        flex-direction: column;
+      }
+
+      .team-image {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Buttons -->
+  <nav>
+    <button onclick="showSection('overview')">Overview</button>
+    <a href="#advisor-section"><button>International Academic Advisors</button></a>
+  </nav>
+
+  <!-- Overview Section -->
+  <div id="overview" class="content-section active">
+    <h2>International Education Overview</h2>
+    <p>MRUH's International Education Cell connects, collaborates, and partners with international universities worldwide, providing quality services toward Twinning Programs and higher education. It promotes the core values of global education and offers students an opportunity to grow personally and professionally.</p>
+
+    <div class="video-container">
+      <video controls autoplay loop muted>
+        <source src="https://video.wixstatic.com/video/0c0246_b42bd7c314e041af8db217c6ad6d7ad6/480p/mp4/file.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <!-- International Academic Advisors Section -->
+  <div id="advisor-section" class="team-section">
+    <div class="slider-wrapper" id="slider">
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Advisor 1">
+          </div>
+          <div class="team-text">
+            <h2>Pittsburg State University-USA</h2>
+            <p>Aaron Hurt</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="Advisor 2">
+          </div>
+          <div class="team-text">
+            <h2>University at Buffalo-USA</h2>
+            <p>Abhyuday Pai</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="Advisor 3">
+          </div>
+          <div class="team-text">
+            <h2>Anderson University-USA</h2>
+            <p>Ryan Neal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">Prev</button>
+      <button onclick="nextSlide()">Next</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    const slider = document.getElementById('slider');
+    const totalSlides = document.querySelectorAll('.team-card').length;
+    let currentIndex = 0;
+
+    function updateSlide() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlide();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ Accordion</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #fff4f0;
+      padding: 40px;
+      color: #5a3d2b;
+    }
+
+    .faq-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f0b8a0;
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      color: #843215;
+      transition: color 0.3s ease;
+    }
+
+    .faq-question.active {
+      color: #f45317;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.4s ease;
+      padding: 0 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .faq-answer.open {
+      padding-top: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+      color: #f45317;
+    }
+
+    .faq-question.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Optional scrollbar style */
+    .faq-answer::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .faq-answer::-webkit-scrollbar-thumb {
+      background: #ec691f;
+      border-radius: 4px;
+    }
+
+    .faq-answer::-webkit-scrollbar-track {
+      background: #ffe8d7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question">
+        How do I find a babysitter near me online?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        How should I handle interviewing sitters?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        <p>
+          Practice questions beforehand, ask about experience, and observe how the sitter interacts with your child.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        How much should I pay my babysitter?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        <p>
+          Babysitting rates vary depending on location, experience, and number of children. Research local averages.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Which childcare type is right for me?
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="faq-answer">
+        <p>
+          It depends on your needs. Babysitters, nannies, and daycare centers each have their own benefits and tradeoffs.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll(".faq-question");
+
+    questions.forEach((question) => {
+      question.addEventListener("click", () => {
+        const answer = question.nextElementSibling;
+        const isActive = question.classList.contains("active");
+
+        // Close all
+        questions.forEach((q) => {
+          q.classList.remove("active");
+          q.nextElementSibling.classList.remove("open");
+        });
+
+        // Open selected
+        if (!isActive) {
+          question.classList.add("active");
+          answer.classList.add("open");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

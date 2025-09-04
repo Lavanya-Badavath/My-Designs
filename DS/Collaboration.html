@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+/* General styles */
+body {
+      margin: 0;
+      font-family: 'Poppins Extra Light', sans-serif;
+      line-height: 1.6;
+    }
+
+        /* Hostel administration section */
+    .hostel-admin-section {
+      padding: 2rem;
+    }
+
+    .hostel-admin-section h2 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #045184;
+    }
+
+    .accordion {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      border: 1px solid #EC691F;
+      margin-bottom: 10px;
+    }
+
+    .accordion-header {
+      background-color: #EC691F;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 1rem;
+      text-align: left;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header:hover {
+      background-color: #f3b23a;
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 1rem;
+      border-top: 1px solid #ccc;
+    }
+
+    .accordion-content p {
+      margin: 0;
+    }
+
+    .accordion-header::after {
+      content: "+";
+    }
+
+    .accordion-header.active::after {
+      content: "-";
+    }
+    /* Responsive Design */
+/* Medium Devices (Tablets: 768px - 1024px) */
+@media (max-width: 1024px) {
+  .hostel-admin-section {
+    padding: 1.5rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .accordion-header {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+
+  .accordion-content {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Small Devices (Mobile Phones ≤ 768px) */
+@media (max-width: 768px) {
+  .hostel-admin-section {
+    padding: 1rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .accordion-header {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+    flex-direction: row;
+  }
+
+  .accordion-content {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Extra Small Devices (≤ 480px) */
+@media (max-width: 480px) {
+  .hostel-admin-section {
+    padding: 0.8rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .accordion-header {
+    font-size: 0.85rem;
+    padding: 0.7rem;
+  }
+
+  .accordion-content {
+    font-size: 0.85rem;
+    padding: 0 0.8rem;
+  }
+}
+    </style>
+</head>
+<body>
+    <section class="hostel-admin-section">
+        <h2>COLLABORATION</h2>
+        <div class="accordion">
+          <div class="accordion-item">
+            <div class="accordion-header">NASSCOM</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University is now a member of NASSCOM (National Association of Software and Services Companies), membership ID: NSCM/2021/141/6481.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">VIRTUAL LABS</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University and VIRTUAL LABS had agreed upon an MoU, to designate Malla Reddy University as a Nodal centre for Virtual Labs in Telangana.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">ICT Academy</div>
+            <div class="accordion-content">
+              <p>An MoU, Memorandum of Understanding was signed between Malla Reddy university and ICT ACADEMY with the aim of equipping faculty members with required skills and knowledge.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">CAMBRIDGE Empower 2</div>
+            <div class="accordion-content">
+              <p>An MoU, Memorandum of Understanding was signed between Malla Reddy university and Cambridge empower 2 with the aim of augmenting speaking, reading, listening and writing skills for all the MRU students of 1st year.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Servicenow</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University and Servicenow Company has a Memorandum of Understanding (MoU) which aims to provide training on their services like IT Service Management, IT Operations Management, Securty Operations, Integrated Risk Management, etc., and to provide opportunities to freshers. Servicenow is a multinational company located north America, Latin America, Europe, Middle East, Africa, Asia and Japan.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">SALESFORCE</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University and Salesforce has agreed upon and Memorandum of Understanding (MoU) that operates on scale and personalize experiences by Data Cloud which drives for success and Innovation for students community.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">TECH MAHINDRA</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University, Hyderabad and Tech Mahindra has Memorandum of Understanding (MoU) to disrupt old ideas, blaze new trails, and help enterprises transform and scale at unparalleled speed. Tech Mahindra is a global consulting service and systems integrator that operates in over 90+ countries, delivering solutions with a unique blend of digital innovation and robust, industry-strong processes.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">NTT DATA</div>
+            <div class="accordion-content">
+              <p>This MOU between NTT DATA and MRU is executed with the objective of fostering collaboration between the two institutions to promote industrial and academic interaction and innovation to help enhance the pool of student talent and to hire top-notch inspired students from the Computer Science and Engineering Streams to work on emerging technologies with an intent to develop products for future’s Salesforce Technology</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Springer</div>
+            <div class="accordion-content">
+              <p>MRU and Springer have signed a Memorandum of Understanding (MoU) to collaborate in the fields of research, academic publishing, and knowledge dissemination. This partnership aims to enhance research opportunities for students and faculty by providing access to high-quality academic resources, publishing support, and global exposure through Springer’s renowned journals and conferences. Through this collaboration, both institutions are committed to promoting innovation, scholarly excellence, and the advancement of knowledge across various disciplines. </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">FTCCI ICT</div>
+            <div class="accordion-content">
+              <p>The Federation of Telangana Chamber of Commerce and Industry has launched an ambitious Industry Academia Connect initiative with an objective to solve the challenge of Talent needs of the Industry.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Eduskills </div>
+            <div class="accordion-content">
+              <p>MRU and EduSkills have signed a Memorandum of Understanding (MoU) to collaborate on skill development, training, and career enhancement initiatives for students. This partnership aims to bridge the gap between academia and industry by providing students with access to cutting-edge certification programs, hands-on training, and industry-recognized courses in areas such as cloud computing, cybersecurity, AI, and networking.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Coursera</div>
+            <div class="accordion-content">
+              <p>MRU and Coursera have signed a Memorandum of Understanding (MoU) to collaborate on enhancing digital learning and skill development for students and faculty. Through this partnership, students will gain access to world-class courses, professional certifications, and specialized training programs offered by top global universities and industry leaders on Coursera’s platform.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">NPTEL</div>
+            <div class="accordion-content">
+              <p>MRU and NPTEL (National Programme on Technology Enhanced Learning) have signed a Memorandum of Understanding (MoU) to enhance digital learning and technical education for students and faculty. Through this collaboration, MRU students will have access to high-quality online courses, expert-led video lectures, and certification programs offered by IITs and IISc. This partnership aims to bridge the gap between academic learning and industry requirements, providing students with valuable skills in engineering, science, management, and emerging technologies. </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Institute of Management and Foreign Studies (IMFS) </div>
+            <div class="accordion-content">
+              <p>MRU and the Institute of Management and Foreign Studies (IMFS) have signed a Memorandum of Understanding (MoU) to collaborate on guiding and preparing students for higher education opportunities abroad. Through this partnership, students will receive expert training for international entrance exams such as GRE, GMAT, IELTS, and TOEFL, along with personalized counselling for university admissions, visa processing, and scholarship assistance. This collaboration aims to equip students with the skills, knowledge, and resources needed to secure admissions in prestigious universities worldwide. </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">Global Tree</div>
+            <div class="accordion-content">
+              <p>MRU and Global Tree have signed a Memorandum of Understanding (MoU) to collaborate on enhancing global education and career opportunities for students. Through this partnership, students will receive expert guidance on study abroad programs, university admissions, visa processing, and scholarship assistance for top destinations such as the USA, Canada, UK, Australia, and Germany. Additionally, Global Tree will provide specialized training for international entrance exams like GRE, GMAT, IELTS, and TOEFL, ensuring students are well-prepared for global academic and career success.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">HCL Technologies</div>
+            <div class="accordion-content">
+              <p>Malla Reddy University has entered into a Memorandum of Understanding (MoU) with HCL Technologies to collaborate on embedded testing and software testing. This partnership focuses on enhancing our students' technical skills through industry-relevant training and practical hands-on experience. We strive to bridge the gap between academic learning and industry demands, preparing our students for successful careers in the fast-evolving fields of software and embedded systems testing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <script>
+        // Accordion functionality
+        const headers = document.querySelectorAll('.accordion-header');
+        headers.forEach(header => {
+          header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            header.classList.toggle('active');
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+          });
+        });
+      </script>
+</body>
+</html>

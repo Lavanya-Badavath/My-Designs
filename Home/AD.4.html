@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Team Section</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    #scroll-wrapper {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      width: 100vw;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+    }
+
+    .team-section {
+      flex: 0 0 100vw;
+      height: 100vh;
+      background: #768cad;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      scroll-snap-align: start;
+    }
+
+    .team-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+    .team-image {
+      flex: 1 1 500px;
+      z-index: 2;
+    }
+
+    .team-image img {
+  width: 100%;
+  max-width: 500px;
+  border: 8px solid white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+    .team-text {
+      position: absolute;
+      bottom: -140px;
+      left: 480px;
+      background: white;
+      padding: 30px;
+      max-width: 350px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 3;
+    }
+
+    .team-text h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+    .team-text p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  background: #fc7a00;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  margin-top: 10px;
+}
+
+    .team-text a {
+      color: #0052cc;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .team-text {
+        position: static;
+        margin-top: 20px;
+        max-width: 90%;
+      }
+
+      .team-image img {
+        max-width: 90%;
+      }
+
+      .team-section {
+        flex-direction: column;
+        padding: 20px;
+        height: auto;
+        background: #f7931e;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-wrapper">
+    <div class="team-section">
+      <div class="team-content">
+        <div class="team-image">
+          <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Our Team">
+        </div>
+        <div class="team-text">
+          <h2>Our Team</h2>
+          <p>
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="team-content">
+        <div class="team-image">
+          <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Our Team">
+        </div>
+        <div class="team-text">
+          <h2>Our Team</h2>
+          <p>
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="team-content">
+        <div class="team-image">
+          <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Our Team">
+        </div>
+        <div class="team-text">
+          <h2>Our Team</h2>
+          <p>
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="team-section">
+      <div class="team-content">
+        <div class="team-image">
+          <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Our Team">
+        </div>
+        <div class="team-text">
+          <h2>Our Team</h2>
+          <p>
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scrollWrapper = document.getElementById('scroll-wrapper');
+    const sections = document.querySelectorAll('.team-section');
+    let currentIndex = 0;
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % sections.length;
+      sections[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'start' });
+    }, 4000); // every 4 seconds
+  </script>
+
+</body>
+</html>

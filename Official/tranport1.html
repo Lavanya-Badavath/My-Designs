@@ -1,0 +1,2025 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            padding-top: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #045184;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6633;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #search {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .clear-button {
+            position: absolute;
+            right: 110px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #555;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            /* Hidden by default */
+        }
+
+        #clearButton {
+            position: absolute;
+            right: 90px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: #555;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #clearButton:hover {
+            background: #e0e0e0;
+        }
+
+
+
+        button {
+            padding: 8px 15px;
+            font-size: 14px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff6633;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .suggestion-item:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+        .result-item {
+            padding: 10px;
+            background: #045184;
+            color: white;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .result-item p {
+            margin: 5px 0;
+        }
+
+        .result-item strong {
+            display: inline-block;
+            width: 120px;
+        }
+
+        .result-item button {
+            font-size: 12px;
+            padding: 5px 10px;
+            background: #ffc107;
+            color: #333;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .result-item button:hover {
+            background: #e0a800;
+        }
+
+        .details {
+            margin-top: 20px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            /* Hide overflow initially */
+            position: relative;
+            max-width: 100%;
+            height: 150px;
+            /* Fixed height for scroll */
+        }
+
+        .details h2 {
+            color: #045184;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            white-space: nowrap;
+            animation: scroll 15s linear infinite;
+        }
+
+        .details ul li {
+            display: inline-block;
+            padding: 10px;
+            background-color: #f7f7f7;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .details ul li span {
+            display: block;
+            text-align: center;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>TRANSPORT</h2>
+        <h1>Search Route by Stage / Pickup Point</h1>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Enter Stage / Pickup Point">
+            <button id="clearButton" style="display: none;">Clear</button>
+            <div class="suggestions" id="suggestions"></div>
+            <button id="searchButton">Search</button>
+        </div>
+        <div id="results" class="results"></div>
+        <div id="details" class="details" style="display: none;"></div>
+    </div>
+
+    <script>
+        const routes = [
+            // Route 1 (Sangareddy)
+                {
+                stage: "Sangareddy Chowrastha",
+                route: "Sangareddy 1-1",
+                vehicle: "0428",
+                driver: "Chepyla Yadagiri",
+                mobile: "9866306064",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Kandhi",
+                route: "Sangareddy 1-1",
+                vehicle: "0428",
+                driver: "Chepyla Yadagiri",
+                mobile: "9866306064",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Kavalampet",
+                route: "Sangareddy 1-1",
+                vehicle: "0428",
+                driver: "Chepyla Yadagiri",
+                mobile: "9866306064",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Isnapur",
+                route: "Sangareddy 1-1",
+                vehicle: "0428",
+                driver: "Chepyla Yadagiri",
+                mobile: "9866306064",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Muttangi (Outer ring road)",
+                route: "Sangareddy 1-1",
+                vehicle: "0428",
+                driver: "Chepyla Yadagiri",
+                mobile: "9866306064",
+                time: "8:00 AM"
+            },
+            // Route 1-2 (Sangareddy 1-2)
+                {
+                stage: "Sangareddy Chowrastha",
+                route: "Sangareddy 1-2",
+                vehicle: "5848 (Girls)",
+                driver: "Erupula Raju",
+                mobile: "9440691914",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Kandhi",
+                route: "Sangareddy 1-2",
+                vehicle: "5848 (Girls)",
+                driver: "Erupula Raju",
+                mobile: "9440691914",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Kavalampet",
+                  route: "Sangareddy 1-2",
+                vehicle: "5848 (Girls)",
+                driver: "Erupula Raju",
+                mobile: "9440691914",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Isnapur",
+                route: "Sangareddy 1-2",
+                vehicle: "5848 (Girls)",
+                driver: "Erupula Raju",
+                mobile: "9440691914",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Muttangi (Outer ring road)",
+                route: "Sangareddy 1-2",
+                vehicle: "5848 (Girls)",
+                driver: "Erupula Raju",
+                mobile: "9440691914",
+                time: "8:00 AM"
+            },
+
+            // Route 2 (L.B. Nagar 2-1)
+            {
+                stage: "L.B. Nagar Metro Station",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:15 AM"
+            },
+            {
+                stage: "Astalakshmi Temple Kaman",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Kottapet (PVT Market)",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:22 AM"
+            },
+            {
+                stage: "Chaitanyapuri (Bus Stop)",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:25 AM"
+            },
+            {
+                stage: "Dilsukhnagar (Kamala Hospital)",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:25 AM"
+            },
+                        {
+                stage: "TV - Tower (Malakpet)",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:30 AM"
+            },
+                        {
+                stage: "Malakpet D Mart)",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:32 AM"
+            },
+                        {
+                stage: "Nalgonda X Road",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "7:35 AM"
+            },
+                        {
+                stage: "MRU",
+                route: "L.B Nagar 2-1",
+                vehicle: "2228",
+                driver: "D.Venkatesh",
+                mobile: "9505815353",
+                time: "9:00 AM"
+            },
+            { stage: "Chadharghat – Police Station", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "7:30 AM" },
+            { stage: "Koti – Hospital", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "7:35 AM" },
+            { stage: "Narayanaguda – Balaji Sweet", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "7:40 AM" },
+            { stage: "Himayat Nagar – Signal", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "7:42 AM" },
+            { stage: "Liberty", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "7:45 AM" },
+            { stage: "MRU", route: "L.B Nagar 2-2", vehicle: "0429", driver: "K. Shankar", mobile: "9912866459", time: "9:00 AM" },
+            
+            // Route 3 (B N Reddy 3-1)
+            {
+                stage: "Owaisi Hospital",
+                route: "B N Reddy 3-1",
+                vehicle: "6236",
+                driver: "M.Ramesh",
+                mobile: "9573800592",
+                time: "7:15 AM"
+            },
+            {
+                stage: "Manda Mallamma",
+                route: "B N Reddy 3-1",
+                vehicle: "6236",
+                driver: "M.Ramesh",
+                mobile: "9573800592",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Alkapuri Signal",
+                route: "B N Reddy 3-1",
+                vehicle: "6236",
+                driver: "M.Ramesh",
+                mobile: "9573800592",
+                time: "7:25 AM"
+            },
+            {
+                stage: "Nagole Supraja Hospital",
+                route: "B N Reddy 3-1",
+                vehicle: "6236",
+                driver: "M.Ramesh",
+                mobile: "9573800592",
+                time: "7:30 AM"
+            },
+            {
+                stage: "MRU",
+                route: "B N Reddy 3-1",
+                vehicle: "6236",
+                driver: "M.Ramesh",
+                mobile: "9573800592",
+                time: "9:00 AM"
+            },
+            // Route 3 (B N Reddy 3-2)
+            {
+                stage: "B N Reddy – Amma Hospital",
+                route: "B N Reddy 3-2",
+                vehicle: "6125",
+                driver: "Y.Yadaiah",
+                mobile: "9398800321",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Omkar Nagar",
+                route: "B N Reddy 3-2",
+                vehicle: "6125",
+                driver: "Y.Yadaiah",
+                mobile: "9398800321",
+                time: "7:23 AM"
+            },
+            {
+                stage: "Sagar Ring Road",
+                route: "B N Reddy 3-2",
+                vehicle: "6125",
+                driver: "Y.Yadaiah",
+                mobile: "9398800321",
+                time: "7:25 AM"
+            },
+            {
+                stage: "Srikar Hospital",
+                route: "B N Reddy 3-2",
+                vehicle: "6125",
+                driver: "Y.Yadaiah",
+                mobile: "9398800321",
+                time: "7:28 AM"
+            },
+            {
+                stage: "MRU",
+                route: "B N Reddy 3-2",
+                vehicle: "6125",
+                driver: "Y.Yadaiah",
+                mobile: "9398800321",
+                time: "9:00 AM"
+            },
+            // Route 3 (B N Reddy 3-3)
+            {
+                stage: "Sushma D Mart",
+                route: "B N Reddy 3-3",
+                vehicle: "6261",
+                driver: "B.Shankar Babu",
+                mobile: "8341623891",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Raghavendra Tiffin Center",
+                route: "B N Reddy 3-3",
+                vehicle: "6261",
+                driver: "B.Shankar Babu",
+                mobile: "8341623891",
+                time: "7:22 AM"
+            },
+            {
+                stage: "Chintalakunta Check Post",
+                route: "B N Reddy 3-3",
+                vehicle: "6261",
+                driver: "B.Shankar Babu",
+                mobile: "8341623891",
+                time: "7:25 AM"
+            },
+            {
+                stage: "L.B.Nagar BATA Showroom",
+                route: "B N Reddy 3-3",
+                vehicle: "6261",
+                driver: "B.Shankar Babu",
+                mobile: "8341623891",
+                time: "7:30 AM"
+            },
+            {
+                stage: "MRU",
+                route: "B N Reddy 3-3",
+                vehicle: "6261",
+                driver: "B.Shankar Babu",
+                mobile: "8341623891",
+                time: "9:00 AM"
+            },
+            // Route 3 (B N Reddy 3-4)
+            {
+                stage: "Uppal 1 – Metro",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Uppal 2 – Bus Stop",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:32 AM"
+            },
+            {
+                stage: "Survey of India",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Street No. 8",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:38 AM"
+            },
+            {
+                stage: "Habsiguda – Metro",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Diamond Point",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "8:00 AM"
+            },
+            {
+                stage: "MRU",
+                route: "B N Reddy 3-4",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "9:00 AM"
+            },
+            // Route 3 (B N Reddy 3-5)
+            {
+                stage: "Tarnaka – Bus Stop",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Mettuguda",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:33 AM"
+            },
+            {
+                stage: "St. Ann’s School",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Trimulgherry X Road",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Dairy Farm Road (Petrol Pump)",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "8:00 AM"
+            },
+            {
+                stage: "MRU",
+                route: "B N Reddy 3-5",
+                vehicle: "6584",
+                driver: "M.Venkat Reddy",
+                mobile: "9177175555",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Mehdipatnam (143 Pillar)",
+                route: "Mehdipatnam 4-1",
+                vehicle: "2880",
+                driver: "P.Sravan Kumar",
+                mobile: "9398359341",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Langar House Bypass Road (100 Pillar)",
+                route: "Mehdipatnam 4-1",
+                vehicle: "2880",
+                driver: "P.Sravan Kumar",
+                mobile: "9398359341",
+                time: "7:25 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Mehdipatnam 4-1",
+                vehicle: "2880",
+                driver: "P.Sravan Kumar",
+                mobile: "9398359341",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Mehdipatnam Bus Stand (018 Pillar)",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "7:25 AM"
+            },
+            {
+                stage: "CM Camp Office (Pulla Reddy Sweet Shop)",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Rasulpura Police Station",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Paradise",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "7:55 AM"
+            },
+            {
+                stage: "Thad Bund Signal",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "8:00 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Mehdipatnam 4-2",
+                vehicle: "9567",
+                driver: "Moinuddin",
+                mobile: "7396572984",
+                time: "9:00 AM"
+            },{
+                stage: "NMDC Stop",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Masab Tank",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Pension Office",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:38 AM"
+            },
+            {
+                stage: "Care Hospital",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:42 AM"
+            },
+            {
+                stage: "G.V.K. Mall",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:43 AM"
+            },
+            {
+                stage: "Ameerpet Big Bazaar",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:46 AM"
+            },
+            {
+                stage: "Mytrivanam",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "7:50 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Mehdipatnam 4-3",
+                vehicle: "2880",
+                driver: "Sravan / K. Srinivas",
+                mobile: "9398359341 / 9989856137",
+                time: "9:00 AM"
+            },
+            {
+                stage: "MMR Garden",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:10 AM"
+            },
+            {
+                stage: "Suchitra",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:20 AM"
+            },
+            {
+                stage: "Jeedimetla – Bus Stop (Gandhi Statue)",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:25 AM"
+            },
+            {
+                stage: "Balaji Hospital",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:25 AM"
+            },
+            {
+                stage: "D-Mart",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:26 AM"
+            },
+            {
+                stage: "Cine Planet – Bus Stop",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:30 AM"
+            },
+            {
+                stage: "Prajay – Bus Stop",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:30 AM"
+            },
+            {
+                stage: "Kompally X Road",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:30 AM"
+            },
+            {
+                stage: "Dulapally",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "8:40 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Mehdipatnam 4-4",
+                vehicle: "2287",
+                driver: "P.Bramaiah",
+                mobile: "7013086371",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Uppal Parking",
+                route: "Uppal 5-1",
+                vehicle: "8898",
+                driver: "K.Sudharshan Reddy",
+                mobile: "9985099205",
+                time: "7:05 AM"
+            },
+            {
+                stage: "Ambedkar Statue",
+                route: "Uppal 5-1",
+                vehicle: "8898",
+                driver: "K.Sudharshan Reddy",
+                mobile: "9985099205",
+                time: "7:12 AM"
+            },
+            {
+                stage: "Boduppal – Kaman",
+                route: "Uppal 5-1",
+                vehicle: "8898",
+                driver: "K.Sudharshan Reddy",
+                mobile: "9985099205",
+                time: "7:17 AM"
+            },
+            {
+                stage: "Ferozguda – Kaman",
+                route: "Uppal 5-1",
+                vehicle: "8898",
+                driver: "K.Sudharshan Reddy",
+                mobile: "9985099205",
+                time: "7:20 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Uppal 5-1",
+                vehicle: "8898",
+                driver: "K.Sudharshan Reddy",
+                mobile: "9985099205",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Uppal Bus Stand",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Uppal Gandhi Statue",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "7:23 AM"
+            },
+            {
+                stage: "Sitaphalmandi",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Chilkalguda X Road",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Bowenpally Police Station",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "8:00 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Uppal 5-2",
+                vehicle: "2549",
+                driver: "Sagar Reddy",
+                mobile: "9866263779",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Ramanthapur Vishal Mart",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:15 AM"
+            },
+            {
+                stage: "Sri Ramana Theatre – Amberpet",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:20 AM"
+            },
+            {
+                stage: "Ali Cafe",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:25 AM"
+            },
+            {
+                stage: "6 No. (Chey Number)",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Shivam road",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Ashok Nagar",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Tank Bund Bus Stop (PS)",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Old Bowenpally",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "8:00 AM"
+            },
+            {
+                stage: "Pulla Reddy House",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "8:02 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Chey Number 6-1",
+                vehicle: "6127",
+                driver: "P.Laxmaiah",
+                mobile: "9542567108",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Ram Nagar Bus Stop",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:30 AM"
+            },
+            {
+                stage: "VST",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:35 AM"
+            },
+            {
+                stage: "RTC – X Road",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Golconda – X Road",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:37 AM"
+            },
+            {
+                stage: "Musheerabad – Metro Station",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:39 AM"
+            },
+            {
+                stage: "Bhoiguda – Bus Stop",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "7:40 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Chey Number 6-2",
+                vehicle: "6128",
+                driver: "G Ramesh",
+                mobile: "6281733120",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Patancheru – Government Hospital",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "7:25 AM"
+            },
+            {
+                stage: "R C Puram – Bus Stop",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Bheeramguda – Khamman",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Ashok Nagar – Bus Stop",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Jyothi Nagar – Bus Stop",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "7:40 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-1",
+                vehicle: "4379",
+                driver: "Ch.Yadagiri",
+                mobile: "9553377212",
+                time: "9:00 AM"
+            },
+            {
+                stage: "BHEL",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:30 AM"
+            },
+            {
+                stage: "ChandaNagar Bus Stop",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Gangaram Signal",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Deepthi Srinagar Bus Stop",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Madhinaguda Vijetha Supermarket",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:45 AM"
+            },
+            {
+                stage: "Miyapur K.S. Bakery",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "7:46 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-2",
+                vehicle: "2878",
+                driver: "Shiva Kumar",
+                mobile: "7338477617",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Patancheru – Government Hospital",
+                route: "BHEL 7-3",
+                vehicle: "3911",
+                driver: "S.K.Ahmed Pasha",
+                mobile: "8328536241",
+                time: "7:20 AM"
+            },
+            {
+                stage: "R C Puram – Bus Stop",
+                route: "BHEL 7-3",
+                vehicle: "3911",
+                driver: "S.K.Ahmed Pasha",
+                mobile: "8328536241",
+                time: "7:25 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-3",
+                vehicle: "3911",
+                driver: "S.K.Ahmed Pasha",
+                mobile: "8328536241",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Bheeramguda Khamman",
+                route: "BHEL 7-4",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Ashok Nagar – Bus Stop",
+                route: "BHEL 7-4",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:38 AM"
+            },
+            {
+                stage: "Jyothi Nagar – Bus Stop",
+                route: "BHEL 7-4",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:40 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-4",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "9:00 AM"
+            },
+            {
+                stage: "BHEL",
+                route: "BHEL 7-5",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Chanda Nagar Bus Stop",
+                route: "BHEL 7-5",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:32 AM"
+            },
+            {
+                stage: "Chanda Nagar – BSNL",
+                route: "BHEL 7-5",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "7:35 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-5",
+                vehicle: "3910",
+                driver: "Abdul Raheem",
+                mobile: "9440224704",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Gangaram Signal",
+                route: "BHEL 7-6",
+                vehicle: "3908",
+                driver: "V.Peraiah",
+                mobile: "9666113215",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Deepthi Srinagar Bus Stop",
+                route: "BHEL 7-6",
+                vehicle: "3908",
+                driver: "V.Peraiah",
+                mobile: "9666113215",
+                time: "7:38 AM"
+            },
+            {
+                stage: "Madhinaguda Vijetha Supermarket",
+                route: "BHEL 7-6",
+                vehicle: "3908",
+                driver: "V.Peraiah",
+                mobile: "9666113215",
+                time: "7:42 AM"
+            },
+            {
+                stage: "Miyapur K.S. Bakery",
+                route: "BHEL 7-6",
+                vehicle: "3908",
+                driver: "V.Peraiah",
+                mobile: "9666113215",
+                time: "7:45 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-6",
+                vehicle: "3908",
+                driver: "V.Peraiah",
+                mobile: "9666113215",
+                time: "9:00 AM"
+            },
+            {
+                stage: "HDFC ATM",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "7:55 AM"
+            },
+            {
+                stage: "Maktha - CocaCola",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "8:00 AM"
+            },
+            {
+                stage: "Volvo",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "8:02 AM"
+            },
+            {
+                stage: "Bollaram Signal",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "8:02 AM"
+            },
+            {
+                stage: "Bachupally Bus Stop",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "8:10 AM"
+            },
+            {
+                stage: "Bowrampet Khamman",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "8:15 AM"
+            },
+            {
+                stage: "MRU",
+                route: "BHEL 7-7",
+                vehicle: "3907",
+                driver: "D.Yesu",
+                mobile: "8897956899",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Chirag – Public School",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Kothaguda - X Road",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "7:35 AM"
+            },
+            {
+                stage: "Kondapur – RTA Office",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "7:40 AM"
+            },
+            {
+                stage: "Hafeezpet Bridge",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "7:45 AM"
+            },
+            {
+                stage: "Allwyn – X Road",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "7:50 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Kondapur 8-1",
+                vehicle: "2286",
+                driver: "M.Appa Rao",
+                mobile: "9908740788",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Manikonda Darga",
+                route: "Hi-Tech City 9-1",
+                vehicle: "5846",
+                driver: "R.Bikshapathi",
+                mobile: "7793962284",
+                time: "7:30 AM"
+            },
+            {
+                stage: "Raidurgam – Police Station",
+                route: "Hi-Tech City 9-1",
+                vehicle: "5846",
+                driver: "R.Bikshapathi",
+                mobile: "7793962284",
+                time: "7:34 AM"
+            },
+            {
+                stage: "Nissan – Show Room",
+                route: "Hi-Tech City 9-1",
+                vehicle: "5846",
+                driver: "R.Bikshapathi",
+                mobile: "7793962284",
+                time: "7:36 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Hi-Tech City 9-1",
+                vehicle: "5846",
+                driver: "R.Bikshapathi",
+                mobile: "7793962284",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Cyber Towers",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "7:40 AM"
+            },
+            {
+                stage: "NIA",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "7:45 AM"
+            },
+            {
+                stage: "7th Phase, KPHB",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Malaysian Township",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "7:52 AM"
+            },
+            {
+                stage: "Forum Mall",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "7:55 AM"
+            },
+            {
+                stage: "Manjeera Mall",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "8:00 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Hi-Tech City 9-2",
+                vehicle: "0433",
+                driver: "K.Sambhashiva Rao",
+                mobile: "9441182872",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Forum Mall",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Manjeera Mall",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "7:51 AM"
+            },
+            {
+                stage: "HMT Hills",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "7:55 AM"
+            },
+            {
+                stage: "HMT Hills Near MNR College",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "8:00 AM"
+            },
+            {
+                stage: "Nexa Showroom, Tulsinagar",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "8:02 AM"
+            },
+            {
+                stage: "Pragathi Nagar Vijetha Supermarket",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "8:05 AM"
+            },
+            {
+                stage: "Pragathi Nagar Elephant Circle",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "8:15 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Hi-Tech City 9-3",
+                vehicle: "5849",
+                driver: "G.Manohar Kishan",
+                mobile: "7416745077",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Nexa Showroom, Tulsinagar",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:00 AM"
+            },
+            {
+                stage: "Pragathi Nagar Vijetha Supermarket",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:05 AM"
+            },
+            {
+                stage: "Pragathi Nagar Elephant Circle",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:10 AM"
+            },
+            {
+                stage: "Pragathi Nagar Kakathiya Nagar",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:15 AM"
+            },
+            {
+                stage: "Pragathi Nagar Aleep Center",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:20 AM"
+            },
+            {
+                stage: "Pragathi Nagar Exit Khamman",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:25 AM"
+            },
+            {
+                stage: "Pragathi Nagar Bharath Petrol Bunk",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "8:25 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Hi-Tech City 9-4",
+                vehicle: "6126",
+                driver: "B.Gopal Reddy",
+                mobile: "9133850925",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Cyber Towers",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "7:40 AM"
+            },
+            {
+                stage: "NIA",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "7:43 AM"
+            },
+            {
+                stage: "7th Phase – KPHB",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Malaysian Township",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "7:55 AM"
+            },
+            {
+                stage: "JNTU College",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "8:00 AM"
+            },
+            {
+                stage: "KPHB Bus Stop",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "8:02 AM"
+            },
+            {
+                stage: "Kukatpally Metro Station",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "8:05 AM"
+            },
+            {
+                stage: "Metro Mart",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "8:15 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Hi-Tech City 9-5",
+                vehicle: "2548",
+                driver: "K.Shiva Raj",
+                mobile: "8688841379",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Nizampet – X Road Vijetha Super Market",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:45 AM"
+            },
+            {
+                stage: "Nizampet – Raghavendra Function Hall",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:46 AM"
+            },
+            {
+                stage: "Nizampet – Reliance Smart",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:48 AM"
+            },
+            {
+                stage: "Nizampet – Temple Bus Stop",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Gokaraju Rangaraju",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:52 AM"
+            },
+            {
+                stage: "Rajeev Gandhi Nagar",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "7:55 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Nizampet 10-1(Boys)",
+                vehicle: "2291",
+                driver: "K. Naresh Goud",
+                mobile: "9505145218",
+                time: "9:00 AM"
+            },
+            {
+                stage: "Nizampet – X Road Vijetha Super Market",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:45 AM"
+            },
+            {
+                stage: "Nizampet – Raghavendra Function Hall",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:46 AM"
+            },
+            {
+                stage: "Nizampet – Reliance Smart",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:48 AM"
+            },
+            {
+                stage: "Nizampet – Temple Bus Stop",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:50 AM"
+            },
+            {
+                stage: "Gokaraju Rangaraju",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:52 AM"
+            },
+            {
+                stage: "Rajeev Gandhi Nagar",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "7:55 AM"
+            },
+            {
+                stage: "MRU",
+                route: "Nizampet 10-2(Girls)",
+                vehicle: "5847",
+                driver: "Anji Reddy",
+                mobile: "9948842058",
+                time: "9:00 AM"
+            },
+            { stage: "Housing Board Colony – NTR", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "7:30 AM" },
+            { stage: "Moula-ali – Bus Stop", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "7:33 AM" },
+            { stage: "A S Rao Nagar – Bus Stop", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "7:40 AM" },
+            { stage: "Sharadha – Bus Stop", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "7:42 AM" },
+            { stage: "Yapral", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "7:45 AM" },
+            { stage: "MRU", route: "ECIL 11-1", vehicle: "0654", driver: "Ramulu", mobile: "9949652537", time: "9:00 AM" },
+            { stage: "Nagaram – Nala", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "7:30 AM" },
+            { stage: "Vijaya Hospital", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "7:32 AM" },
+            { stage: "Chakripuram – Bus Stop", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "7:35 AM" },
+            { stage: "ECIL – Shivam Temple", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "7:42 AM" },
+            { stage: "Sainikpuri Defence Colony – Bus Stop", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "7:50 AM" },
+            { stage: "MRU", route: "ECIL 11-2", vehicle: "0430", driver: "T.P. Babu", mobile: "7075091474", time: "9:00 AM" },
+            { stage: "Dubai Building – Bus Stop", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:35 AM" },
+            { stage: "Dhammaiguda – X Road", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:38 AM" },
+            { stage: "Ambedkar Nagar – Bus Stop", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:40 AM" },
+            { stage: "Nobel School", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:45 AM" },
+            { stage: "Chennapur – X Road", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:46 AM" },
+            { stage: "Chennapur – Ring Road", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:46 AM" },
+            { stage: "Balaji Nagar – Bus Stop", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "7:53 AM" },
+            { stage: "MRU", route: "ECIL 11-3", vehicle: "4886", driver: "S. Narasimha", mobile: "9440010047", time: "9:00 AM" },
+            { stage: "Kushaiguda – D Mart", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "7:25 AM" },
+            { stage: "Radhika Multiplex", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "7:35 AM" },
+            { stage: "Vayapuri – RTC Bus Stop", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "7:40 AM" },
+            { stage: "Balaji Nagar – X Road", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "7:55 AM" },
+            { stage: "Kowkur – Bus Stop", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "8:00 AM" },
+            { stage: "Bollaram Water Tank", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "8:05 AM" },
+            { stage: "Risala Bazar", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "8:10 AM" },
+            { stage: "Bollaram Railway Gate", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "8:15 AM" },
+            { stage: "MRU", route: "ECIL 11-4", vehicle: "4939", driver: "P.Suresh ", mobile: "9948737501", time: "9:00 AM" },
+            { stage: "Malkajgiri – Bus Stop", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:30 AM" },
+            { stage: "Anutex", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:32 AM" },
+            { stage: "Anand Bagh – X Road", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:36 AM" },
+            { stage: "Krupa Complex", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:40 AM" },
+            { stage: "Vinayak Nagar – Bus Stop", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:43 AM" },
+            { stage: "Old PS Vasavi Bakery", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "7:47 AM" },
+            { stage: "Thirumalagiri", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "8:00 AM" },
+            { stage: "MRU", route: "Malkajgiri 12-1", vehicle: "8658", driver: "B. Venkatesh", mobile: "9494225566", time: "9:00 AM" },
+            { stage: "Naredmet X-Road", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 9059863230", time: "7:40 AM" },
+            { stage: "R.K.Puram", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "7:42 AM" },
+            { stage: "Lal Bazar", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "7:48 AM" },
+            { stage: "Lothukunta", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "7:51 AM" },
+            { stage: "Alwal Mee Seva", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "7:55 AM" },
+            { stage: "Alwal Sree Bakery", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "7:58 AM" },
+            { stage: "Alwal – IG Statue", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "8:01 AM" },
+            { stage: "F.B. Nagar", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "8:04 AM" },
+            { stage: "Loyola College", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "8:05 AM" },
+            { stage: "MRU", route: "Malkajgiri 12-2 (Girls)", vehicle: "8658 ", driver: "B.Venkatesh / K.Veeraiah ", mobile: "9494225566 / 90598632301", time: "9:00 AM" },
+            { stage: "Malkajgiri Bus Stop", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:30 AM" },
+            { stage: "Anutex", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:32 AM" },
+            { stage: "Anand Bagh X Road", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:35 AM" },
+            { stage: "Krupa Complex", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:36 AM" },
+            { stage: "Vinayak Nagar Bus Stop", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:37 AM" },
+            { stage: "Old PS Vasavi Bakery", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:38 AM" },
+            { stage: "Neredmet Railway Gate", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:40 AM" },
+            { stage: "Naredmet X-Road", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:42 AM" },
+            { stage: "R.K.Puram", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:44 AM" },
+            { stage: "Lal Bazar", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:47 AM" },
+            { stage: "Lothukunta", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:48 AM" },
+            { stage: "Alwal Mee Seva", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:50 AM" },
+            { stage: "Alwal Sree Bakery", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:55 AM" },
+            { stage: "Alwal – IG Statue", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "7:58 AM" },
+            { stage: "F.B. Nagar", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "8:00 AM" },
+            { stage: "Loyola College", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "8:00 AM" },
+            { stage: "MRU", route: "Malkajgiri 12-3", vehicle: "3820", driver: "K.Veeraiah / B. Venkatesh", mobile: "9059863230 / 9494225566", time: "9:00 AM" },
+            { stage: "Sri Ram Nagar", route: "Mothinagar 13-1", vehicle: "2214", driver: "G. Mariya Das", mobile: "7032849550", time: "7:35 AM" },
+            { stage: "Mothi Nagar", route: "Mothinagar 13-1", vehicle: "2214", driver: "G. Mariya Das", mobile: "7032849550", time: "7:40 AM" },
+            { stage: "Panduranga Nagar", route: "Mothinagar 13-1", vehicle: "2214", driver: "G. Mariya Das", mobile: "7032849550", time: "7:43 AM" },
+            { stage: "Janapriya", route: "Mothinagar 13-1", vehicle: "2214", driver: "G. Mariya Das", mobile: "7032849550", time: "7:45 AM" },
+            { stage: "MRU", route: "Mothinagar 13-1", vehicle: "2214", driver: "G. Mariya Das", mobile: "7032849550", time: "9:00 AM" },
+            { stage: "SR Nagar Bus Stop", route: "SR Nagar 14-1", vehicle: "5845", driver: "K. Srinivas", mobile: "9989856137", time: "7:40 AM" },
+            { stage: "Erragadda – Gokul Theatre", route: "SR Nagar 14-1", vehicle: "5845", driver: "K. Srinivas", mobile: "9989856137", time: "7:44 AM" },
+            { stage: "Bharath Nagar", route: "SR Nagar 14-1", vehicle: "5845", driver: "K. Srinivas", mobile: "9989856137", time: "7:48 AM" },
+            { stage: "Moosapet – Y Junction", route: "SR Nagar 14-1", vehicle: "5845", driver: "K. Srinivas", mobile: "9989856137", time: "7:55 AM" },
+            { stage: "MRU", route: "SR Nagar 14-1", vehicle: "5845", driver: "K. Srinivas", mobile: "9989856137", time: "9:00 AM" },
+            { stage: "Yousufguda – Check Post", route: "SR Nagar 14-2", vehicle: "2879", driver: "S. Parasuram", mobile: "9960081459", time: "7:30 AM" },
+            { stage: "Rehmat Nagar Statue", route: "SR Nagar 14-2", vehicle: "2879", driver: "S. Parasuram", mobile: "9960081459", time: "7:40 AM" },
+            { stage: "Karmika Nagar", route: "SR Nagar 14-2", vehicle: "2879", driver: "S. Parasuram", mobile: "9960081459", time: "7:45 AM" },
+            { stage: "IDPL – Petrol Pump", route: "SR Nagar 14-2", vehicle: "2879", driver: "S. Parasuram", mobile: "9960081459", time: "8:10 AM" },
+            { stage: "MRU", route: "SR Nagar 14-2", vehicle: "2879", driver: "S. Parasuram", mobile: "9960081459", time: "9:00 AM" },
+            { stage: "BBR – Hospital", route: "SR Nagar 14-3", vehicle: "6976", driver: "B. Shivalingam", mobile: "6309292334", time: "7:55 AM" },
+            { stage: "Balanagar", route: "SR Nagar 14-3", vehicle: "6976", driver: "B. Shivalingam", mobile: "6309292334", time: "8:05 AM" },
+            { stage: "Ganesh Nagar – Bus Stop", route: "SR Nagar 14-3", vehicle: "6976", driver: "B. Shivalingam", mobile: "6309292334", time: "8:15 AM" },
+            { stage: "Chintal – Bus Stop", route: "SR Nagar 14-3", vehicle: "6976", driver: "B. Shivalingam", mobile: "6309292334", time: "8:20 AM" },
+            { stage: "MRU", route: "SR Nagar 14-3", vehicle: "6976", driver: "B. Shivalingam", mobile: "6309292334", time: "9:00 AM" },
+            { stage: "Gajularamaram", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "8:00 AM" },
+            { stage: "Shapur – Signal", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "8:05 AM" },
+            { stage: "Shapur – Sub Station", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "8:10 AM" },
+            { stage: "Jeedimetla – Petrol Pump", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "8:15 AM" },
+            { stage: "Suraram – Bank of India", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "8:20 AM" },
+            { stage: "MRU", route: "SR Nagar 14-4", vehicle: "2551", driver: "Ram Murthy", mobile: "8185911519", time: "9:00 AM" },
+            { stage: "JNTU", route: "KPHB 15-1", vehicle: "2548", driver: "K. Shivaraj", mobile: "8688841379", time: "7:40 AM" },
+            { stage: "KPHB – Bus Stop", route: "KPHB 15-1", vehicle: "2548", driver: "K. Shivaraj", mobile: "8688841379", time: "7:45 AM" },
+            { stage: "Kukatpally Metro Station", route: "KPHB 15-1", vehicle: "2548", driver: "K. Shivaraj", mobile: "8688841379", time: "7:50 AM" },
+            { stage: "Metro Mart", route: "KPHB 15-1", vehicle: "2548", driver: "K. Shivaraj", mobile: "8688841379", time: "7:55 AM" },
+            { stage: "MRU", route: "KPHB 15-1", vehicle: "2548", driver: "K. Shivaraj", mobile: "8688841379", time: "9:00 AM" },
+            { stage: "Vivekananda Statue – Kamaan", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "7:55 AM" },
+            { stage: "Reliance Fresh", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "7:57 AM" },
+            { stage: "Ramalayam Temple", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "8:00 AM" },
+            { stage: "K L Bar", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "8:05 AM" },
+            { stage: "Balaji Sweets – Allwyn Colony", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "8:10 AM" },
+            { stage: "Jagadgiri Gutta", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "8:10 AM" },
+            { stage: "MRU", route: "KPHB 15-2", vehicle: "2288", driver: "SK. Fayazuddin", mobile: "8179047728", time: "9:00 AM" },
+            { stage: "Vivekananda Statue – Kamaan", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "7:55 AM" },
+            { stage: "Reliance Fresh", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "7:57 AM" },
+            { stage: "Ramalayam Temple", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "8:00 AM" },
+            { stage: "K L Bar", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "8:05 AM" },
+            { stage: "Balaji Sweets – Allwyn Colony", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "8:10 AM" },
+            { stage: "Jagadgiri Gutta", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "8:10 AM" },
+            { stage: "MRU", route: "KPHB 15-3", vehicle: "2723", driver: "SK. Akram", mobile: "8142566264", time: "9:00 AM" },
+            { stage: "Gajwel", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:10 AM" },
+            { stage: "Pragnapur", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:15 AM" },
+            { stage: "Gowraram", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:25 AM" },
+            { stage: "Mulugu", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:30 AM" },
+            { stage: "Vantimamidi", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:35 AM" },
+            { stage: "Turkapally", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:40 AM" },
+            { stage: "Masjidpur X Roads", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:45 AM" },
+            { stage: "Raj Bolaram", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:50 AM" },
+            { stage: "Ghanpur", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "7:55 AM" },
+            { stage: "Kistapur", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:00 AM" },
+            { stage: "Medchal Bus Depot", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:10 AM" },
+            { stage: "Medchal Check Post", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:15 AM" },
+            { stage: "CMR College Main Gate", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:20 AM" },
+            { stage: "Kandlakoya", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:25 AM" },
+            { stage: "G/Pochampally X Road", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:30 AM" },
+            { stage: "Kompally", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "8:40 AM" },
+            { stage: "MRU", route: "Gajwel 16-1", vehicle: "", driver: "K. Sai Baba", mobile: "9949310682", time: "9:00 AM" },
+
+            // Route 15-3 (KPHB)
+
+            // Route 15-3 (KPHB)
+            // Add other routes in a similar format
+        ];
+
+        const searchInput = document.getElementById("search");
+        const clearButton = document.getElementById("clearButton");
+        const suggestionsBox = document.getElementById("suggestions");
+        const resultsContainer = document.getElementById("results");
+        const detailsContainer = document.getElementById("details");
+        const searchButton = document.getElementById("searchButton");
+
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase();
+            suggestionsBox.innerHTML = "";
+            if (query) {
+                const suggestions = routes.filter(route => route.stage.toLowerCase().includes(query));
+                suggestions.forEach(route => {
+                    const suggestionItem = document.createElement("div");
+                    suggestionItem.className = "suggestion-item";
+                    suggestionItem.textContent = route.stage;
+
+                    suggestionItem.addEventListener("click", () => {
+                        searchInput.value = route.stage;
+                        suggestionsBox.innerHTML = "";
+                        searchRoutes(); // Trigger search automatically
+                    });
+
+                    suggestionsBox.appendChild(suggestionItem);
+                });
+            }
+        });
+
+        // Toggle the Clear Button visibility
+        searchInput.addEventListener("input", () => {
+            clearButton.style.display = searchInput.value ? "block" : "none";
+        });
+
+        // Clear all visible data when Clear Button is clicked
+        clearButton.addEventListener("click", () => {
+            searchInput.value = "";
+            clearButton.style.display = "none";
+            resultsContainer.innerHTML = "";
+            detailsContainer.style.display = "none";
+        });
+
+        function searchRoutes() {
+            const query = searchInput.value.toLowerCase();
+            resultsContainer.innerHTML = "";
+            detailsContainer.style.display = "none";
+
+            const filteredRoutes = query ? routes.filter(route => route.stage.toLowerCase().includes(query)) : [];
+
+            if (filteredRoutes.length === 0) {
+                resultsContainer.innerHTML = "<p>Please Enter Stage Name.</p>";
+            } else {
+                filteredRoutes.forEach(route => {
+                    const resultItem = document.createElement("div");
+                    resultItem.className = "result-item";
+                    resultItem.innerHTML = `
+                        <p><strong>Stage:</strong> ${route.stage}</p>
+                        <p><strong>Time:</strong> ${route.time}</p>
+                        <p><strong>Route:</strong> ${route.route}</p>
+                        <p><strong>Vehicle No:</strong> ${route.vehicle}</p>
+                        <p><strong>Driver Name:</strong> ${route.driver}</p>
+                        <p><strong>Mobile No.:</strong> ${route.mobile}</p>
+                        <button class="view-details-button" data-route="${route.route}">View Bus Route</button>
+                    `;
+                    resultsContainer.appendChild(resultItem);
+                });
+            }
+        }
+
+        document.getElementById("searchButton").addEventListener("click", searchRoutes);
+        searchInput.addEventListener("keypress", (event) => {
+            if (event.key === "Enter") searchRoutes();
+        });
+
+        resultsContainer.addEventListener("click", (event) => {
+            if (event.target.classList.contains("view-details-button")) {
+                const routeId = event.target.getAttribute("data-route");
+                const routeStages = routes.filter(route => route.route === routeId);
+
+                detailsContainer.innerHTML = `
+                    <h2>Details for Route: ${routeId}</h2>
+                    <ul>
+                        ${routeStages.map(stage => `<li><span>${stage.stage}</span><span>${stage.time}</span></li>`).join("")}
+                        
+                    </ul>
+                `;
+                detailsContainer.style.display = "block";
+            }
+        });
+    </script>
+</body>
+
+</html>

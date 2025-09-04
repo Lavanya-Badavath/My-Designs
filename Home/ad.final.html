@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Slider</title>
+  <style>
+    * {
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .team-section {
+      min-width: 100vw;
+      height: 100vh;
+      background: #768cad;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .team-content {
+      max-width: 900px;
+      width: 90%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .team-image {
+      flex: 1 1 500px;
+      padding: 10px;
+    }
+
+    .team-image img {
+      width: 100%;
+      max-width: 500px;
+      border: 8px solid white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .team-text {
+      flex: 1 1 350px;
+      background: #ffffff;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .team-text h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #333;
+      text-shadow: 1px 1px 2px #aaa;
+    }
+
+    .team-text p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+      text-shadow: 1px 1px 2px #ccc;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .arrow-left {
+      left: 20px;
+    }
+
+    .arrow-right {
+      right: 20px;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.5;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      opacity: 1;
+      background: #000;
+    }
+
+    @media (max-width: 768px) {
+      .team-content {
+        flex-direction: column;
+      }
+
+      .team-text {
+        max-width: 90%;
+        margin-top: 20px;
+      }
+
+      .team-image img {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="slider" class="slider-wrapper">
+  <!-- Slides (will be cloned by JS) -->
+  <div class="team-section">
+    <div class="team-content">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member">
+      </div>
+      <div class="team-text">
+        <h2>Our Team 1</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod libero vitae sem fringilla, at tincidunt nisi bibendum.</p>
+      </div>
+    </div>
+    <div class="arrow arrow-left" onclick="scrollManual(-1)">&#10094;</div>
+    <div class="arrow arrow-right" onclick="scrollManual(1)">&#10095;</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="team-section">
+    <div class="team-content">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member">
+      </div>
+      <div class="team-text">
+        <h2>Our Team 2</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod libero vitae sem fringilla, at tincidunt nisi bibendum.</p>
+      </div>
+    </div>
+    <div class="arrow arrow-left" onclick="scrollManual(-1)">&#10094;</div>
+    <div class="arrow arrow-right" onclick="scrollManual(1)">&#10095;</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="team-section">
+    <div class="team-content">
+      <div class="team-image">
+        <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member">
+      </div>
+      <div class="team-text">
+        <h2>Our Team 3</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod libero vitae sem fringilla, at tincidunt nisi bibendum.</p>
+      </div>
+    </div>
+    <div class="arrow arrow-left" onclick="scrollManual(-1)">&#10094;</div>
+    <div class="arrow arrow-right" onclick="scrollManual(1)">&#10095;</div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('slider');
+  let slides = document.querySelectorAll('.team-section');
+  const totalSlides = slides.length;
+
+  // Clone first slide for infinite effect
+  const clone = slides[0].cloneNode(true);
+  slider.appendChild(clone);
+
+  let index = 0;
+  let interval = null;
+
+  function updateDots() {
+    document.querySelectorAll('.dots').forEach((dotContainer, i) => {
+      if (i < totalSlides) {
+        dotContainer.innerHTML = '';
+        for (let j = 0; j < totalSlides; j++) {
+          const dot = document.createElement('div');
+          dot.className = 'dot' + (j === index ? ' active' : '');
+          dot.addEventListener('click', () => {
+            index = j;
+            updateSlide();
+          });
+          dotContainer.appendChild(dot);
+        }
+      }
+    });
+  }
+
+  function updateSlide() {
+    slider.style.transform = `translateX(-${index * 100}vw)`;
+    updateDots();
+  }
+
+  function scrollManual(direction) {
+    clearInterval(interval);
+    index += direction;
+    if (index < 0) index = totalSlides - 1;
+    if (index >= totalSlides) index = 0;
+    updateSlide();
+    autoScroll();
+  }
+
+  function autoScroll() {
+    interval = setInterval(() => {
+      index++;
+      if (index > totalSlides) {
+        slider.style.transition = 'none';
+        slider.style.transform = `translateX(0)`;
+        index = 1;
+        setTimeout(() => {
+          slider.style.transition = 'transform 0.6s ease-in-out';
+          slider.style.transform = `translateX(-${index * 100}vw)`;
+        }, 50);
+      } else {
+        updateSlide();
+      }
+    }, 4000);
+  }
+
+  updateDots();
+  updateSlide();
+  autoScroll();
+</script>
+
+</body>
+</html>

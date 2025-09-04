@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Fade Animations Demo</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.demo-box {
+  width: 250px;
+  height: 120px;
+  background: #ff5733;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px auto;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+/* All Fade Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-100%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+@keyframes fadeOutUp { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-100%); } }
+@keyframes fadeOutDown { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(100%); } }
+@keyframes fadeOutLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-100%); } }
+@keyframes fadeOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+
+@keyframes fadeInUpBig { from { opacity: 0; transform: translateY(2000px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeOutRightBig { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(2000px); } }
+
+.fade {
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  background: #ff5733;
+  border: none;
+  padding: 10px 15px;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover {
+  background: #ff784e;
+}
+</style>
+</head>
+<body>
+
+<h1>All Fade Animations Demo</h1>
+
+<div id="box" class="demo-box">Demo</div>
+
+<div class="buttons">
+  <button onclick="animateBox('fadeIn')">Fade In</button>
+  <button onclick="animateBox('fadeOut')">Fade Out</button>
+  <button onclick="animateBox('fadeInDown')">Fade In Down</button>
+  <button onclick="animateBox('fadeInUp')">Fade In Up</button>
+  <button onclick="animateBox('fadeInLeft')">Fade In Left</button>
+  <button onclick="animateBox('fadeInRight')">Fade In Right</button>
+  <button onclick="animateBox('fadeOutUp')">Fade Out Up</button>
+  <button onclick="animateBox('fadeOutDown')">Fade Out Down</button>
+  <button onclick="animateBox('fadeOutLeft')">Fade Out Left</button>
+  <button onclick="animateBox('fadeOutRight')">Fade Out Right</button>
+  <button onclick="animateBox('fadeInUpBig')">Fade In Up Big</button>
+  <button onclick="animateBox('fadeOutRightBig')">Fade Out Right Big</button>
+</div>
+
+<script>
+function animateBox(animationName) {
+  const box = document.getElementById('box');
+  box.className = 'demo-box fade';
+  void box.offsetWidth; // reset animation
+  box.style.animationName = animationName;
+}
+</script>
+
+</body>
+</html>

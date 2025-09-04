@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Button Section</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 40px;
+    }
+
+    .container {
+      display: flex;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 1000px;
+      width: 100%;
+      gap: 50px;
+    }
+
+    .logo-side {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeInDown 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .button-panel {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .button-panel h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      border: none;
+      border-radius: 30px;
+      padding: 14px 24px;
+      margin: 10px 0;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .button .arrow {
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .button:hover .arrow {
+      transform: translateX(6px);
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes fadeInDown {
+      0% { transform: translateY(-30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Logo Section -->
+    <div class="logo-side">
+      <div class="logo" id="logo"></div>
+    </div>
+
+    <!-- Right Button Panel -->
+    <div class="button-panel">
+      <h2>Explore Options</h2>
+      <button class="button" style="animation-delay: 1s;"><span class="arrow">➤</span> Dashboard</button>
+      <button class="button" style="animation-delay: 1.2s;"><span class="arrow">➤</span> Profile Settings</button>
+      <button class="button" style="animation-delay: 1.4s;"><span class="arrow">➤</span> Notifications</button>
+      <button class="button" style="animation-delay: 1.6s;"><span class="arrow">➤</span> Analytics</button>
+      <button class="button" style="animation-delay: 1.8s;"><span class="arrow">➤</span> Help & Support</button>
+      <button class="button" style="animation-delay: 2s;"><span class="arrow">➤</span> Logout</button>
+    </div>
+  </div>
+
+  <script>
+    // Animate logo and buttons on load
+    window.onload = function () {
+      document.getElementById('logo').style.opacity = '1';
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach((btn, index) => {
+        setTimeout(() => {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+        }, 1000 + index * 200);
+      });
+    };
+  </script>
+
+</body>
+</html>

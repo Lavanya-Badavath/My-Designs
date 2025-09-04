@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AIML Department - Faculty Profiles</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .underline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .underline span {
+      width: 50px;
+      height: 5px;
+      background-color: #FFBA08;
+      margin-right: 10px;
+    }
+
+    .underline div {
+      width: 100px;
+      height: 3px;
+      background-color: #045184;
+    }
+    
+
+    .faculty-table {
+  width: 30%;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 0 15px; /* small side padding for mobile */
+}
+    .faculty-row {
+      display: flex;
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      overflow: hidden;
+      transition: transform 0.10s ease-out,
+                  box-shadow 0.10s ease-out,
+                  border-color 0.10s ease-out,
+                  filter 0.10s ease-out;
+    }
+    .faculty-row:hover {
+      transform: scale(1.015);
+      box-shadow: 0 12px 28px rgba(0, 102, 204, 0.25);
+      border-color: #007BFF;
+      filter: brightness(1.03);
+    }
+    .faculty-photo {
+      flex: 0 0 130px;
+      background-color: #e8edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+    .faculty-photo img {
+      width: 110px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+    }
+    .faculty-details {
+      flex: 1;
+      padding: 20px 25px;
+    }
+    .faculty-details h2 {
+      margin: 0 0 8px 0;
+      color: #003366;
+      font-size: 20px;
+    }
+    .faculty-details h3 {
+      margin: 0;
+      color: #333;
+      font-size: 17px;
+    }
+    .faculty-details p strong {
+      color: rgb(255, 115, 0);
+      font-weight: 600;
+    }
+    .faculty-details p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #333;
+      font-weight: 500;
+    }
+  
+
+/* Mobile view adjustments */
+  @media (max-width: 768px) {
+    .faculty-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .faculty-photo {
+      flex: none;
+      width: 100%;
+    }
+    .faculty-photo img {
+      max-width: 90px;
+    }
+    .faculty-details {
+      padding: 10px;
+    }
+    .faculty-details h3 {
+      font-size: 16px;
+    }
+    .faculty-details p {
+      font-size: 13px;
+    }
+  }
+
+  /* Extra small devices */
+  @media (max-width: 480px) {
+    .faculty-photo img {
+      max-width: 75px;
+    }
+    .faculty-details h3 {
+      font-size: 15px;
+    }
+    .faculty-details p {
+      font-size: 12px;
+    }
+  }
+  </style>
+</head>
+<body>
+
+<h1>EEE - Faculty Profile</h1>
+  <div class="underline">
+    <span></span>
+    <div></div>
+  </div>
+
+<div class="faculty-table">
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Mr.T.Sanjeeva Rao">
+    </div>
+    <div class="faculty-details">
+      <h2>Mr.T.Sanjeeva Rao</h2>
+      <h3>I/C & Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2101T011</p>
+      <p><strong>Email ID:</strong> sanjeev@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 9701002366</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Mr. O. Saidulu Reddy">
+    </div>
+    <div class="faculty-details">
+      <h2>Mr. O. Saidulu Reddy</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUV2011T009</p>
+      <p><strong>Email ID:</strong> saidulureddy@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 7032858598</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Dr. Suman Tenali">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr. Suman Tenali</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2108T044</p>
+      <p><strong>Email ID:</strong> sumantenali@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 8886784866</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Mr. M. Narendhar">
+    </div>
+    <div class="faculty-details">
+      <h2>Mr. M. Narendhar</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2211T147</p>
+      <p><strong>Email ID:</strong> narendhar.m@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 9491471344</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Mr. M. Praveen Kumar">
+    </div>
+    <div class="faculty-details">
+      <h2>Mr. M. Praveen Kumar</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2102T017</p>
+      <p><strong>Email ID:</strong> mpraveenkumar@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 7013916785</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Dr. T V Sarath Kumar">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr. T V Sarath Kumar</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2211T161</p>
+      <p><strong>Email ID:</strong> tvsarathkumar@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 7989722860</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Mr.Y.Chinna Venkata Kondaiah">
+    </div>
+    <div class="faculty-details">
+      <h2>Mr.Y.Chinna Venkata Kondaiah</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2306T225</p>
+      <p><strong>Email ID:</strong> ychina_venkatakondaiah@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 9440618879</p>
+    </div>
+  </div>
+
+  <div class="faculty-row">
+    <div class="faculty-photo">
+      <img src="https://via.placeholder.com/110x140" alt="Dr.A.Suresh Kumar">
+    </div>
+    <div class="faculty-details">
+      <h2>Dr.A.Suresh Kumar</h2>
+      <h3>Assistant Professor</h3>
+      <p><strong>Emp ID:</strong> MRUE2504T411</p>
+      <p><strong>Email ID:</strong> drsureshkumara.a@mallareddyuniversity.ac.in</p>
+      <p><strong>Phone No.:</strong> 9989423321</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

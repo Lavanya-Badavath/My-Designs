@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDF Buttons Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f0f0f0;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .content-box {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .logo {
+      max-width: 150px;
+      margin-bottom: 40px; /* Increased gap between logo and buttons */
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 20px; /* Space between each button */
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .button::before {
+      content: '➤'; /* Arrow icon before text */
+      margin-right: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content-box {
+        padding: 30px 20px;
+      }
+
+      .button {
+        font-size: 15px;
+        padding: 12px;
+      }
+
+      .logo {
+        max-width: 120px;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="content-box">
+      <!-- LOGO IMAGE -->
+      <img src="https://static.wixstatic.com/media/4526cf_695fcce7fa68430f875150ef0060ff7b~mv2.png" class="logo" alt="Logo" />
+
+      <!-- BUTTON GROUP -->
+      <div class="button-group">
+        <!-- Buttons with hidden PDF toolbar -->
+        <a class="button" href="your-pdf-1.pdf#toolbar=0" target="_blank">PDF 1</a>
+        <a class="button" href="your-pdf-2.pdf#toolbar=0" target="_blank">PDF 2</a>
+        <a class="button" href="your-pdf-3.pdf#toolbar=0" target="_blank">PDF 3</a>
+        <a class="button" href="your-pdf-4.pdf#toolbar=0" target="_blank">PDF 4</a>
+        <a class="button" href="your-pdf-5.pdf#toolbar=0" target="_blank">PDF 5</a>
+        <a class="button" href="your-pdf-6.pdf#toolbar=0" target="_blank">PDF 6</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

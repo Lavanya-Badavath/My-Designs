@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>International Academic Advisors</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .top-bar {
+      text-align: center;
+      padding: 20px;
+      background: #f7931e;
+    }
+
+    .top-bar button {
+      background-color: #0052cc;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      width: 220px;
+    }
+
+    .team-section {
+      position: relative;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0052cc 50%, #f7931e 50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.6s ease;
+      width: 100%;
+      height: 100%;
+    }
+
+    .team-card {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+      box-sizing: border-box;
+    }
+
+    .team-content {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 80px 40px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: scale(0.95);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .team-image {
+      flex: 1 1 500px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateX(100px);
+      animation: slideInRight 0.8s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    .team-image img {
+      width: 100%;
+      max-width: 500px;
+      border: 8px solid white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .team-text {
+      position: absolute;
+      bottom: -40px;
+      left: 500px;
+      background: rgb(241, 199, 199);
+      padding: 30px;
+      max-width: 250px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(100px);
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .team-text h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .team-text p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      bottom: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-buttons button {
+      padding: 10px 20px;
+      font-weight: bold;
+      background: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+      width: 160px;
+    }
+
+    .nav-buttons button:hover {
+      background: #f7931e;
+      color: white;
+    }
+
+    @keyframes slideInRight {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .team-text {
+        position: static;
+        margin-top: 20px;
+        max-width: 90%;
+        transform: none;
+        animation: none;
+        opacity: 1;
+      }
+
+      .team-image img {
+        max-width: 90%;
+      }
+
+      .team-section {
+        flex-direction: column;
+        padding: 20px;
+        height: auto;
+        background: #f7931e;
+      }
+
+      .team-card {
+        padding: 20px;
+      }
+
+      .team-content {
+        padding: 40px 20px;
+        flex-direction: column;
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .team-image {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Button to scroll to team section -->
+  <div class="top-bar">
+    <button onclick="document.getElementById('advisors').scrollIntoView({behavior: 'smooth'});">
+      International Academic Advisors
+    </button>
+  </div>
+
+  <!-- International Academic Advisors Section -->
+  <div class="team-section" id="advisors">
+    <div class="slider-wrapper" id="slider">
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member 1">
+          </div>
+          <div class="team-text">
+            <h2>Pittsburg State University-USA</h2>
+            <p>Aaron Hurt</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member 2">
+          </div>
+          <div class="team-text">
+            <h2>University at Buffalo-USA</h2>
+            <p>Abhyuday Pai</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member 3">
+          </div>
+          <div class="team-text">
+            <h2>Anderson University-USA</h2>
+            <p>Ryan Neal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / Next Buttons -->
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">Previous</button>
+      <button onclick="nextSlide()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const totalSlides = document.querySelectorAll('.team-card').length;
+    let currentIndex = 0;
+
+    function updateSlide() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlide();
+    }
+
+    // Optional auto-slide
+    // setInterval(nextSlide, 5000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>International Education</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      width: 160px;
+      padding: 8px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #005fa3;
+    }
+
+    .content-section {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    .video-container video {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 700px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.3s ease;
+      scroll-behavior: smooth;
+    }
+
+    .team-section {
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #e5f3fd;
+    }
+
+    .team-content {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .team-image img {
+      width: 140px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .team-text {
+      max-width: 300px;
+    }
+
+    .slider-controls {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .slider-controls button {
+      background-color: #0077cc;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      font-size: 18px;
+      margin: 0 10px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .media-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .media-images img {
+      width: 240px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .media-images img:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .media-images img {
+        width: 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>International Education Cell – MRUH</h1>
+
+  <div class="tabs">
+    <button class="tab-btn" onclick="showTabContent('overview')">Overview</button>
+    <button class="tab-btn" onclick="showTabContent('advisors')">International Academic Advisors</button>
+    <button class="tab-btn" onclick="showTabContent('masters')">Masters Guidance</button>
+    <button class="tab-btn" onclick="showTabContent('twinning')">Twinning Programs</button>
+    <button class="tab-btn" onclick="showTabContent('collaborations')">Collaborations</button>
+    <button class="tab-btn" onclick="showTabContent('gallery')">Gallery</button>
+  </div>
+
+  <!-- Overview Section -->
+  <div id="overview" class="content-section active">
+    <h2>International Education Overview</h2>
+    <p>MRUH's International Education Cell connects, collaborates, and partners with international universities worldwide, providing quality services toward Twinning Programs and higher education. It promotes the core values of global education and offers students an opportunity to grow personally and professionally.</p>
+
+    <div class="video-container">
+      <video controls autoplay loop muted>
+        <source src="https://video.wixstatic.com/video/0c0246_b42bd7c314e041af8db217c6ad6d7ad6/480p/mp4/file.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <!-- International Academic Advisors Section -->
+  <div id="advisors" class="content-section">
+    <h2>International Academic Advisors</h2>
+    <div class="slider-container">
+      <div class="slider-wrapper" id="slider">
+        <div class="team-section">
+          <div class="team-content">
+            <div class="team-image">
+              <img src="https://static.wixstatic.com/media/0c0246_c18d76b636634390a20a072d3f60f478~mv2.jpg" alt="01">
+            </div>
+            <div class="team-text">
+              <h3>Pittsburg State University-USA</h3>
+              <p>Aaron Hurt</p>
+            </div>
+          </div>
+        </div>
+        <div class="team-section">
+          <div class="team-content">
+            <div class="team-image">
+              <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="02">
+            </div>
+            <div class="team-text">
+              <h3>University at Buffalo-USA</h3>
+              <p>Abhyuday Pai</p>
+            </div>
+          </div>
+        </div>
+        <div class="team-section">
+          <div class="team-content">
+            <div class="team-image">
+              <img src="https://img.freepik.com/free-photo/portrait-businessman-office_1303-26101.jpg" alt="03">
+            </div>
+            <div class="team-text">
+              <h3>Anderson University-USA</h3>
+              <p>Ryan Neal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button onclick="scrollManual(-1)">&#10094;</button>
+        <button onclick="scrollManual(1)">&#10095;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masters Guidance -->
+  <div id="masters" class="content-section">
+    <h2>Masters Program Guidance</h2>
+    <ul>
+      <li>Profile evaluation by expert Counsellor</li>
+      <li>Guidance to Profile building by expert Career Mentor</li>
+      <li>Suggestions on Proficiency Test</li>
+      <li>Mentorship on SOP Writing</li>
+      <li>Prioritizing Universities which provide Scholarships</li>
+      <li>Providing Abroad Alumni Contacts</li>
+    </ul>
+  </div>
+
+  <!-- Twinning Programs -->
+  <div id="twinning" class="content-section">
+    <h2>Twinning / Transfer Programs</h2>
+    <ul>
+      <li>2+2 (2 Years in India + 2 Years Abroad)</li>
+      <li>3+1 (3 Years in India + 1 Year Abroad)</li>
+      <li>1+1 (1 Year in India + 1 Year Abroad)</li>
+    </ul>
+    <p>University Partners: ARA Institute of Canterbury – New Zealand, George Brown College – Canada, University of Findlay – USA.</p>
+  </div>
+
+  <!-- Collaborations -->
+  <div id="collaborations" class="content-section">
+    <h2>International Collaborations</h2>
+    <ul>
+      <li>University of Findlay, USA</li>
+      <li>George Brown College, Canada</li>
+      <li>ARU Institute of Canterbury, New Zealand</li>
+      <li>Eastern Institute of Technology, New Zealand</li>
+      <li>University of Highlands & Islands, Scotland</li>
+      <li>University of Sunderland, UK</li>
+      <li>University of East London, UK</li>
+      <li>Sheffield Hallam University, UK</li>
+    </ul>
+  </div>
+
+  <!-- Gallery -->
+  <div id="gallery" class="content-section">
+    <h2>Gallery</h2>
+    <div class="media-images">
+      <img src="https://static.wixstatic.com/media/0c0246_2ed56e983a894964a6426c6f6ce22a1e~mv2.jpeg" alt="1">
+      <img src="https://static.wixstatic.com/media/0c0246_852b2c9bd067492094cc0396d0cc76b2~mv2.jpeg" alt="2">
+      <!-- Add more images as needed -->
+    </div>
+  </div>
+
+  <script>
+    function showTabContent(id) {
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+
+    function scrollManual(direction) {
+      const slider = document.getElementById('slider');
+      const scrollAmount = slider.offsetWidth;
+      slider.scrollLeft += direction * scrollAmount;
+    }
+
+    // Open section from anchor
+    window.onload = function () {
+      const hash = window.location.hash;
+      if (hash) {
+        const tabId = hash.substring(1);
+        showTabContent(tabId);
+      }
+    };
+  </script>
+</body>
+</html>

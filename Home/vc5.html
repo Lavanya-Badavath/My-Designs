@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vice-Chancellor | [University Name]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f6fa;
+      color: #333;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .vc-card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      max-width: 800px;
+      animation: fadeInUp 1.5s ease-in-out;
+      color: #333;
+    }
+
+    .vc-card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid #004aad;
+      margin-bottom: 20px;
+    }
+
+    .vc-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #004aad;
+    }
+
+    .vc-card h3 {
+      font-weight: 400;
+      color: #f97300;
+      margin-bottom: 20px;
+    }
+
+    .vc-card p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .counters {
+      display: flex;
+      justify-content: space-around;
+      background: #ffffff;
+      padding: 60px 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 0 20px rgba(0, 74, 173, 0.1);
+    }
+
+    .counter {
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+      margin: 20px;
+      background-color: #f0f4ff;
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .counter:hover {
+      transform: scale(1.05);
+    }
+
+    .counter h2 {
+      font-size: 2.5rem;
+      color: #004aad;
+      animation: countUp 2s ease-in-out;
+    }
+
+    .counter p {
+      font-size: 1rem;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .about-section {
+      background: linear-gradient(to right, #ffffff, #fefefe);
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 140, 0, 0.1);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      color: #004aad;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .about-section h2::after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: #f97300;
+      display: block;
+      margin: 10px auto;
+      border-radius: 5px;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .counters {
+        flex-direction: column;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="vc-card">
+      <img src="https://via.placeholder.com/160" alt="VC Photo" />
+      <h1>Prof. Dr. [VC Name]</h1>
+      <h3>Hon’ble Vice-Chancellor – [University Name]</h3>
+      <p>“Transforming Education with Vision, Integrity & Innovation”</p>
+    </div>
+  </section>
+
+  <!-- Counters -->
+  <section class="counters">
+    <div class="counter">
+      <h2>35+</h2>
+      <p>Years of Experience</p>
+    </div>
+    <div class="counter">
+      <h2>150+</h2>
+      <p>Research Publications</p>
+    </div>
+    <div class="counter">
+      <h2>60+</h2>
+      <p>Keynote Lectures</p>
+    </div>
+    <div class="counter">
+      <h2>25</h2>
+      <p>Major Awards</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>Message from the Vice-Chancellor</h2>
+    <p>
+      “It is my utmost privilege to lead [University Name] in its mission of fostering innovation, research, and inclusive education. As the Vice-Chancellor, I believe that a university is not just an institution, but a lighthouse guiding the younger generation toward intellectual excellence, moral strength, and social responsibility.
+      <br><br>
+      With a global perspective and local values, we strive to make our university a hub of knowledge, discovery, and service to society.”
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 [University Name] | Office of the Vice-Chancellor
+  </footer>
+
+</body>
+</html>

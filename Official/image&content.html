@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Team Section</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+    }
+
+    .outer-wrapper {
+      background: linear-gradient(to bottom right, #0052cc, #f7931e);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      min-height: 120vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .team-slider {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 100%;
+    }
+
+    .team-section {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .team-section.active {
+      opacity: 1;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .team-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .team-image {
+      flex: 1 1 500px;
+      z-index: 2;
+      animation: slideInRight 1s ease forwards;
+    }
+
+    .team-image img {
+      width: 100%;
+      max-width: 500px;
+      border: 8px solid white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .team-text {
+      position: absolute;
+      bottom: -140px;
+      left: 480px;
+      background: white;
+      padding: 30px;
+      max-width: 350px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      z-index: 3;
+      animation: slideInUp 1s ease forwards;
+    }
+
+    .team-text h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .team-text p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    @keyframes slideInRight {
+      0% {
+        transform: translateX(100px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInUp {
+      0% {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .team-text {
+        position: static;
+        margin-top: 20px;
+        max-width: 90%;
+        left: 0;
+        bottom: 0;
+        animation: none;
+      }
+
+      .team-image img {
+        max-width: 90%;
+      }
+
+      .team-section {
+        flex-direction: column;
+        padding: 20px;
+        height: auto;
+        background: #f7931e;
+      }
+
+      .team-image {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="outer-wrapper">
+    <div class="team-slider">
+
+      <!-- Slide 1 -->
+      <div class="team-section active">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/portrait-successful-businesswoman-glasses-standing-office-with-crossed-arms_1303-21433.jpg" alt="Team Member 1">
+          </div>
+          <div class="team-text">
+            <h2>Our Team</h2>
+            <p>
+              This is the first team member's description. They are professional and dedicated to success.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="team-section">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/smiling-young-man-with-folded-hands-standing-isolated-white-wall_171337-9361.jpg" alt="Team Member 2">
+          </div>
+          <div class="team-text">
+            <h2>Our Team</h2>
+            <p>
+              The second team member brings creativity and innovation to every project they lead and support.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="team-section">
+        <div class="team-content">
+          <div class="team-image">
+            <img src="https://img.freepik.com/free-photo/young-businesswoman-white-suit-smiling-cross-arms_171337-12224.jpg" alt="Team Member 3">
+          </div>
+          <div class="team-text">
+            <h2>Our Team</h2>
+            <p>
+              Our third expert is known for excellent teamwork and effective communication in all environments.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.team-section');
+    let current = 0;
+
+    function showNextSlide() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+
+      // Re-trigger animations
+      const image = slides[current].querySelector('.team-image');
+      const text = slides[current].querySelector('.team-text');
+
+      image.style.animation = 'none';
+      text.style.animation = 'none';
+
+      void image.offsetWidth; // Trigger reflow
+      void text.offsetWidth;
+
+      image.style.animation = 'slideInRight 1s ease forwards';
+      text.style.animation = 'slideInUp 1s ease forwards';
+    }
+
+    setInterval(showNextSlide, 4000); // Auto scroll every 4s
+  </script>
+
+</body>
+</html>

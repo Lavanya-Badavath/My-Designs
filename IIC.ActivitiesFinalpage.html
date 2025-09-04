@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto Sliding Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      justify-content: center;/* ✅ Centers cards horizontally */
+    }
+
+    .card {
+      width: calc(25% - 20px);
+      margin-right: 20px;
+      margin-bottom: 20px;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* existing styles... */
+  transition: transform 0.3s ease; /* ✅ smooth animation */
+  border: 1px solid orange;
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+    }
+
+    .card:hover,
+.card:active {
+  transform: scale(0.95); /* ✅ Zoom out effect */
+  box-shadow: 0 6px 16px rgba(255, 140, 0, 0.5); /* ✅ Stronger shadow on hover/touch */
+}
+
+    .slider {
+      width: 100%;
+      height: 225px; /* ✅ Set new height */
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slider-track {
+      display: flex;
+      width: 200%;
+      animation: slide 6s infinite;
+    }
+
+    .slider-track img {
+      width: 100%;
+      height: 225px; /* ✅ Match the slider height */
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0%); }
+      45% { transform: translateX(0%); }
+      55% { transform: translateX(-100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-title {
+      color: #10306b;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 20px;
+      text-align: justify; /* ✅ Added this line */
+    }
+
+    .card-button {
+      align-self: start;
+      padding: 10px 20px;
+      background-color: #fd7404;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card-button a {
+      color: #fff; /* Keep text white */
+      text-decoration: none; /* ✅ Removes underline */
+    }
+
+    .card-button:hover {
+      background-color: #fdc302;
+    }
+    .card:hover,
+.card:active {
+  transform: scale(1.05); /* ✅ Zoom out on hover or touch */
+}
+
+    @media (max-width: 992px) {
+      .card {
+        width: 48%;
+        margin-right: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 100%;
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">IDEA SHOWCASE:</div>
+      <div class="card-text">
+        The poster presentation served as an interactive platform for showcasing innovative ideas and research
+        through visually engaging and concise formats, effectively reaching a diverse audience.
+      </div>
+      <!-- ✅ "Read More" opens in a new tab and underline removed via CSS -->
+      <button class="card-button">
+        <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank">Read More</a>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

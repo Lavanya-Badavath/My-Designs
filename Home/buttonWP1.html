@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Popup</title>
+  <style>
+    /* ✅ This covers background fade */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5); /* semi-transparent */
+      z-index: 999;
+      display: none;
+    }
+
+    /* Just for demo buttons */
+    .btn {
+      padding: 12px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Your existing button -->
+  <button class="btn" onclick="openPDF('your-file.pdf')">Open PDF</button>
+
+  <!-- ✅ This overlay dims background -->
+  <div id="overlay" class="overlay"></div>
+
+  <script>
+    function openPDF(pdfURL) {
+      // Show overlay
+      document.getElementById('overlay').style.display = 'block';
+
+      // Centered popup size
+      const width = 980;
+      const height = 700;
+
+      // Center position
+      const left = (window.innerWidth - width) / 2;
+      const top = (window.innerHeight - height) / 2;
+
+      // Features
+      const features = `width=${width},height=${height},left=${left},top=${top},toolbar=0,location=0,menubar=0,resizable=1,scrollbars=1`;
+
+      // Open PDF with #toolbar=0 to hide PDF toolbar
+      const popup = window.open(`${pdfURL}#toolbar=0`, 'pdfPopup', features);
+
+      // When popup closes, remove overlay
+      const timer = setInterval(() => {
+        if (popup.closed) {
+          clearInterval(timer);
+          document.getElementById('overlay').style.display = 'none';
+        }
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>

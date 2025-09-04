@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Smooth Scroll</title>
+
+<style>
+    /* Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* Fixed header */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #002060;
+        color: #fff;
+        padding: 10px 15px;
+        z-index: 1000;
+        display: flex;
+        gap: 15px;
+        overflow-x: auto; /* Enables scrolling on mobile */
+        white-space: nowrap;
+    }
+
+    /* Hide scrollbar in header */
+    header::-webkit-scrollbar {
+        display: none;
+    }
+
+    header a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: background 0.3s;
+        flex-shrink: 0; /* Prevent link from shrinking */
+    }
+
+    header a:hover {
+        background: #0056b3;
+    }
+
+    /* Sections styling */
+    section {
+        min-height: 100vh; /* Full height */
+        padding: 80px 20px;
+    }
+
+    #counselling { background: #f9f9f9; }
+    #importance { background: #e6f0ff; }
+    #benefits { background: #fff3e6; }
+    #confidentiality { background: #f0f0f0; }
+    #help { background: #ffe6e6; }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+        header {
+            gap: 8px;
+            padding: 8px 10px;
+        }
+        header a {
+            font-size: 14px;
+            padding: 6px 10px;
+        }
+        section {
+            padding: 70px 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header a {
+            font-size: 12px;
+            padding: 5px 8px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<header>
+    <a href="#counselling">Counselling</a>
+    <a href="#importance">Importance</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#confidentiality">Confidentiality</a>
+    <a href="#help">Help</a>
+</header>
+
+<!-- Sections -->
+<section id="counselling">
+    <h1>Counselling Services</h1>
+    <p>Information about counselling services.</p>
+</section>
+
+<section id="importance">
+    <h1>Why is Counselling Important?</h1>
+    <p>Importance of counselling explained here.</p>
+</section>
+
+<section id="benefits">
+    <h1>Benefits</h1>
+    <p>List of benefits for students.</p>
+</section>
+
+<section id="confidentiality">
+    <h1>Confidentiality</h1>
+    <p>Details about privacy & trust.</p>
+</section>
+
+<section id="help">
+    <h1>Where to Go for Help</h1>
+    <p>Support contact details.</p>
+</section>
+
+<!-- JavaScript -->
+<script>
+document.querySelectorAll('header a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+1. BEFORE — Non-Responsive Version
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor Link Example - Non Responsive</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: center;
+    background: #0073e6;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: inline-block;
+  }
+
+  section {
+    height: 100vh;
+    padding: 20px;
+  }
+
+  #section1 { background: lightcoral; }
+  #section2 { background: lightseagreen; }
+  #section3 { background: lightskyblue; }
+</style>
+</head>
+<body>
+
+<div class="menu">
+  <a href="#section1">Section 1</a>
+  <a href="#section2">Section 2</a>
+  <a href="#section3">Section 3</a>
+</div>
+
+<section id="section1">Section 1 Content</section>
+<section id="section2">Section 2 Content</section>
+<section id="section3">Section 3 Content</section>
+
+</body>
+</html>
+
+
+
+2. AFTER — Responsive Version
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor Link Example - Responsive</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: flex-start;
+    background: #0073e6;
+    overflow-x: auto;          /* ✅ Enables scroll on mobile */
+    white-space: nowrap;       /* ✅ Keeps links in one line */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: inline-block;
+    flex-shrink: 0;            /* ✅ Prevents text squish */
+  }
+
+  section {
+    height: 100vh;
+    padding: 20px;
+  }
+
+  #section1 { background: lightcoral; }
+  #section2 { background: lightseagreen; }
+  #section3 { background: lightskyblue; }
+
+  /* ✅ Tablet view adjustments */
+  @media (max-width: 768px) {
+    .menu a {
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+  }
+
+  /* ✅ Mobile view adjustments */
+  @media (max-width: 480px) {
+    .menu a {
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="menu">
+  <a href="#section1">Section 1</a>
+  <a href="#section2">Section 2</a>
+  <a href="#section3">Section 3</a>
+</div>
+
+<section id="section1">Section 1 Content</section>
+<section id="section2">Section 2 Content</section>
+<section id="section3">Section 3 Content</section>
+
+</body>
+</html>

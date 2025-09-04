@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Author & Coach</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1100px;
+        background: #fff;
+    }
+    .image-section {
+        flex: 1 1 400px;
+        position: relative;
+        overflow: hidden;
+        min-height: 400px;
+    }
+    .image-section img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s ease;
+    }
+    .image-section:hover img {
+        transform: scale(1.05);
+    }
+    .yellow-box {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: #ffb400;
+        color: #000;
+        padding: 15px 20px;
+        font-weight: bold;
+        font-size: 18px;
+        line-height: 1.4;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        
+    }
+    .yellow-box span {
+        font-size: 14px;
+        font-weight: normal;
+        display: block;
+        opacity: 0.8;
+    }
+    .text-section {
+        flex: 1 1 400px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: fadeInRight 0.9s ease;
+    }
+    .text-section h1 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+    .text-section p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        color: #555;
+    }
+    .btn {
+        display: inline-block;
+        background: transparent;
+        border: 2px solid #000;
+        padding: 12px 25px;
+        text-decoration: none;
+        color: #000;
+        font-weight: bold;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        transition: left 0.4s ease;
+        z-index: -1;
+    }
+    .btn:hover {
+        color: #fff;
+    }
+    .btn:hover::before {
+        left: 0;
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeInRight {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Mobile View */
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+        }
+        .text-section {
+            padding: 20px;
+        }
+        .text-section h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image-section">
+        <img src="https://i.ibb.co/jHkXcZ8/sample.jpg" alt="Author">
+        <div class="yellow-box">
+            John Smith
+            <span>Author & Coach</span>
+        </div>
+    </div>
+    <div class="text-section">
+        <h1>Helping You Achieve Your Dreams</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ultricies, magna in scelerisque consequat, elit nisi suscipit purus, ut pretium libero odio id massa.</p>
+        <a href="#" class="btn">Read More</a>
+    </div>
+</div>
+
+</body>
+</html>

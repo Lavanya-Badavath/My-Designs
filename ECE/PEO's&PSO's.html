@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PEO's & PSO's</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #fff4f0;
+      padding: 40px;
+      color: #5a3d2b;
+    }
+
+    .faq-container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #f0b8a0;
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      color: #045184;
+      transition: color 0.3s ease;
+    }
+
+    .faq-question.active {
+      color: #f45317;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.4s ease;
+      padding: 0 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .faq-answer.open {
+      padding-top: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+      color: #f45317;
+    }
+
+    .faq-question.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Optional scrollbar style */
+    .faq-answer::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .faq-answer::-webkit-scrollbar-thumb {
+      background: #ec691f;
+      border-radius: 4px;
+    }
+
+    .faq-answer::-webkit-scrollbar-track {
+      background: #ffe8d7;
+    }
+
+
+     /* Responsive Design */
+/* Medium Devices (Tablets: 768px - 1024px) */
+@media (max-width: 1024px) {
+  .hostel-admin-section {
+    padding: 1.5rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .accordion-header {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+
+  .accordion-content {
+    font-size: 0.95rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Small Devices (Mobile Phones ≤ 768px) */
+@media (max-width: 768px) {
+  .hostel-admin-section {
+    padding: 1rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .accordion-header {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+    flex-direction: row;
+  }
+
+  .accordion-content {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Extra Small Devices (≤ 480px) */
+@media (max-width: 480px) {
+  .hostel-admin-section {
+    padding: 0.8rem;
+  }
+
+  .hostel-admin-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .accordion-header {
+    font-size: 0.85rem;
+    padding: 0.7rem;
+  }
+
+  .accordion-content {
+    font-size: 0.85rem;
+    padding: 0 0.8rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question">Program Educational Objectives (PEOs)<span class="arrow">&#9660;</span> <!-- ▼ Down by default --></div>
+      <div class="faq-answer">
+        <p><strong>PEO1:</strong> Graduates will establish themselves as successful professionals in the field of Electronics and Communication Engineering and allied domains.<br>
+<strong>PEO2:</strong> Graduates will engage in lifelong learning through higher education, research, or entrepreneurial ventures in advanced technologies.<br>
+<strong>PEO3:</strong> Graduates will demonstrate ethical values, leadership qualities, and effective communication to work collaboratively in multidisciplinary environments.<br>
+<strong>PEO4:</strong> Graduates will apply modern engineering tools and sustainable practices to solve real-world challenges for societal benefit.
+</p>
+      </div>
+    </div>
+
+
+    <div class="faq-item">
+      <div class="faq-question">Program Outcomes (POs) <span class="arrow">&#9660;</span></div>
+      <div class="faq-answer">
+        <p><strong>PO1:</strong> Engineering knowledge – Apply knowledge of mathematics, science, engineering fundamentals, and specialization to solve complex problems.<br>
+<strong>PO2:</strong> Problem analysis – Identify, formulate, and analyze problems to provide substantiated solutions.<br>
+<strong>PO3:</strong> Design/development – Design systems, components, or processes meeting societal and environmental needs.<br>
+<strong>PO4:</strong> Conduct investigations – Use research-based knowledge for experiments, analysis, and interpretation.<br>
+<strong>PO5:</strong> Modern tool usage – Apply modern tools for complex engineering tasks, with awareness of limitations.<br>
+<strong>PO6:</strong> Engineer and society – Assess societal, health, safety, and legal aspects relevant to professional engineering practice.<br>
+<strong>PO7:</strong> Environment and sustainability – Understand environmental impact and sustainable development.<br>
+<strong>PO8:</strong> Ethics – Apply ethical principles and commit to professional ethics.<br>
+<strong>PO9:</strong> Individual and teamwork – Function effectively as an individual and in diverse teams.<br>
+<strong>PO10:</strong> Communication – Communicate effectively with engineering and society at large.<br>
+<strong>PO11:</strong> Project management – Apply engineering and management principles in multidisciplinary projects.<br>
+<strong>PO12:</strong> Lifelong learning – Recognize and adapt to technological change through lifelong learning.
+</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Program Specific Outcomes (PSOs) <span class="arrow">&#9660;</span></div>
+      <div class="faq-answer">
+        <p><strong>PSO1:</strong>: Ability to apply fundamental concepts of electronics, signal processing, and communication to develop real-time solutions.<br>
+<strong>PSO2:</strong>Proficiency in using modern tools for design and analysis in VLSI, Embedded Systems, and Communication domains.<br>
+<strong>PSO3:</strong> Capability to innovate and integrate emerging technologies such as IoT, AI, and 5G/6G in solving domain-specific problems.
+</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll(".faq-question");
+
+    questions.forEach((question) => {
+      question.addEventListener("click", () => {
+        const answer = question.nextElementSibling;
+        const isActive = question.classList.contains("active");
+
+        // Close all
+        questions.forEach((q) => {
+          q.classList.remove("active");
+          q.nextElementSibling.classList.remove("open");
+        });
+
+        // Open selected
+        if (!isActive) {
+          question.classList.add("active");
+          answer.classList.add("open");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

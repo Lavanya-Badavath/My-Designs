@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Soft Theme — Multi-section Animated Page</title>
+<style>
+  :root{
+    --bg: #fbfcfd;
+    --card: #ffffff;
+    --muted: #6c7085;
+    --accent: #6aa6ff;     /* soft blue */
+    --accent-2: #ffd07a;   /* soft warm */
+    --accent-3: #8be6c9;   /* mint */
+    --soft-shadow: 0 10px 30px rgba(20,28,48,0.06);
+    --radius: 14px;
+    --gap: 28px;
+    --maxw: 1200px;
+    --dur: 700ms;          /* default animation duration */
+    --ease: cubic-bezier(.16,.84,.28,1);
+  }
+
+  /* Basic reset */
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+  body {
+    background: linear-gradient(180deg, var(--bg), #f6f8fb);
+    color: #0f1724;
+    padding: 24px;
+    display:flex; justify-content:center;
+  }
+
+  /* page wrapper */
+  .wrap{width:100%; max-width:var(--maxw);}
+
+  /* header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 6px;
+    margin-bottom:26px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:48px;height:48px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent-2),#ffc455);box-shadow:0 6px 18px rgba(255,176,70,0.12)
+  }
+  .brand h1{font-size:18px;margin:0;letter-spacing:.2px}
+  nav{display:flex;gap:14px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+  nav a.primary{
+    padding:8px 12px;border-radius:10px;border:2px solid var(--accent);
+    color:var(--accent);font-weight:700;background:transparent;
+  }
+  nav a.primary:hover{background:var(--accent); color:white}
+
+  /* ---- Hero ---- */
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 520px;
+    gap:var(--gap);
+    align-items:center;
+    margin-bottom:36px;
+  }
+  .hero-card{
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#e6f4ff,#fff4e0);color:var(--muted);font-weight:700;font-size:13px}
+  .hero-title{font-size:36px;line-height:1.02;margin:0;color:#07203a}
+  .hero-sub{color:var(--muted);max-width:60ch;margin:0}
+  .hero-actions{display:flex;gap:12px;align-items:center}
+  .btn{position:relative;display:inline-block;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer;overflow:hidden}
+  .btn.primary{background:linear-gradient(180deg,var(--accent),#3f94ff);color:white;border:none;box-shadow:0 10px 26px rgba(66,129,255,0.12)}
+  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);font-weight:700}
+  /* border-anim hover fill */
+  .btn.ghost::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-100%);z-index:0;transition:transform 360ms var(--ease)}
+  .btn.ghost > span{position:relative;z-index:2}
+  .btn.ghost:hover::before{transform:none}
+  .btn.ghost:hover{color:white}
+
+  /* hero image */
+  .hero-figure{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--soft-shadow);min-height:360px;display:flex;align-items:center;justify-content:center}
+  .hero-figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms var(--ease)}
+  .hero-figure:hover img{transform:scale(1.04)}
+  .sticker{
+    position:absolute;left:22px;bottom:22px;background:linear-gradient(180deg,var(--accent-2),#ffb84a);
+    padding:12px 14px;border-radius:12px;font-weight:800;color:#052027;box-shadow:0 8px 22px rgba(255,150,40,0.12)
+  }
+  .sticker small{display:block;font-weight:600;opacity:.85;margin-top:6px;color:#062227}
+
+  /* ---- sections base ---- */
+  section{margin:36px 0;display:block}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+  .section-head h2{margin:0;font-size:20px}
+  .section-head p{margin:0;color:var(--muted)}
+
+  .two-col{display:grid;grid-template-columns:1fr 460px;gap:24px;align-items:center}
+  .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:var(--soft-shadow)}
+
+  /* services */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .service{padding:20px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(16,24,40,0.04);text-align:left}
+  .service h3{margin:0 0 8px}
+  .service p{margin:0;color:var(--muted)}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery .item{border-radius:10px;overflow:hidden;height:140px;box-shadow:0 8px 22px rgba(10,20,40,0.04)}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+  .gallery .item:hover img{transform:scale(1.06)}
+
+  /* testimonials */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .test{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--soft-shadow)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+  form{display:flex;flex-direction:column;gap:12px}
+  input,textarea{padding:12px;border-radius:8px;border:1px solid #e6e9f2;background:#fbfdff}
+  textarea{min-height:120px;resize:vertical}
+  .contact-card{padding:20px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--soft-shadow)}
+
+  /* footer */
+  footer{margin-top:32px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+  /* responsive sizes */
+  @media (max-width:1100px){ .hero{grid-template-columns:1fr 420px} .two-col{grid-template-columns:1fr 360px} }
+  @media (max-width:900px){
+    header{flex-direction:column;align-items:flex-start;gap:10px}
+    .hero{grid-template-columns:1fr;gap:18px}
+    .hero-figure{min-height:260px}
+    .two-col{grid-template-columns:1fr}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .test-grid{grid-template-columns:repeat(1,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    body{padding:14px}
+    .hero-title{font-size:22px}
+  }
+
+  /* ---------------------------
+     Animation helpers (no keyframe duplication)
+     Elements with .anim + data-anim + optional data-delay will reveal on scroll.
+     .play class makes them visible (remove transform & opacity).
+     --------------------------- */
+  .anim{opacity:0;transform:translateY(10px) scale(1);transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease)}
+  .anim.play{opacity:1;transform:none}
+
+  /* directional modifiers (initial states). The .play class removes transforms */
+  .anim.fadeInUp{transform:translateY(18px)}        /* default shown downward -> up */
+  .anim.fadeInDown{transform:translateY(-18px)}
+  .anim.fadeInLeft{transform:translateX(-26px)}
+  .anim.fadeInRight{transform:translateX(26px)}
+  .anim.zoomIn{transform:scale(.96); transition:opacity var(--dur) var(--ease), transform calc(var(--dur) * 1.05) cubic-bezier(.2,.9,.2,1)}
+  .anim.rotateIn{transform:rotate(-8deg) translateY(6px)}
+
+  /* small utility classes */
+  .muted{color:var(--muted)}
+  .center{display:flex;align-items:center;justify-content:center}
+  .gap{height:20px}
+  .sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- header -->
+    <header>
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1>SoftStudio</h1>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="primary">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="kicker anim fadeInUp" data-anim="fadeInUp" data-delay="60">Author & Coach</div>
+        <h2 class="hero-title anim fadeInUp" data-anim="fadeInUp" data-delay="120">Build your story. Launch your program. Grow your audience.</h2>
+        <p class="hero-sub anim fadeInUp" data-anim="fadeInUp" data-delay="200">We help authors and coaches turn ideas into books, courses and signature offerings with clear strategy and beautiful design.</p>
+        <div class="hero-actions">
+          <a class="btn primary anim zoomIn" data-anim="zoomIn" data-delay="300" href="#"><span>Get Started</span></a>
+          <a class="btn ghost anim fadeInRight" data-anim="fadeInRight" data-delay="360"><span>Learn More</span></a>
+        </div>
+      </div>
+
+      <div class="hero-figure anim fadeInRight" data-anim="fadeInRight" data-delay="160">
+        <img src="https://images.unsplash.com/photo-1531497865146-6b3f3c0b7c2b?q=80&w=1200&auto=format&fit=crop" alt="Author coaching">
+        <div class="sticker">
+          Jane Doe
+          <small>Author & Coach</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-head">
+        <h2 class="anim fadeInLeft" data-anim="fadeInLeft">About</h2>
+        <p class="muted anim fadeInLeft" data-anim="fadeInLeft" data-delay="80">Small team ⋅ Big stories</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card anim fadeInLeft" data-anim="fadeInLeft" data-delay="120">
+          <h3>We shape ideas into books & programs</h3>
+          <p class="muted">Strategy-first approach. We structure your content, craft narratives and design compelling offers that convert.</p>
+        </div>
+
+        <div class="card anim fadeInRight" data-anim="fadeInRight" data-delay="160">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Team" style="width:100%;border-radius:10px;display:block" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">Services</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="60">How we help authors & coaches</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service anim zoomIn" data-anim="zoomIn" data-delay="80">
+          <h3>Book Coaching</h3>
+          <p class="muted">From idea to manuscript to publishing strategy.</p>
+        </div>
+        <div class="service anim fadeInUp" data-anim="fadeInUp" data-delay="140">
+          <h3>Signature Program Design</h3>
+          <p class="muted">Turn your expertise into a 6–12 week paid program.</p>
+        </div>
+        <div class="service anim fadeInUp" data-anim="fadeInUp" data-delay="200">
+          <h3>Audience & Launch</h3>
+          <p class="muted">Grow your email list and run launches that convert.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / Gallery -->
+    <section id="portfolio">
+      <div class="section-head">
+        <h2 class="anim fadeInLeft" data-anim="fadeInLeft">Portfolio</h2>
+        <p class="muted anim fadeInLeft" data-anim="fadeInLeft" data-delay="60">Selected projects</p>
+      </div>
+
+      <div class="gallery">
+        <div class="item anim fadeInUp" data-anim="fadeInUp" data-delay="80">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+        <div class="item anim fadeInUp" data-anim="fadeInUp" data-delay="140">
+          <img src="https://images.unsplash.com/photo-1494173853739-c21f58b16055?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+        <div class="item anim fadeInUp" data-anim="fadeInUp" data-delay="200">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-head">
+        <h2 class="anim fadeInRight" data-anim="fadeInRight">Testimonials</h2>
+        <p class="muted anim fadeInRight" data-anim="fadeInRight" data-delay="60">Client feedback</p>
+      </div>
+
+      <div class="test-grid">
+        <div class="test anim fadeInLeft" data-anim="fadeInLeft" data-delay="80">
+          <p>"The book program transformed how I present my ideas." — <strong>R. Sharma</strong></p>
+        </div>
+        <div class="test anim fadeInUp" data-anim="fadeInUp" data-delay="140">
+          <p>"Structured, clear and patient — great collaboration." — <strong>M. Ali</strong></p>
+        </div>
+        <div class="test anim fadeInRight" data-anim="fadeInRight" data-delay="200">
+          <p>"High-quality writing and launch support." — <strong>Priya K</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head">
+        <h2 class="anim fadeInUp" data-anim="fadeInUp">Contact</h2>
+        <p class="muted anim fadeInUp" data-anim="fadeInUp" data-delay="60">Let's talk about your book or program</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="anim slideInUp" data-anim="slideInUp" data-delay="120" onsubmit="event.preventDefault(); alert('Form submitted (demo)')">
+          <label class="sr-only" for="name">Name</label>
+          <input id="name" placeholder="Your name" required>
+
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" type="email" placeholder="Your email" required>
+
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your project" required></textarea>
+
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+
+        <aside class="contact-card anim fadeInRight" data-anim="fadeInRight" data-delay="180">
+          <h4>Office</h4>
+          <p class="muted">Hyderabad, India</p>
+          <p class="muted">hello@softstudio.example</p>
+          <div style="height:18px"></div>
+          <h4>Hours</h4>
+          <p class="muted">Mon–Fri 9:00 – 18:00</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CTA / Footer -->
+    <section class="cta anim fadeInUp" data-anim="fadeInUp" data-delay="80">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(180deg,#fff,#fcfdff);padding:20px;border-radius:12px;box-shadow:var(--soft-shadow)">
+        <div>
+          <h3 style="margin:0">Ready to start?</h3>
+          <p class="muted" style="margin:6px 0 0">Let's shape your next best-seller or coaching program.</p>
+        </div>
+        <div class="center" style="gap:12px">
+          <a class="btn ghost" href="#"><span>Book a Call</span></a>
+          <a class="btn primary" href="#"><span>Get Started</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> SoftStudio • Built with care • <span class="muted">Soft color theme</span>
+    </footer>
+  </div>
+
+<script>
+/* Intersection Observer reveal system.
+   Elements with class .anim + data-anim + optional data-delay will reveal.
+   Respects prefers-reduced-motion.
+*/
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = Array.from(document.querySelectorAll('.anim'));
+
+  if(reduced){ items.forEach(i=> i.classList.add('play')); return; }
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || '0', 10);
+        setTimeout(() => {
+          el.classList.add('play');
+          // small per-animation tweak: if data-anim present, apply specific transition tweaks
+          // (kept simple; CSS handles transforms)
+        }, delay);
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold: 0.12});
+
+  items.forEach(item => io.observe(item));
+
+  // slideInUp helper: define via inline style fallback if present
+  // (we used class 'slideInUp' initially set to transform Y and opacity via .anim rules)
+})();
+</script>
+</body>
+</html>

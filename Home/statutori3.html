@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gress Button Gallery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .btn-box {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .btn-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .btn-box i {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .btn-box button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      color: #fff;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-box button:hover {
+      background: linear-gradient(to right, #43e97b, #38f9d7);
+      transform: scale(1.05);
+    }
+
+    .btn-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .btn-desc {
+      font-size: 13px;
+      margin-bottom: 15px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 500px) {
+      header h1 {
+        font-size: 28px;
+      }
+      .btn-box button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gress Button Gallery</h1>
+    <p>Explore uniquely styled interactive buttons with modern design</p>
+  </header>
+
+  <section class="button-grid">
+    <div class="btn-box">
+      <i class="fas fa-home"></i>
+      <div class="btn-title">Home</div>
+      <div class="btn-desc">Navigate to the homepage</div>
+      <button>Enter</button>
+    </div>
+    <div class="btn-box">
+      <i class="fas fa-user"></i>
+      <div class="btn-title">Profile</div>
+      <div class="btn-desc">Access your user profile</div>
+      <button>View Profile</button>
+    </div>
+    <div class="btn-box">
+      <i class="fas fa-cog"></i>
+      <div class="btn-title">Settings</div>
+      <div class="btn-desc">Adjust your preferences</div>
+      <button>Configure</button>
+    </div>
+    <div class="btn-box">
+      <i class="fas fa-envelope"></i>
+      <div class="btn-title">Messages</div>
+      <div class="btn-desc">Check your inbox</div>
+      <button>Open Mail</button>
+    </div>
+    <div class="btn-box">
+      <i class="fas fa-chart-line"></i>
+      <div class="btn-title">Analytics</div>
+      <div class="btn-desc">View your performance data</div>
+      <button>Analyze</button>
+    </div>
+    <div class="btn-box">
+      <i class="fas fa-sign-out-alt"></i>
+      <div class="btn-title">Logout</div>
+      <div class="btn-desc">Securely exit your session</div>
+      <button>Logout</button>
+    </div>
+  </section>
+
+</body>
+</html>

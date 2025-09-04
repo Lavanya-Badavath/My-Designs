@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Button with Link</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* Space between buttons */
+    height: 100vh;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    margin: 0;
+  padding: 0;
+  overflow: hidden; /* Completely remove scrolling */
+  }
+
+
+ 
+  .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;       /* Remove extra top & bottom padding */
+  margin: 0;        /* Remove any margin */
+  overflow: hidden; /* Hide scrollbars if any */
+  height: auto;     /* Adjust to content height */
+}
+
+
+  /* Button styling */
+  a.btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(to bottom, #ff6600, #ff4500);
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+    text-decoration: none; /* Remove underline */
+    display: inline-block;
+  }
+
+  /* Top and bottom border lines (initially hidden) */
+  a.btn::before,
+  a.btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #ff4500;
+    width: 0;
+    transition: all 0.4s ease;
+  }
+
+  /* Top border */
+  a.btn::before {
+    top: 0;
+    right: 0;
+  }
+
+  /* Bottom border */
+  a.btn::after {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Hover effect: background turns white, text turns orange */
+  a.btn:hover {
+    background: white;
+    color: #ff4500;
+  }
+
+  /* Animate top border from right to left */
+  a.btn:hover::before {
+    width: 100%;
+    right: 0;
+    left: auto;
+  }
+
+  /* Animate bottom border from left to right */
+  a.btn:hover::after {
+    width: 100%;
+    left: 0;
+  }
+
+ a.btn {
+  margin: 0 15px;   /* Only horizontal spacing */
+}
+
+a.btn:last-child {
+  margin-right: 0; /* Remove space after the last button */
+}
+
+
+  /* Mobile view adjustments */
+  @media (max-width: 600px) {
+    .container {
+      flex-direction: column;
+      gap: 10px;
+    }
+    a.btn {
+      width: 80%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Each link opens in a new tab -->
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_a305d59ebfb04b7ba658363cd3c782c9.pdf" target="_blank" rel="noopener noreferrer" class="btn">Words from Vice Chancellor</a>
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_6a071f20dfd74630a51d72e1e6504b08.pdf" target="_blank" rel="noopener noreferrer" class="btn">Brief Profile</a>
+<a href="https://0c024612-1a09-446a-8c3f-091ee694ad92.usrfiles.com/ugd/0c0246_fe103d6b941a4b458fcde994580fe55c.pdf" target="_blank" rel="noopener noreferrer" class="btn">Full Resume</a>
+
+
+</body>
+</html>
+
+
+

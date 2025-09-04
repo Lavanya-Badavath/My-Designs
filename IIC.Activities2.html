@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Continuous Auto Sliding Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      width: calc(25% - 20px);
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slider {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slider-track {
+      display: flex;
+      width: calc(200%); /* Double the images */
+      animation: slide 10s linear infinite;
+    }
+
+    .slider-track img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-title {
+      color: #d6a300;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .card-button {
+      align-self: start;
+      padding: 10px 20px;
+      background-color: #d6a300;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card-button:hover {
+      background-color: #b38800;
+    }
+
+    @media (max-width: 992px) {
+      .card {
+        width: 48%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="card">
+    <div class="slider">
+      <div class="slider-track">
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+        <!-- Repeat same images again for seamless slide -->
+        <img src="https://static.wixstatic.com/media/0c0246_d908f5034eb84467ac9e2c10131e4f4c~mv2.jpg" alt="Image 1">
+        <img src="https://static.wixstatic.com/media/0c0246_d394567358a1493aad256ef3dcdf3f2d~mv2.jpg" alt="Image 2">
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="card-title">Auto Slider</div>
+      <div class="card-text">Images slide continuously without break.</div>
+      <button class="card-button">DETAIL</button>
+    </div>
+  </div>
+
+  <!-- Add more cards as needed... -->
+</div>
+
+</body>
+</html>

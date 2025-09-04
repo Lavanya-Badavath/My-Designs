@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Buttons Right Side</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100vh;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+
+    .left-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .right-side {
+      width: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      background-color: #333;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInDown 1s forwards;
+    }
+
+    .button {
+      width: 200px;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: white;
+      opacity: 0;
+    }
+
+    .btn1 { background: #e91e63; animation: slideInRight 0.6s forwards; }
+    .btn2 { background: #3f51b5; animation: zoomIn 0.6s forwards; }
+    .btn3 { background: #009688; animation: fadeIn 0.6s forwards; }
+    .btn4 { background: #ff5722; animation: rotateIn 0.6s forwards; }
+    .btn5 { background: #673ab7; animation: bounceIn 0.6s forwards; }
+    .btn6 { background: #4caf50; animation: slideInLeft 0.6s forwards; }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      0% { transform: translateY(-40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      0% { transform: translateX(100px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      0% { transform: translateX(-100px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes rotateIn {
+      0% { transform: rotate(-180deg); opacity: 0; }
+      100% { transform: rotate(0); opacity: 1; }
+    }
+
+    @keyframes bounceIn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="left-content">
+    <h1>Welcome to My Page</h1>
+    <p>You can put your content here.</p>
+  </div>
+
+  <div class="right-side">
+    <div class="logo" id="logo"></div>
+
+    <button class="button btn1" style="animation-delay: 1s;">Button 1</button>
+    <button class="button btn2" style="animation-delay: 1.5s;">Button 2</button>
+    <button class="button btn3" style="animation-delay: 2s;">Button 3</button>
+    <button class="button btn4" style="animation-delay: 2.5s;">Button 4</button>
+    <button class="button btn5" style="animation-delay: 3s;">Button 5</button>
+    <button class="button btn6" style="animation-delay: 3.5s;">Button 6</button>
+  </div>
+
+  <script>
+    // Apply animations one-by-one after logo loads
+    window.onload = function () {
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach((btn, index) => {
+        setTimeout(() => {
+          btn.style.opacity = '1';
+        }, (1000 + index * 500)); // Start after logo animation
+      });
+    };
+  </script>
+
+</body>
+</html>

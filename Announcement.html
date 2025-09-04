@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements 07.11.2024</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Hide the scrollbar */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: 'Poppins extra light', sans-serif;
+            padding: 20px;
+        }
+/* ... (keep all your existing styles until .main-container) ... */
+
+    .main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 1880px; /* Increased from 1200px to 1960px */
+    margin: 0 auto;
+    align-items: flex-start;
+    padding: 10px; /* Added padding for better spacing on large screens */
+}
+/* Announcements Section */
+.notice-section {
+    order: 1;
+    background-color: #ffffff;
+    border: 2px solid #e2e0e0;
+    border-radius: 10px;
+    width: calc(25% - 20px); /* Adjusted from 33.33% to 25% */
+    min-width: 300px;
+    max-width: 320px; /* Increased from 320px */
+    line-height: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+        .section-title {
+            margin: 10px;
+            border-radius: 5px;
+            background-color: #ff6633;
+            text-align: center;
+            font-size: 18px;
+            padding: 10px;
+            color: #fff;
+        }
+
+        .content-container {
+            padding: 15px;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .scrolling-content {
+            display: flex;
+            font-size: 14px;
+            flex-direction: column;
+            animation: scroll-up 55s linear infinite;
+            will-change: transform;
+        }
+
+        .content-container:hover .scrolling-content {
+            animation-play-state: paused;
+        }
+
+        .content-item {
+            text-align: center;
+            color: #030d8f;
+            padding: 5px;
+            margin: 5px 0;
+            border-bottom: 1px solid #ff6633;
+            cursor: pointer;
+            transition: transform 0.5s;
+            text-decoration: none;
+        }
+
+        .content-item:hover {
+            transform: scale(1.05);
+        }
+
+        .view-all {
+            background-color: #f7bc00;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            max-width: 290px;
+            margin: 15px auto;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-all:hover {
+            background-color: #153e8b;
+        }
+
+        @keyframes scroll-up {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+
+        .zoom-out {
+            animation: zoom-out 0.8s forwards;
+        }
+
+        @keyframes zoom-out {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Achievements Section */
+.slider-container {
+    order: 2;
+    width: calc(33.33% - 20px); /* Increased from 33.33% to 50% */
+    min-width: 300px;
+    max-width: 740px; /* Increased from 500px */
+    margin: 0;
+}
+
+        .slider {
+    width: 100%;
+    height: 250px; /* Increased from 250px */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+        .slide-track {
+            display: flex;
+            width: calc(250px * 32);
+            animation: scroll 30s linear infinite;
+            will-change: transform;
+        }
+
+        .slider:hover .slide-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-250px * 16));
+            }
+        }
+
+       .slide {
+    width: 240px; /* Increased from 240px */
+    height: 190px; /* Increased from 190px */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-top: 40px; /* Reduced from 70px */
+    justify-content: center;
+    padding: 10px; /* Increased from 8px */
+}
+
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s;
+        }
+
+        .slide img:hover {
+            transform: scale(1.08);
+        }
+
+         /* Spotlight Section */
+.spotlight-section {
+    order: 3;
+    width: calc(25% - 20px); /* Adjusted from 33.33% to 25% */
+    min-width: 280px;
+    max-width: 350px; /* Increased from 300px */
+}
+
+        .sidebar {
+            text-align: center;
+            padding: 0;
+        }
+
+     
+
+        .sidebar img {
+    width: 100%;
+    height: 305px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+        .sidebar h2 {
+            font-size: 24px;
+            border-radius: 5px;
+            background-color: rgb(60, 79, 129);
+            color: #ffffff;
+            padding: 5px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 0 20px 20px;
+            border-radius: 10px;
+            width: 90%;
+            height: 80%;
+            max-width: 800px;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin: 0;
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 10;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #f76f00;
+        }
+
+        .close-btn {
+            background-color: #f76f00;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .close-btn:hover {
+            background-color: #153e8b;
+        }
+
+        .modal-list-item {
+            font-size: 15px;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #f7bc00;
+            cursor: pointer;
+            border-radius: 10px;
+            text-align: justify;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        .modal-list-item:hover {
+            transform: scale(1.05);
+            color: #f76f00;
+        }
+
+        .modal-list-item a {
+            text-decoration: none;
+            color: #030d8f;
+        }
+
+        .modal-list-item a:hover {
+            text-decoration: underline;
+        }
+
+    /* Adjustments for extra large screens */
+@media (min-width: 1500px) {
+    .main-container {
+        justify-content: space-around;
+    }
+    
+    .notice-section, .spotlight-section {
+        width: calc(20% - 20px);
+        max-width: 300px;
+    }
+    
+    .slider-container {
+        width: calc(60% - 20px);
+        max-width: 1100px;
+    }
+}
+
+/* Existing media queries remain the same */
+@media (max-width: 881px) and (min-width: 691px) {
+    /* ... */
+}
+
+@media (max-width: 740px) {
+    /* ... */
+}
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Announcements Section -->
+        <div class="notice-section">
+            <div class="section-title">Announcements</div>
+            <div class="content-container">
+                <div class="scrolling-content">
+                    <a href="https://static.wixstatic.com/media/0c0246_2b6edc1e73664c6894b7ac5a065a321c~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        CRISIL - Campus Placement Drive BBA 2025 Passout Batch 20th June, 2025..jpeg
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_77486c8121044baca3218716487371ac~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive - Movate - B.Tech. (AIML&DS) 2025 Passout, BAJAJ Finserv MBA 2025 Passout 20th June, 2025.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_bb899f3e2200484e92d34849b89c0723~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Training and Placement Brand of Excellence in Campus Placements - 70+ Students Placed in Cognizant.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_91f17621b1c04a9b8142555e9e0243c9~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Teleperformance - Campus Placement Drive B.Tech. 2025 Passout Batch 18th June, 2025.jpeg
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_1cfcc69c89f94acebeef606d01b10959~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Training & Placements Hands-On Technical Training Program - Java with DS and ML & Deep Learning Application with Python for 2028 Passout Batch 09th June 2025 to 21st October 2025.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_385ddf2c3feb417487397d39023fd49c~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Training & Placements Hands-On Technical Training Program (Full Stack Java With DS and Web Development) for 2027 Passout Batch 09th June 2025 to 21st October 2025.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_a25d8e259a1041139aadd0d8a203c324~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Training & Placements One Week CRT PROGRAM for 2026 Passout Batch 09th June 2025 to 14th June 2025.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_b61f4457447c4c32adb71faf88f4eb10~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive B.Sc. Digital Forensics 2025 Passout batch.
+                        <img src="https://static.wixstatic.com/media/0c0246_3cdd0aa7b13c4400b19035c7f9f5d7b1~mv2.gif">
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_ef65940ea135488eb4d51fcaba32ab0f~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Management & Commerce Expert Talk on Resource Management and Career Opportunities in Defence Sector June 05, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_78681157473f4203bccfc21a72dcec83~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Engineering Department of IT, VR&AR, BT - 6 Days Faculty Development Program on Gamification with AR&VR by ARK June 4-6, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_e00131b7d77149ef8ace14cb81864173~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Engineering Department of Data Science Organizes - Faculty Development Program MULESOFT in Action API and Data Integration June 4-6, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_0b32201e8cb54379a1873c087a81bb2c~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        GenySoft Campus Placement Drive B.Tech., 2025 Passout Batch 7th May, 2025.
+                    </a>
+                     <a href="https://static.wixstatic.com/media/0c0246_51320c81fcc349f5999301efc3435785~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Welcome to Dignitaries from HCL 5th May, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_fcf33a2d2a954373bd899233c99cab44~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Hearty Welcome to TG EAPCET ASPIRANTS Test Center Code - 35627, 29th & 30th April 2025 and 2nd & 3rd and 4th May, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_bbf7a27ed5e745c394450820e6c7379f~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive B.Tech & B.Sc. Digital Forensics 2025 Passout Batch 30th April, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_978a7ab9cad5419f81c42c76f1addccc~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Management & Commerce Organizing Event on World Intellectual Property Day Apri 26, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_537d8682f32f479aa25db3c2907fb503~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        SOAHS Orgnizes Faculty Development Programme (FDP) - Current Trends in Epidemiology & Diagnosis of Tropical Diseases 24th April, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_8a3c778b0d724c4f854bd8905efd20ac~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Sciences B.Sc. - Digital Forensics 2025 PASSOUT BATCH - Students Placed at HCL.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_8738fbec8abd4854b45912fa6a205398~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Freshman Engineering Department Student CLUBS Inauguration 22nd March, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_92f5762babcc42e58c0cdcb82bcf3123~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive - MBA 2025 Passout Batch 20th March 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_87e0d662082f4b71b856bdea9e38c2c8~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive - BBA 2025 Passout Batch 21st March 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_9e7377c60e4d49d5ad265ce7d39d8ef5~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive MBA 2025 Passout Batch - 10th March 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_32f654f0d96f4045a18277e3de7302b8~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Engineering Department of Information Technology Presents Pitch Perfect - Business Plan Competition (Startups) 10th - 11th March, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_9bf5f1d75b72485c9863accc29dd8ca1~mv2.jpg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        HERitage Honoring & Celebrating Womanhood - Women's Day Celebrations 8th March, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_8e83688b77784c2b8d10b35cb46e169a~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive MBA 2025 Passout Batch 1st March 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_f7db794f069d4401b15ca18fcaa4461a~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive B.Tech. 2026 Passout Batch 28th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_559863505d1b46a88d3e84275129aea7~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Sciences National Science Day 28th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_97373e7cd1b94e17be68e1681cb2c102~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive B.Tech. 2025 Passout batch 28th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_cf0070a1617044109fcede12e1f16663~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        SOAHS Invites to Join for National Science Day Celebration 2025 - 28th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_ddcb86a36df241509a28b4f9377c6220~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Campus Placement Drive B.Sc. Digital Forensics & BBA 2025 Passout Batch 27th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_70d62167d3d34957ba6bf6c15e1417a1~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Data Science Organizing a Session on Mastering Problem-Solution and Product-Market Fit Frebuary 22, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_8fd97565abd44872b0e0bbc1129dca25~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Management & Commerce Social Immersion Internship Program - Community Interactive Field Work BBA I-II Semester 22 Feb 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_2c515a5d4db24478900507989e94a25c~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Allied and Healthcare Sciences In Association with "Research and Innovation Circle of Hyderabad (RICH)" Invites to join for a Panel Discussion - Women in Entrepreneurship 19th February, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_89ad3ec8eef34f689d1344fe415b33c4~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        A Two-Day National Conference on National Education Policy (NEP) 2020 - Empowering Academic Leaders for Transformative Education February 14 & 15, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_535ffb16173847b6a60684abe92ad64b~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Management & Commerce Presents "Budget Talk" February 14 & 15, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_639ae09c95964ed2974cb29310c40d92~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Sciences Department of Digital Forensics Orientation on "Oxygen Forensics" February 10 & 11, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_62e16df3c5aa431ead2f3048a703ebeb~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Two Day Workshop on ELAB Excel to Lead Across Borders - Exploring Global Career Opportunities Jan 31 & Feb 01, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_3e467f9261da4f439c34aba169640c57~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Physiotherapy Organising "Emerging Scholar's Symposium on "Knee Osteoarthritis"" Tuesday, 28th Jan 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_9d94c251eb7b486da50e55902ff9ab67~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Second National Conference on Viksit Bharat @2047 January 25, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_1ca5196cfcad4d91b7b6e28dfbb19a2d~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Physiotherapy Organising a one day workshop on "Measuring Health and Disability with ICF Model" Tuesday, 21st Jan 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_68c0d4962fb249ceb75d15fcc37a771a~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Information and Knowledge Center Organizing e-Journals - EBSCOhost for Effective Learning and Research 7th January, 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_2bdcdb11da244717a1bf3c97a40ff0f1~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        School of Sciences Department of Digital Forensics "Orientation Program by Clues 4 Evidence", 02 Jan 2025.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_319b24ab516d46e4b950f648dc331c57~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Mathematics for Next Generation Technology Driven Applications.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_a62b3a25cc6741f892785b1827217438~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Navigating Aviation Operations, Opportunities and Career Growth on Friday, 13th Dec 2024.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_155dafd844664327a7082572f86ca1f6~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Indian Knowledge System (IKS) Centre of Malla Reddy University Celebrates Bharatiya Bhasha Utasav, Gita Jayanthi on December 11, 2024.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_2d7881c719114a1fb211a42b1f27cfc0~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of Medical Biotechnology is Organizing a Workshop on Computer-Aided Drug Design: Theory and Practical Applications.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_ba92c7a1ea764790961f1d81b2eedc82~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        MRUH - Brand for Academic & Professional Excellence Two Day Faculty Development Programme on "NEXT-GEN AI TECHNOLOGIES".
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_3d2aa3c9112b4170aac79306031b44cb~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Departmentou of AI&ML Presents HACK-NIRVANA 30 Hr National Level Hakathon.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_f9f6f8c2f5ed430183c8a3a8add19146~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Department of AIML a Session on Basics of Inttellectual Property Rights.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_b994fabc0b324baf9794df691cd1b70f~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Teacher Thought Process and Behaviour Skills Towards Quality of Teaching.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_d22b08960ca8433a88a2c2729ea128ed~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        University Sports Fest - I - Year Students November 14 -16, 2024.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_4fb1e4194efa4aabb00402ec64fec365~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Research Scholars' CONCLAVE 2024 Organizing by R&D Cell "Your Pathway to Doctoral Excellence". November 09.2024 - Time: 09:30 AM
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_b1df02339f92414c9c738c1724dbd042~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Training Programme on "Introduction to Web Development & Tools"  November 04th to November 09th, 2024. For all the I-B.Tech. Students.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_b70d7abbb1864f75914f9d64637bd9bf~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        Respiratory Therapy Symposium on the account of Respiratory Care Week 2024.
+                    </a>
+                    <a href="https://static.wixstatic.com/media/0c0246_9d75a06fbaca46928862dbf5f29fbe11~mv2.jpeg" target="_blank" class="content-item" onclick="zoomOut(this)">
+                        In Collaboration with ECELL, IIT Bombay Presenting - Illuminate Workshop on Enterpreneurship 9 November 2024 9:30 AM to 10:30 AM.
+                    </a>
+                    <!-- Other announcement items... -->
+                </div>
+            </div>
+            <div class="view-all" onclick="openModal()">View All</div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide-track">
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/0c0246_d5d515780a7a4ee7ad60a91bc53cc900~mv2.jpeg" alt="Achievement 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/0c0246_48e6c3a3efd64be39afa8efc203dae86~mv2.jpg" alt="Achievement 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fbf29c1dcdec48e2a74a45f0e5ea231a~mv2.jpg" alt="Achievement 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_42d648cde62943d3b74b31225c2a74da~mv2.jpg" alt="Achievement 3">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_160af90db619426881b8a7f613495e52~mv2.jpg" alt="Achievement 4">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_8377eb29bc894322935b2e0b51c8f29e~mv2.jpg" alt="Achievement 5">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_a00ad6cf0c0b41649fdb6b274db6b540~mv2.jpg" alt="Achievement 6">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fa058cf3f7ac467c9659ac7b085a22c4~mv2.jpg" alt="Achievement 7">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_490b0a026fb643d0901752563e5ea386~mv2.jpg" alt="Achievement 8">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fab0adc111544cefb03600d3e4ad6988~mv2.jpg" alt="Achievement 9">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_7fb5c06d659b456eabba77fac1204dd6~mv2.jpg" alt="Achievement 10">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_2689524eeade4dc6a898f72800c065d9~mv2.jpg" alt="Achievement 11">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_950a790d3b3d4e63904aea924a6a46ea~mv2.jpg" alt="Achievement 12">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_f9dfc2a79ff940bdba78992b32229d28~mv2.jpg" alt="Achievement 13">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_380dee8dcf4146ab8d77620bcf14962c~mv2.jpg" alt="Achievement 14">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_023cc462863e432096080bb9837a4586~mv2.jpg" alt="Achievement 15">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_b1709aa876bb4604b380bfaf349ea114~mv2.jpg" alt="Achievement 16">
+                    </div>
+
+                    <!-- Duplicate Slides for Continuous Scroll -->
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/0c0246_d5d515780a7a4ee7ad60a91bc53cc900~mv2.jpeg" alt="Achievement 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/0c0246_48e6c3a3efd64be39afa8efc203dae86~mv2.jpg" alt="Achievement 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fbf29c1dcdec48e2a74a45f0e5ea231a~mv2.jpg" alt="Achievement 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_42d648cde62943d3b74b31225c2a74da~mv2.jpg" alt="Achievement 3">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_160af90db619426881b8a7f613495e52~mv2.jpg" alt="Achievement 4">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_8377eb29bc894322935b2e0b51c8f29e~mv2.jpg" alt="Achievement 5">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_a00ad6cf0c0b41649fdb6b274db6b540~mv2.jpg" alt="Achievement 6">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fa058cf3f7ac467c9659ac7b085a22c4~mv2.jpg" alt="Achievement 7">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_490b0a026fb643d0901752563e5ea386~mv2.jpg" alt="Achievement 8">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_fab0adc111544cefb03600d3e4ad6988~mv2.jpg" alt="Achievement 9">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_7fb5c06d659b456eabba77fac1204dd6~mv2.jpg" alt="Achievement 10">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_2689524eeade4dc6a898f72800c065d9~mv2.jpg" alt="Achievement 11">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_950a790d3b3d4e63904aea924a6a46ea~mv2.jpg" alt="Achievement 12">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_f9dfc2a79ff940bdba78992b32229d28~mv2.jpg" alt="Achievement 13">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_380dee8dcf4146ab8d77620bcf14962c~mv2.jpg" alt="Achievement 14">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_023cc462863e432096080bb9837a4586~mv2.jpg" alt="Achievement 15">
+                    </div>
+                    <div class="slide">
+                        <img src="https://static.wixstatic.com/media/dabc53_b1709aa876bb4604b380bfaf349ea114~mv2.jpg" alt="Achievement 16">
+                    </div>
+                    
+                    <!-- Other slides... -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Spotlight Section -->
+        <div class="spotlight-section">
+            <div class="sidebar">
+                <h2>Spotlight</h2>
+                <img src="https://static.wixstatic.com/media/0c0246_bd191f3df82e496f8c23dfc6c32e5e66~mv2.jpeg" alt="Spotlight Image">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>All Announcements</h2>
+                <button class="close-btn" onclick="closeModal()">x</button>
+            </div>
+            <div id="modal-list">
+                <!-- List of all announcements will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function zoomOut(element) {
+            element.classList.add('zoom-out');
+            setTimeout(function () {
+                element.classList.remove('zoom-out');
+            }, 800);
+        }
+
+        // Popup List
+        const modal = document.getElementById('modal');
+        const modalList = document.getElementById('modal-list');
+        const announcements = document.querySelectorAll('.content-item');
+
+        function openModal() {
+            // Clear previous content
+            modalList.innerHTML = '';
+
+            // Add all announcements with their links to the modal
+            announcements.forEach(item => {
+                const modalItem = document.createElement('div');
+                modalItem.className = 'modal-list-item';
+
+                const link = document.createElement('a');
+                link.href = item.href;
+                link.textContent = item.textContent;
+                link.target = '_blank';
+
+                modalItem.appendChild(link);
+                modalList.appendChild(modalItem);
+            });
+
+            // Show modal
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
